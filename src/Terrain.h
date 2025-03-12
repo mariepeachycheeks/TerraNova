@@ -20,6 +20,7 @@ public:
     };
 
 private:
+    unsigned int wood;
     unsigned int dx, dy;
     std::vector<std::vector<Type>> grid; //grid is our 2D vector
 
@@ -28,11 +29,16 @@ public:
     
     Terrain(unsigned int width, unsigned int height);
 
-   
-
     void initializeTerrain();
 
     const std::vector<std::vector<Type>>& getGrid() const;
+
+    void cutForest(unsigned int & wood, unsigned int x, unsigned int y);
+
+    void buildHouse(unsigned int & wood, unsigned int x, unsigned int y);
+
+    void destroyHouse(unsigned int & wood, unsigned int x, unsigned int y);
+
 };
 
 #endif
