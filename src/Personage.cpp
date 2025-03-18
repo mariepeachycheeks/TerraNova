@@ -11,8 +11,10 @@ Personage::Personage()
 
 Personage::Personage(int x, int y)
 {
-    m_x = x; // Starting position (x, y)
+    m_x = x;
     m_y = y;
+    // debug cout
+    cout << "Personnage positionné " << m_x << "  " << m_y << endl;
 }
 
 vector<pair<int, int>> Personage::findWay(int xFin, int yFin)
@@ -42,10 +44,20 @@ void Personage::move(int xFin, int yFin)
 {
     vector<pair<int, int>> path = findWay(xFin, yFin);
 
+    // cout pour debugger
+    cout << "Path: ";
+    for (int i = 0; i < path.size(); i++)
+    {
+        cout << "(" << path[i].first << ", " << path[i].second << ") ";
+    }
+
+    cout << endl;
     while (!path.empty())
     {
         pair<int, int> currentPair = path.front();
         moveOneSquare(currentPair.first, currentPair.second);
+        // cout pour debbuger
+        cout << "(" << currentPair.first << ", " << currentPair.second << ") ";
         path.erase(path.begin());
     }
 }
