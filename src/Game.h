@@ -6,7 +6,7 @@
 #include <vector>
 
 using namespace std;
-
+typedef pair<int, int> Pair;
 class Game
 {
 
@@ -15,9 +15,15 @@ private:
     Terrain terrain;
 
 public:
-    Game();
-
-    // void addPersonage(const Personage& p);
+    void gameAfficherTerrain() const;
+    Game(unsigned int terrainWidth, unsigned int terrainHeight);
+    // void moveOnePersonage(unsigned int positionPersonnage, int xFin, int yFin);
+    // vector<Pair> findWayA(int xStart, int yStart, int xFin, int yFin);
+    // void move(unsigned int positionPersonnage, int xFin, int yFin);
+    void addPersonage(const Personage &p);
+    const Personage *getPersonage(unsigned int posPersonage);
+    const Terrain *getTerrain() const;
+    void update(int x, int y);
     // void startGame();
 };
 
