@@ -1,6 +1,6 @@
 #include <iostream>
 #include "Personage.h"
-#include <windows.h>
+#include <unistd.h>
 
 using namespace std;
 
@@ -17,9 +17,9 @@ Personage::Personage(int x, int y)
     cout << "Personnage positionné " << m_x << "  " << m_y << endl;
 }
 
-vector<pair<int, int>> Personage::findWay(int xFin, int yFin)
+vector<pair<int, int> > Personage::findWay(int xFin, int yFin)
 {
-    vector<pair<int, int>> path;
+    vector<pair<int, int> > path;
 
     int currX = m_x, currY = m_y; // Starting position
 
@@ -27,14 +27,14 @@ vector<pair<int, int>> Personage::findWay(int xFin, int yFin)
     while (currX != xFin)
     {
         currX += (xFin > currX) ? 1 : -1;
-        path.push_back({currX, currY});
+        path.push_back( make_pair(currX, currY) );
     }
 
     // Move vertically next
     while (currY != yFin)
     {
         currY += (yFin > currY) ? 1 : -1;
-        path.push_back({currX, currY});
+        path.push_back( make_pair(currX, currY) );
     }
 
     return path;
@@ -42,7 +42,7 @@ vector<pair<int, int>> Personage::findWay(int xFin, int yFin)
 
 void Personage::move(int xFin, int yFin)
 {
-    vector<pair<int, int>> path = findWay(xFin, yFin);
+    vector<pair<int, int> > path = findWay(xFin, yFin);
 
     // cout pour debugger
     cout << "Path: ";
@@ -64,7 +64,7 @@ void Personage::move(int xFin, int yFin)
 
 void Personage::moveOneSquare(int posX, int posY)
 {
-    Sleep(20);
+    sleep(20);
     m_x = posX;
     m_y = posY;
     cout << "Moved to: (" << m_x << ", " << m_y << ")" << endl;

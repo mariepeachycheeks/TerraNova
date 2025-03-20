@@ -1,0 +1,63 @@
+#ifndef _CASE_H
+#define _CASE_H
+
+class Case
+{
+ 
+
+    public:
+    
+
+    enum Type_Case{
+         
+        Terre = 0,  
+        Ocean = 1, 
+        Foret = 2,  
+        
+    };
+
+    enum Type_Occup {
+        Aucun = 0,
+        Maison = 1,
+        Personnage = 2
+    };
+
+    private:
+ 
+    unsigned int x, y;
+    Type_Case caseType;
+    Type_Occup occupationType;
+
+    public:
+
+    Case();
+
+    Case(unsigned int x_given, unsigned int y_given, Type_Case caseType_given);
+
+
+    Case& getCase();
+    
+    void initializeCase_Terre();
+    void initializeCase_Ocean();
+    void initializeCase_Foret();
+
+    
+    Type_Case getType() const;
+    bool isOccupied() const;
+    Type_Occup getOccupationType() const;
+
+
+    bool cutForest();  
+    bool buildHouse();
+    bool destroyHouse();
+
+};
+
+
+
+
+
+
+
+
+#endif

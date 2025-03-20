@@ -10,7 +10,7 @@ class Personage
 private:
     int m_x, m_y;
     void moveOneSquare(int posX, int posY);
-    vector<pair<int, int>> findWay(int xFin, int yFin); // Function declaration
+    vector<pair<int, int> > findWay(int xFin, int yFin); // Function declaration
 
 public:
     Personage();

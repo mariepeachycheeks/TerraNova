@@ -1,4 +1,4 @@
-#include "Personnage.h"
+#include "Personage.h"
 #include "Terrain.h"
 #include "Personage.h"
 #include <iostream>
@@ -6,8 +6,24 @@ using namespace std;
 
 int main()
 {
-    Terrain t(4, 4);
-    Personnage p(2, 2);
+    int x;
+    int y;
+    Terrain t(5, 5);
+    t.afficherTerrain();
+    Personage p(2, 2);
+
+   
+    t.cutForest(3, 3);
+   
+    t.afficherTerrain();
+    //t.cutForest(7, 8);
+
+
+    t.buildHouse(5, 5);
+    t.destroyHouse(5, 5);
+    
+    
+    t.afficherTerrain();
     // inserer affichage terrain
     cout << "Ou vous voulez aller" << endl;
     cin >> x >> y;
