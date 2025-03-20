@@ -17,9 +17,9 @@ class Case
     };
 
     enum Type_Occup {
-        Aucun = 0,
-        Maison = 1,
-        Personnage = 2
+        Aucun = 3,
+        Maison = 4,
+        Personnage = 5
     };
 
     private:
