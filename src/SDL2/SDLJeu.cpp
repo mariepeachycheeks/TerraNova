@@ -14,6 +14,7 @@ float temps()
     return float(SDL_GetTicks()) / CLOCKS_PER_SEC; // conversion des ms en secondes en divisant par 1000
 }
 // ============= CLASS SDLJEU =============== //
+
 SDLJeu::SDLJeu() 
 {
     
@@ -90,6 +91,8 @@ SDLJeu::SDLJeu()
         }
     }
 }
+
+
 SDLJeu::~SDLJeu()
 {
     SDL_Event event;
@@ -130,25 +133,49 @@ void SDLJeu::sdlAff()
     {
         for (y = 0; y < ter.getDimY(); ++y)
         {
-            switch (ter.getXY(x, y))
+            //definer - copy  de case de terrain sur les coordonnais x y 
+            Case definer = ter.getCase_FromTerrain(x,y);
+
+            // ajouter les texturess sur renderer 
+            switch (definer.getType())
             {
-                case 0:
-                    im_grass.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
-                case 2:
+                //case s'il y a grasse
+                case Case::Terre:
+                    switch(definer.getOccupationType())
+                    {
+                        //si terrain n'est pas occuper
+                        case Case::Aucun:
+                        im_grass.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+                        
+                        //si terrain est occuper par une maison
+                        case Case::Maison:
+                        im_maison.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE,TAILLE_SPRITE);
+                    
+                        //si terrain est occuper par un personnage 
+                        case Case::Personnage:
+                        im_personage.draw(renderer, per.getX() * TAILLE_SPRITE, per.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+
+                    }
+
+                //case s'il y a forret
+                case Case::Foret:
                     im_forret.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
-                case 1:
+                
+                //case s'il y a Ocean
+                case Case::Ocean:
                     im_ocean.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
-                case 3:
-                    im_maison.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE,TAILLE_SPRITE);
+                
                 
             }
         }
     }
-    // Afficher le sprite de Pacman
-    im_personage.draw(renderer, per.getX() * TAILLE_SPRITE, per.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
 
     // Afficher des enemis en future
-    //im_fantome.draw(renderer, fan.getX() * TAILLE_SPRITE, fan.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+    //
+    //
+    //
+    //
+    //im_enemis.draw(renderer, fan.getX() * TAILLE_SPRITE, fan.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
     
     // Ecrire un titre par dessus
     SDL_Rect positionTitre;

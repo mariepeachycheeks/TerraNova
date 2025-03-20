@@ -9,15 +9,17 @@
 #include "../Terrain.h"
 #include "../Personage.h"
 #include "SDLSprite.h"
+#include "../Case.h"
 
-
+#define HOUTEUR_TERRAIN 16
+#define LONGEUR_TERRAIN 32
 #define TAILLE_SPRITE 50
 
 class SDLJeu
 {
 private:
-    Personnage per;
-    Terrain ter;
+    Personage per;
+    Terrain ter = Terrain(LONGEUR_TERRAIN,HOUTEUR_TERRAIN);
 
     SDL_Window *window;
     SDL_Renderer *renderer;
