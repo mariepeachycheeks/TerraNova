@@ -165,6 +165,12 @@ void Terrain::destroyHouse(unsigned int x, unsigned int y)
  }
 
 
+Case& Terrain:: getCase_FromTerrain( unsigned int x,  unsigned int y) 
+{
+    return (grid[x][y].getCase());
+
+}
+
 /*switch (grid[y][x]) {
     case Ocean:
         // Handle Ocean case (e.g., leave as it is)

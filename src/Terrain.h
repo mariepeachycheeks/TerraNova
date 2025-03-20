@@ -20,10 +20,11 @@ public:
     
     Terrain(unsigned int width, unsigned int height);
 
-     unsigned int getDimX() const;
+    unsigned int getDimX() const;
 
-     unsigned int getDimY() const;
+    unsigned int getDimY() const;
 
+    Case& getCase_FromTerrain( unsigned int x,  unsigned int y) ;
 
     const std::vector<std::vector<Case> >& getGrid() const;
 
