@@ -14,61 +14,61 @@ using namespace std;
 
 Terrain::Terrain(unsigned int width, unsigned int height)
 {
-    wood=0;
-    dx=width;
-    dy=height;
-    
-    grid.resize( width );
-    for(int i=0;i<width;i++)
-        for(int j=0;j<height;j++){
-            grid[i].push_back(Case(i, j, Case::Ocean ));
-            // cout << "Terre ";
+
+    wood = 0;
+    dx = width;
+    dy = height;
+
+    grid.resize(width);
+    for (int i = 0; i < width; i++) {
+        for (int j = 0; j < height; j++) {
+            grid[i].push_back(Case(i, j, Case::Ocean));
         }
-
-//= std::vector<std::vector<Case> > grid(height, std::vector<Case>(width));
-    
-
+    }
 
     srand(static_cast<unsigned int>(std::time(0)));
 
     
+    int terreWidth = width * 0.6;
+    int terreHeight = height * 0.6;
 
-    int totalCells = height * width;
-    int numForets = totalCells * 0.30;  
-    int numTerres = totalCells * 0.50; // nepravilni nazvi
-   // int numOceans = totalCells - (numForets + numTerres); 
-
-    int forestCount = 0;
-    int terreCount = 0;
+   
+    int startX = (width - terreWidth) / 2;
+    int startY = (height - terreHeight) / 2;
 
     
-
-
-
-
-
-    while (forestCount < numForets || terreCount < numTerres) {
-        int x = rand() % height;
-        int y = rand() % width;
-
-        if (grid[x][y].getType() == Case::Ocean) { 
-            if (forestCount < numForets) {
-                grid[x][y].initializeCase_Foret(); 
-                forestCount++;
-               // cout << "Foret ";
-            } 
-            else if (terreCount < numTerres) {
-               grid[x][y].initializeCase_Terre();  // Set to Terre
-                terreCount++;
-               // cout << "Ocean ";
-            }
+    for (int i = startX; i < startX + terreWidth; i++) {
+        for (int j = startY; j < startY + terreHeight; j++) {
+            grid[i][j].initializeCase_Terre();
         }
     }
-    
 
     
+    int totalTerreCells = terreWidth * terreHeight;
+    int numForests = totalTerreCells * 0.3;
+
+    int forestCount = 0;
+    while (forestCount < numForests) {
+        int x = startX + (rand() % terreWidth);
+        int y = startY + (rand() % terreHeight);
+
+        if (grid[x][y].getType() == Case::Terre) { 
+            grid[x][y].initializeCase_Foret();
+            forestCount++;
+        }
+    }
 }
 
+ unsigned int Terrain:: getDimX() const
+{
+    return dx;
+}
+
+
+ unsigned int Terrain:: getDimY() const
+{
+    return dy;
+}
 
 
 void Terrain:: afficherTerrain() const

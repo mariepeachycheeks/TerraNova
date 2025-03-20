@@ -20,6 +20,11 @@ public:
     
     Terrain(unsigned int width, unsigned int height);
 
+     unsigned int getDimX() const;
+
+     unsigned int getDimY() const;
+
+
     const std::vector<std::vector<Case> >& getGrid() const;
 
     void afficherTerrain() const;
