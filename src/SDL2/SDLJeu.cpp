@@ -19,7 +19,7 @@ SDLJeu::SDLJeu()
 {
     
     // Initialisation de la SDL
-    if (SDL_Init(SDL_INIT_VIDEO) < 0)
+    if (SDL_Init(SDL_INIT_VIDEO| SDL_INIT_AUDIO | SDL_INIT_EVENTS) < 0)
     {
         cout << "Erreur lors de l'initialisation de la SDL : " << SDL_GetError() << endl;
         SDL_Quit();
@@ -55,13 +55,18 @@ SDLJeu::SDLJeu()
         exit(1);
     }
     renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
-
+    if (renderer == nullptr)
+    {
+        cout << "Erreur lors de la creation de la renderer : " << SDL_GetError() << endl;
+        SDL_Quit();
+        exit(1);
+    }
     // IMAGES
-    im_personage.loadFromFile("data/Personage.png", renderer);
-    im_ocean.loadFromFile("data/ocean.png", renderer);
-    im_forret.loadFromFile("data/arbre.png", renderer);
-    im_grass.loadFromFile("data/grass.png", renderer);
-    im_maison.loadFromFile("data/maison.png",renderer);
+    im_personage.loadFromFile("data/images/Personage.png", renderer);
+    im_ocean.loadFromFile("data/images/ocean.png", renderer);
+    im_forret.loadFromFile("data/images/arbre.png", renderer);
+    im_grass.loadFromFile("data/images/grass.png", renderer);
+    im_maison.loadFromFile("data/images/maison.png",renderer);
     // FONTS
     font = TTF_OpenFont("data/Text_font.ttf", 50);
     if (font == nullptr)
@@ -78,34 +83,23 @@ SDLJeu::SDLJeu()
     font_im.setSurface(TTF_RenderText_Solid(font, "Terra", font_color));
     font_im.loadFromCurrentSurface(renderer);
     // SONS
-    if (withSound)
-    {
-        sound = Mix_LoadWAV("data/son.mp3");
-        if (sound == nullptr)
-            sound = Mix_LoadWAV("../data/son.mp3");
-        if (sound == nullptr)
-        {
-            cout << "Failed to load son.mp3! SDL_mixer Error: " << Mix_GetError() << endl;
-            SDL_Quit();
-            exit(1);
-        }
-    }
+    //if (withSound)
+    //{
+     //   sound = Mix_LoadWAV("data/son.wav");
+      //  if (sound == nullptr)
+      //      sound = Mix_LoadWAV("../data/son.wav");
+      //  if (sound == nullptr)
+      //  {
+      //      cout << "Failed to load son.mp3! SDL_mixer Error: " << Mix_GetError() << endl;
+      //      SDL_Quit();
+       //     exit(1);
+      //  }
+   // }
 }
 
 
 SDLJeu::~SDLJeu()
 {
-    SDL_Event event;
-    while(true)
-    {
-        while(SDL_PollEvent(&event))
-        {
-           if(event.type == SDL_QUIT )
-           {
-            break;
-           }
-        }
-
     if (withSound)
     {
         Mix_Quit();
@@ -115,18 +109,14 @@ SDLJeu::~SDLJeu()
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
-    }
-
 }
 void SDLJeu::sdlAff()
 {
     // Remplir l'écran de blanc
-    SDL_SetRenderDrawColor(renderer, 230, 240, 255, 255);
+    SDL_SetRenderDrawColor(renderer, 15, 170, 255, 255);
     SDL_RenderClear(renderer);
     unsigned int x, y;
-    //const Terrain &ter = jeu.getConstTerrain();
-    //const Pacman &pac = jeu.getConstPacman();
-    //const Fantome &fan = jeu.getConstFantome();
+
 
     // Afficher les sprites des murs et des pastilles
     for (x = 0; x < ter.getDimX(); ++x)
@@ -146,26 +136,32 @@ void SDLJeu::sdlAff()
                         //si terrain n'est pas occuper
                         case Case::Aucun:
                         im_grass.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
-                        
+                        break;
+
                         //si terrain est occuper par une maison
                         case Case::Maison:
                         im_maison.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE,TAILLE_SPRITE);
-                    
+                        break;
+
                         //si terrain est occuper par un personnage 
                         case Case::Personnage:
                         im_personage.draw(renderer, per.getX() * TAILLE_SPRITE, per.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
-
+                        break;
                     }
+
+                    break;
 
                 //case s'il y a forret
                 case Case::Foret:
                     im_forret.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
-                
+                    break;
                 //case s'il y a Ocean
                 case Case::Ocean:
                     im_ocean.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
-                
-                
+                    break;
+                default:
+                    std::cerr << "Невідомий тип клітинки: " << definer.getType() << std::endl;
+                    break;
             }
         }
     }
@@ -184,19 +180,21 @@ void SDLJeu::sdlAff()
     positionTitre.w = 100;
     positionTitre.h = 30;
     SDL_RenderCopy(renderer, font_im.getTexture(), nullptr, &positionTitre);
+    SDL_RenderPresent(renderer);
 }
-void SDLJeu::sdlBoucle()
-{
-    SDL_Event events;
-    bool quit = false;
-    Uint32 t = SDL_GetTicks(), nt;
-    // tant que ce n'est pas la fin ...
-    while (!quit)
-    {
-        // on affiche le jeu sur le buffer cach�
-        sdlAff();
-        // on permute les deux buffers (cette fonction ne doit se faire qu'une seule fois dans la boucle)
-        SDL_RenderPresent(renderer);
-    }
 
+
+bool SDLJeu::sdlFermeture()
+{
+    SDL_Event event;
+    while (SDL_PollEvent(&event))
+    {
+        if (event.type == SDL_QUIT)
+        {
+            return true; // Вийти з циклу, якщо користувач закрив вікно
+        }
+    }
+    return false;
 }
+
+

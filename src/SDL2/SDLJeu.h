@@ -11,8 +11,8 @@
 #include "SDLSprite.h"
 #include "../Case.h"
 
-#define HOUTEUR_TERRAIN 16
-#define LONGEUR_TERRAIN 32
+#define HOUTEUR_TERRAIN 20
+#define LONGEUR_TERRAIN 40
 #define TAILLE_SPRITE 50
 
 class SDLJeu
@@ -44,8 +44,9 @@ private:
 public:
     SDLJeu();
     ~SDLJeu();
-    void sdlBoucle();
+    bool sdlFermeture();
     void sdlAff();
+    SDL_Renderer* getRenderer() const;
 };
 
 #endif
