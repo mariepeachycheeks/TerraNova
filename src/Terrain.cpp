@@ -185,10 +185,10 @@ void Terrain:: cutForest_onTerrain(unsigned int x, unsigned int y)
     if (isValidCase(x, y) && isValidCase(x + 1, y) &&
         isValidCase(x, y + 1) && isValidCase(x + 1, y + 1)&& wood >= 15) 
         {
-        if(not(grid[x][y].isOccupied()) &&
-           not(grid[x+1][y].isOccupied()) &&
-           not(grid[x][y+1].isOccupied()) &&
-           not(grid[x+1][y+1].isOccupied())){
+        if(!(grid[x][y].isOccupied()) &&
+           !(grid[x+1][y].isOccupied()) &&
+           !(grid[x][y+1].isOccupied()) &&
+           !(grid[x+1][y+1].isOccupied())){
 
             if(grid[x][y].getType()==Case::Terre &&
                grid[x+1][y].getType()==Case::Terre &&

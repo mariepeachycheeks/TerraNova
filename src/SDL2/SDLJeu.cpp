@@ -3,7 +3,9 @@
 #include <stdlib.h>
 #include <iostream>
 #include "SDLJeu.h"
-
+#include "../Terrain.h"
+#include "../Personage.h"
+#include "../Case.h"
 
 using namespace std;
 
@@ -15,9 +17,9 @@ float temps()
 }
 // ============= CLASS SDLJEU =============== //
 
-SDLJeu::SDLJeu() 
+SDLJeu::SDLJeu(Terrain ter, unsigned int tS = 50) 
 {
-    
+    tailleSprite = tS;
     // Initialisation de la SDL
     if (SDL_Init(SDL_INIT_VIDEO| SDL_INIT_AUDIO | SDL_INIT_EVENTS) < 0)
     {
@@ -44,8 +46,8 @@ SDLJeu::SDLJeu()
     int dimx, dimy;
     dimx = ter.getDimX(); //treba tut vivesty dimentionu terra---------------------------------------------------------------------------------------
     dimy = ter.getDimY();
-    dimx = dimx * TAILLE_SPRITE;
-    dimy = dimy * TAILLE_SPRITE;
+    dimx = dimx * tailleSprite;
+    dimy = dimy * tailleSprite;
     // Creation de la fenetre
     window = SDL_CreateWindow("Terra", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, dimx, dimy, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
     if (window == nullptr)
@@ -77,11 +79,8 @@ SDLJeu::SDLJeu()
         SDL_Quit();
         exit(1);
     }
-    font_color.r = 50;
-    font_color.g = 50;
-    font_color.b = 255;
-    font_im.setSurface(TTF_RenderText_Solid(font, "Terra", font_color));
-    font_im.loadFromCurrentSurface(renderer);
+
+
     // SONS
     //if (withSound)
     //{
@@ -110,7 +109,7 @@ SDLJeu::~SDLJeu()
     SDL_DestroyWindow(window);
     SDL_Quit();
 }
-void SDLJeu::sdlAff()
+void SDLJeu::sdlAff(Terrain ter, Personage per)
 {
     // Remplir l'écran de blanc
     SDL_SetRenderDrawColor(renderer, 15, 170, 255, 255);
@@ -135,17 +134,17 @@ void SDLJeu::sdlAff()
                     {
                         //si terrain n'est pas occuper
                         case Case::Aucun:
-                        im_grass.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+                        im_grass.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
                         break;
 
                         //si terrain est occuper par une maison
                         case Case::Maison:
-                        im_maison.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE,TAILLE_SPRITE);
+                        im_maison.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite,tailleSprite);
                         break;
 
                         //si terrain est occuper par un personnage 
                         case Case::Personnage:
-                        im_personage.draw(renderer, per.getX() * TAILLE_SPRITE, per.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+                        im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
                         break;
                     }
 
@@ -153,11 +152,11 @@ void SDLJeu::sdlAff()
 
                 //case s'il y a forret
                 case Case::Foret:
-                    im_forret.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+                    im_forret.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
                     break;
                 //case s'il y a Ocean
                 case Case::Ocean:
-                    im_ocean.draw(renderer, x * TAILLE_SPRITE, y * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+                    im_ocean.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
                     break;
                 default:
                     std::cerr << "Невідомий тип клітинки: " << definer.getType() << std::endl;
@@ -165,6 +164,10 @@ void SDLJeu::sdlAff()
             }
         }
     }
+    //affichage de personnage
+    
+    im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
+
 
     // Afficher des enemis en future
     //
@@ -197,4 +200,9 @@ bool SDLJeu::sdlFermeture()
     return false;
 }
 
+void SDLJeu::sdlAffPersonage( Personage per)
+{   
+    im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
+    SDL_RenderPresent(renderer);
+}
 

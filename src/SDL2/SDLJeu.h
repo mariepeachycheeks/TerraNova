@@ -13,14 +13,11 @@
 
 #define HOUTEUR_TERRAIN 20
 #define LONGEUR_TERRAIN 40
-#define TAILLE_SPRITE 50
 
 class SDLJeu
 {
 private:
-    Personage per;
-    Terrain ter = Terrain(LONGEUR_TERRAIN,HOUTEUR_TERRAIN);
-
+    unsigned int tailleSprite;
     SDL_Window *window;
     SDL_Renderer *renderer;
 
@@ -42,10 +39,11 @@ private:
     bool touche;
 
 public:
-    SDLJeu();
+    SDLJeu( Terrain ter, unsigned int tS );
     ~SDLJeu();
     bool sdlFermeture();
-    void sdlAff();
+    void sdlAff(Terrain ter, Personage per);
+    void sdlAffPersonage( Personage per);
     SDL_Renderer* getRenderer() const;
 };
 

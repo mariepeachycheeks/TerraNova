@@ -13,14 +13,14 @@ int main()
     Personage p(2, 2);
 
    
-    t.cutForest(3, 3);
+    //t.cutForest(3, 3);
    
     t.afficherTerrain();
     //t.cutForest(7, 8);
 
 
-    t.buildHouse(5, 5);
-    t.destroyHouse(5, 5);
+    //t.buildHouse(5, 5);
+    //t.destroyHouse(5, 5);
     
     
     t.afficherTerrain();
