@@ -1,6 +1,7 @@
 #include<iostream>
 #include "Terrain.h"
 #include "Case.h"
+#include "Maison.h"
 #include <vector>
 
 
@@ -19,6 +20,8 @@ Terrain::Terrain(unsigned int width, unsigned int height)
     dx = width;
     dy = height;
 
+    houses.clear();
+
     grid.resize(width);
     for (int i = 0; i < width; i++) {
         for (int j = 0; j < height; j++) {
@@ -29,12 +32,12 @@ Terrain::Terrain(unsigned int width, unsigned int height)
     srand(static_cast<unsigned int>(std::time(0)));
 
     
-    int terreWidth = width * 0.6;
-    int terreHeight = height * 0.6;
+    int terreWidth = dx * 0.8;
+    int terreHeight = dy * 0.8;
 
    
-    int startX = (width - terreWidth) / 2;
-    int startY = (height - terreHeight) / 2;
+    int startX = (dx - terreWidth) / 2;
+    int startY = (dy - terreHeight) / 2;
 
     
     for (int i = startX; i < startX + terreWidth; i++) {
@@ -57,6 +60,12 @@ Terrain::Terrain(unsigned int width, unsigned int height)
             forestCount++;
         }
     }
+
+    initialNB_Forest=forestCount;
+
+
+
+
 }
 
  unsigned int Terrain:: getDimX() const
@@ -85,21 +94,54 @@ int countO = 0, countF = 0, countT = 0;
             if (grid[i][j].getType() == Case::Terre) countT++;
                
         }
+
+
         
         cout << endl;
     }
-
-
 
     cout<<"ocean "<<countO<<endl;
     cout<<"foret "<<countF<<endl;
     cout<<"terre "<<countT<<endl;
 
     cout<<"wood "<<wood<<endl;
+}
+
+void Terrain:: afficherTerrain_Occup() const
+{
+
+int countO = 0, countF = 0, countT = 0; 
+int countM=0;
+    for (int i = 0; i < dy; ++i) {
+        for (int j = 0; j < dx; ++j) {
+            cout << grid[i][j].getOccupationType() << " ";
+            if (grid[i][j].getType() == Case::Ocean) countO++;
+            
+            if (grid[i][j].getType() == Case::Foret) countF++;
+               
+            if (grid[i][j].getType() == Case::Terre) countT++;
+
+            if (grid[i][j].getOccupationType() == Case:: Maison) countM++;
+               
+        }
+        
+        cout << endl;
+    }
+
+
+
+    
+    cout<<"wood "<<wood<<endl;
+
+   // int nbHouses=countM/4;
+    cout<<"house "<<getMaisonCount()<<endl;
 
 
 }
 
+size_t Terrain::getMaisonCount() const {
+    return houses.size();
+}
 
 
 const vector<vector<Case> > & Terrain::getGrid() const
@@ -126,7 +168,7 @@ bool Terrain::isValidCase(unsigned int x, unsigned int y)
 }
 
 
-void Terrain:: cutForest(unsigned int x, unsigned int y)
+void Terrain:: cutForest_onTerrain(unsigned int x, unsigned int y)
 {
   if (isValidCase(x, y)) {
         if (grid[x][y].cutForest()) {
@@ -138,27 +180,85 @@ void Terrain:: cutForest(unsigned int x, unsigned int y)
 
 }
 
- void Terrain::buildHouse(unsigned int x, unsigned int y)
+ Maison* Terrain::buildHouse_onTerrain(unsigned int x, unsigned int y)
  {
-    if (isValidCase(x, y)) {
-        if (grid[x][y].buildHouse() && wood>=15) {
-             wood -= 15;
-        }
+    if (isValidCase(x, y) && isValidCase(x + 1, y) &&
+        isValidCase(x, y + 1) && isValidCase(x + 1, y + 1)&& wood >= 15) 
+        {
+        if(not(grid[x][y].isOccupied()) &&
+           not(grid[x+1][y].isOccupied()) &&
+           not(grid[x][y+1].isOccupied()) &&
+           not(grid[x+1][y+1].isOccupied())){
+
+            if(grid[x][y].getType()==Case::Terre &&
+               grid[x+1][y].getType()==Case::Terre &&
+               grid[x][y+1].getType()==Case::Terre &&
+               grid[x+1][y+1].getType()==Case::Terre){
+
+       
+            
+    
+        grid[x][y].buildHouse();
+        grid[x + 1][y].buildHouse();
+        grid[x][y + 1].buildHouse();
+        grid[x + 1][y + 1].buildHouse();
+               
+        wood -= 15;
+        cout<<"wood after building "<<wood<<endl;
+
+         Maison* newMaison = new Maison(x, y);  
+         houses.push_back(*newMaison);          
+        return newMaison;       
+
+               }else {cout<<"it is not a terre"<<endl; return nullptr;}
+           }else {cout<<"this case is already occupied"<<endl; return nullptr;}
        
     }
-    cout<<"wood after building "<<wood<<endl;
-
-
+    else {cout<<"case is not valid"<<endl; return nullptr;}
 
  }
 
 
-void Terrain::destroyHouse(unsigned int x, unsigned int y)
+
+
+
+
+
+void Terrain::destroyHouse_onTerrain(const Maison& m)
  {
-    if (isValidCase(x, y)) {
-        if (grid[x][y].destroyHouse()) {
-             
-        }
+    int x = m.getMX();
+    int y = m.getMY();
+
+     if (isValidCase(x, y) && isValidCase(x + 1, y) &&
+        isValidCase(x, y + 1) && isValidCase(x + 1, y + 1) && m.getScore()==0) 
+    {
+
+        if(grid[x][y].getOccupationType()==Case::Maison &&
+               grid[x+1][y].getOccupationType()==Case::Maison &&
+               grid[x][y+1].getOccupationType()==Case::Maison &&
+               grid[x+1][y+1].getOccupationType()==Case::Maison){
+
+
+        grid[x][y].destroyHouse();
+        grid[x + 1][y].destroyHouse();
+        grid[x][y + 1].destroyHouse();
+        grid[x + 1][y + 1].destroyHouse();
+
+
+        for (auto check = houses.begin(); check != houses.end(); ++check) 
+            {
+                if (check->getMX() == x && check->getMY() == y) 
+                {
+                    houses.erase(check); 
+                    cout << "Maison at (" << x << ", " << y << ") destroyed and removed from the vector." << endl;
+                    
+                }
+            }
+
+            
+            cout << "house is not found in the tableau." << endl;
+        
+               }else cout<<"its not a house"<<endl;
        
     }
     
@@ -169,6 +269,56 @@ Case& Terrain:: getCase_FromTerrain( unsigned int x,  unsigned int y)
 {
     return (grid[x][y].getCase());
 
+}
+
+
+
+
+unsigned int  Terrain:: countForet()const 
+{
+    int countF = 0;
+    for (int i = 0; i < dy; ++i) {
+        for (int j = 0; j < dx; ++j) {
+            
+            if (grid[i][j].getType() == Case::Foret) countF++;
+               
+        }
+        }
+        return countF++;
+}
+    
+  
+
+
+
+
+
+void Terrain:: updateForest()
+{
+
+    int terreWidth = dx * 0.8;
+    int terreHeight = dy * 0.8;
+
+   
+    int startX = (dx - terreWidth) / 2;
+    int startY = (dy - terreHeight) / 2;
+
+    unsigned int currentNB_Forest=countForet();
+
+    if (currentNB_Forest< (0.5 * initialNB_Forest)) {
+
+        while (currentNB_Forest < initialNB_Forest) {
+        int x = startX + (rand() % terreWidth);
+        int y = startY + (rand() % terreHeight);
+
+        if (grid[x][y].getType() == Case::Terre) { 
+            grid[x][y].initializeCase_Foret();
+            currentNB_Forest++;
+        }
+       
+    }
+    cout<<"forest was successfuly updated"<<endl;
+}
 }
 
 /*switch (grid[y][x]) {

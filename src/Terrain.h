@@ -1,6 +1,7 @@
 #ifndef _Terrain_H
 #define _Terrain_H
 #include "Case.h"
+#include "Maison.h"
 #include <vector>
 using namespace std;
 
@@ -13,8 +14,10 @@ private:
     unsigned int wood;
     unsigned int dx, dy;
 
-    vector< vector<Case> > grid; //grid is our 2D vector
+    unsigned int initialNB_Forest;
 
+    vector< vector<Case> > grid; //grid is our 2D vector
+    vector<Maison> houses; 
 
 public:
     
@@ -30,15 +33,23 @@ public:
 
     void afficherTerrain() const;
 
+    void afficherTerrain_Occup() const;
+
+    size_t getMaisonCount() const;
+
     bool isTerre(unsigned int x, unsigned int y);
 
     bool isValidCase(unsigned int x, unsigned int y);
 
-    void cutForest(unsigned int x, unsigned int y);
+    void cutForest_onTerrain(unsigned int x, unsigned int y);
 
-    void buildHouse(unsigned int x, unsigned int y);
+    Maison* buildHouse_onTerrain(unsigned int x, unsigned int y);
 
-    void destroyHouse(unsigned int x, unsigned int y);
+    void destroyHouse_onTerrain(const Maison& m);
+
+    unsigned int countForet() const;
+
+    void updateForest();
 
     //void forestUpdate();
 };
