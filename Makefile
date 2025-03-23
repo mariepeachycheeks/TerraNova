@@ -27,14 +27,14 @@ obj/Terrain.o: src/Terrain.cpp src/Terrain.h src/Case.h
 obj/Case.o: src/Case.cpp src/Case.h
 	g++ -ggdb -g -c src/Case.cpp -o obj/Case.o 
 
-obj/SDLJeu.o: src/SDL2/SDLJeu.cpp src/SDL2/SDLJeu.h
-	g++ -ggdb -Wall -g -c src/SDL2/SDLJeu.cpp -o obj/SDLJeu.o $(CXXFLAGS) 
+obj/SDLJeu.o: src/SDL2/SDLJeu.cpp src/SDL2/SDLSprite.h src/SDL2/SDLJeu.h src/Personage.h src/Terrain.h src/Case.h
+	g++ -ggdb -Wall -g -c src/SDL2/SDLJeu.cpp -o obj/SDLJeu.o -I ./src/SDL2/include
 
-obj/JeuSDL.o: src/SDL2/JeuSDL.cpp src/SDL2/SDLJeu.h src/SDL2/SDLSprite.h src/Terrain.h src/Personage.h src/Case.h
-	g++ -ggdb -Wall -g -c src/SDL2/JeuSDL.cpp -o obj/JeuSDL.o $(CXXFLAGS)
+obj/JeuSDL.o: src/SDL2/JeuSDL.cpp src/SDL2/SDLJeu.h 
+	g++ -ggdb -Wall -g -c src/SDL2/JeuSDL.cpp -o obj/JeuSDL.o -I ./src/SDL2/include
 
 obj/SDLSprite.o: src/SDL2/SDLSprite.cpp src/SDL2/SDLSprite.h
-	g++ -ggdb -Wall -g -c src/SDL2/SDLSprite.cpp -o obj/SDLSprite.o $(CXXFLAGS) 
+	g++ -ggdb -Wall -g -c src/SDL2/SDLSprite.cpp -o obj/SDLSprite.o -I ./src/SDL2/include 
 
 obj/Game.o: src/Game.cpp src/Game.h src/Personage.h src/Terrain.h
 	g++ -ggdb -g -c src/Game.cpp -o obj/Game.o 
