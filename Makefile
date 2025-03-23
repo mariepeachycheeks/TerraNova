@@ -12,6 +12,9 @@ obj:
 bin/game: obj/Personage.o obj/Terrain.o obj/Case.o obj/Game.o obj/main.o
 	g++ -ggdb -g obj/Personage.o obj/Terrain.o obj/Case.o obj/Game.o obj/main.o -o bin/game
 
+bin/SDL2jeu: obj/SDLSprite.o obj/Terrain.o obj/Personage.o obj/Case.o obj/SDLJeu.o obj/JeuSDL.o 
+	g++ -ggdb -g obj/Terrain.o obj/Personage.o obj/Case.o obj/SDLSprite.o obj/SDLJeu.o obj/JeuSDL.o -o bin/SDL2jeu $(CXXFLAGS) $(LDFLAGS)
+
 obj/main.o: src/main.cpp src/Personage.h src/Terrain.h src/Game.h
 	g++ -ggdb -g -c src/main.cpp -o obj/main.o
 
@@ -25,16 +28,13 @@ obj/Case.o: src/Case.cpp src/Case.h
 	g++ -ggdb -g -c src/Case.cpp -o obj/Case.o 
 
 obj/SDLJeu.o: src/SDL2/SDLJeu.cpp src/SDL2/SDLJeu.h
-	g++ -ggdb -Wall -g -c src/SDL2/SDLJeu.cpp -o obj/SDLJeu.o $(CXXFLAGS)
+	g++ -ggdb -Wall -g -c src/SDL2/SDLJeu.cpp -o obj/SDLJeu.o $(CXXFLAGS) 
 
 obj/JeuSDL.o: src/SDL2/JeuSDL.cpp src/SDL2/SDLJeu.h src/SDL2/SDLSprite.h src/Terrain.h src/Personage.h src/Case.h
 	g++ -ggdb -Wall -g -c src/SDL2/JeuSDL.cpp -o obj/JeuSDL.o $(CXXFLAGS)
 
 obj/SDLSprite.o: src/SDL2/SDLSprite.cpp src/SDL2/SDLSprite.h
-	g++ -ggdb -Wall -g -c src/SDL2/SDLSprite.cpp -o obj/SDLSprite.o $(CXXFLAGS)
-
-bin/SDL2jeu: obj/JeuSDL.o obj/SDLJeu.o obj/SDLSprite.o obj/Terrain.o obj/Personage.o obj/Case.o
-	g++ -ggdb -g obj/JeuSDL.o obj/SDLJeu.o obj/SDLSprite.o obj/Terrain.o obj/Personage.o obj/Case.o -o bin/SDL2jeu $(CXXFLAGS) $(LDFLAGS)
+	g++ -ggdb -Wall -g -c src/SDL2/SDLSprite.cpp -o obj/SDLSprite.o $(CXXFLAGS) 
 
 obj/Game.o: src/Game.cpp src/Game.h src/Personage.h src/Terrain.h
 	g++ -ggdb -g -c src/Game.cpp -o obj/Game.o 
