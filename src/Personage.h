@@ -4,13 +4,14 @@
 #include <vector>
 
 using namespace std;
+typedef pair<int, int> Pair;
 
 class Personage
 {
 private:
     int m_x, m_y;
-    void moveOneSquare(int posX, int posY);
-    vector<pair<int, int> > findWay(int xFin, int yFin); // Function declaration
+    bool chosen;
+    vector<Pair> findWay(int xFin, int yFin); // Function declaration
 
 public:
     Personage();
@@ -18,6 +19,9 @@ public:
     int getX() const;
     int getY() const;
     void move(int posX, int posY); // Method to move the personage
+    void moveOneSquare(int posX, int posY);
+    void updatePersonage(int x, int y);
+    // void moveNew(const Game *t);
 };
 
 inline int Personage::getX() const { return m_x; }
