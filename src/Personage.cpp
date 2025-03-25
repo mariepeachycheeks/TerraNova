@@ -1,6 +1,9 @@
 #include <iostream>
 #include "Personage.h"
+#include "Chronolog.h"
 #include <unistd.h>
+#include <SDL2/SDL.h>
+#include "Events.h"
 
 using namespace std;
 typedef pair<int, int> Pair;
@@ -41,13 +44,6 @@ vector<Pair> Personage::findWay(int xFin, int yFin)
         path.push_back(make_pair(currX, currY));
     }
 
-    return path;
-}
-
-void Personage::move(int xFin, int yFin)
-{
-    vector<Pair> path = findWay(xFin, yFin);
-
     // cout pour debugger
     cout << "Path: ";
     for (int i = 0; i < path.size(); i++)
@@ -55,6 +51,12 @@ void Personage::move(int xFin, int yFin)
         cout << "(" << path[i].first << ", " << path[i].second << ") ";
     }
 
+    return path;
+}
+
+void Personage::move(int xFin, int yFin)
+{
+    vector<Pair> path = findWay(xFin, yFin);
     cout << endl;
     while (!path.empty())
     {
@@ -68,22 +70,28 @@ void Personage::move(int xFin, int yFin)
 
 void Personage::moveOneSquare(int posX, int posY)
 {
-    sleep(2);
+    // Chronolog(10).hasElapsed();
+
     m_x = posX;
     m_y = posY;
     cout << "Moved to: (" << m_x << ", " << m_y << ")" << endl;
+    SDL_Delay(150);
 }
 
-void Personage::updatePersonage(int x, int y)
+void Personage::updatePersonage(Event e)
+
 {
-    if ((x == m_x) && (y == m_y))
+    if (e.sourisClique)
     {
-        chosen = true; // ajouter sleep for
-    }
-    if ((chosen == true) && (x != m_x) && (y != m_y))
-    {
-        move(x, y);
-        chosen = false;
+        if ((e.sourisX == m_x) && (e.sourisY == m_y))
+        {
+            chosen = true; // ajouter sleep for
+        }
+        if ((chosen == true) && (e.sourisX != m_x) && (e.sourisY != m_y))
+        {
+            move(e.sourisX, e.sourisY);
+            chosen = false;
+        }
     }
 }
 /*

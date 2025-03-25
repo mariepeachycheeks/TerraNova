@@ -1,35 +1,35 @@
 #include <iostream>
 #include "SDLJeu.h"
-#include "SDLEvent.h"
 #include "../Terrain.h"
 #include "../Personage.h"
 #include "SDLSprite.h"
 #include "../Case.h"
+#include "../Game.h"
 
 using namespace std;
 
+const unsigned int LONGEUR = 30;
+const unsigned int HAUTEUR = 15;
+
 int main(int argc, char **argv)
 {
-    unsigned int sprite = 55;
-    SDLEvent e;
-    Personage per(15,5);
-    Terrain ter(35,15);
-    SDLJeu sj(ter,sprite);
-    
-    
-    while (!e.fermeture())
-    {
-        sj.sdlAff(ter,per);
-        SDL_Delay(16); // ~60 FPS
-        if(e.touchSuri())
-        {
-            int x,y;
-            e.touchSuri(x,y);
-            x = (int) x / sprite;
-            y = (int) y / sprite;
-            per.move(x,y);
-        }
-    }
 
+    SDLJeu sj(LONGEUR, HAUTEUR, 50);
+    sj.boucle();
+
+    /*unsigned int sprite = 45;
+   MySDLEvent e(sprite);
+   Game game(35, 15);
+  Personage per(15, 5);
+   game.addPersonage(per);
+   Terrain ter = *game.getTerrain();
+   SDLJeu sj(ter, sprite);
+   SDL_Renderer *renderer = sj.getRenderer();
+   while (!e.fermeture())
+   {
+       sj.sdlAff(ter, per);
+       SDL_Delay(16); // ~60 FPS
+   }
+*/
     return 0;
 }

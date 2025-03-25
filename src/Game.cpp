@@ -7,6 +7,7 @@
 #include <queue>
 #include <map>
 #include <set>
+#include "Events.h"
 
 using namespace std;
 typedef pair<int, int> Pair;
@@ -30,16 +31,32 @@ const Personage *Game::getPersonage(unsigned int posPersonage)
     return &personages.at(posPersonage);
 }
 
+const Personage *Game::getPersonage(int xPos, int yPos)
+{
+
+    Personage p;
+    int x, y;
+    for (unsigned int i = 0; i < personages.size(); ++i)
+    {
+        x = personages[i].getX();
+        y = personages[i].getY();
+        if (x == xPos && y == yPos)
+        {
+            return &personages.at(i);
+        }
+    }
+}
+
 const Terrain *Game::getTerrain() const
 {
     return &terrain;
 }
 
-void Game::update(int x, int y)
+void Game::update(Event e)
 {
     // terrain.updateTerrain(x, y);
     for (unsigned int i = 0; i < personages.size(); ++i)
     {
-        personages[i].updatePersonage(x, y);
+        personages[i].updatePersonage(e);
     }
 }

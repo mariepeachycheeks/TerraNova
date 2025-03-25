@@ -6,10 +6,10 @@
 #include "../Terrain.h"
 #include "../Personage.h"
 #include "../Case.h"
+#include "../Events.h"
+#include "../Game.h"
 
 using namespace std;
-
-
 
 float temps()
 {
@@ -17,11 +17,19 @@ float temps()
 }
 // ============= CLASS SDLJEU =============== //
 
-SDLJeu::SDLJeu(Terrain ter, unsigned int tS = 50) 
+SDL_Renderer *SDLJeu::getRenderer() const
+{
+    return renderer;
+}
+
+SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
 {
     tailleSprite = tS;
+    longeur = x;
+    hauteur = y;
+
     // Initialisation de la SDL
-    if (SDL_Init(SDL_INIT_VIDEO| SDL_INIT_AUDIO | SDL_INIT_EVENTS) < 0)
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_EVENTS) < 0)
     {
         cout << "Erreur lors de l'initialisation de la SDL : " << SDL_GetError() << endl;
         SDL_Quit();
@@ -34,20 +42,19 @@ SDLJeu::SDLJeu(Terrain ter, unsigned int tS = 50)
         exit(1);
     }
     int imgFlags = IMG_INIT_PNG | IMG_INIT_JPG;
-    
+
     if (!(IMG_Init(imgFlags) & imgFlags))
     {
         cout << "SDL_image could not initialize! SDL_image Error: " << IMG_GetError() << endl;
         SDL_Quit();
         exit(1);
     }
-   
-        withSound = true;
+
+    withSound = true;
     int dimx, dimy;
-    dimx = ter.getDimX(); //treba tut vivesty dimentionu terra---------------------------------------------------------------------------------------
-    dimy = ter.getDimY();
-    dimx = dimx * tailleSprite;
-    dimy = dimy * tailleSprite;
+    dimx = longeur * tailleSprite;
+    dimy = hauteur * tailleSprite;
+
     // Creation de la fenetre
     window = SDL_CreateWindow("Terra", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, dimx, dimy, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
     if (window == nullptr)
@@ -68,7 +75,7 @@ SDLJeu::SDLJeu(Terrain ter, unsigned int tS = 50)
     im_ocean.loadFromFile("data/images/ocean.png", renderer);
     im_forret.loadFromFile("data/images/arbre.png", renderer);
     im_grass.loadFromFile("data/images/grass.png", renderer);
-    im_maison.loadFromFile("data/images/maison.png",renderer);
+    im_maison.loadFromFile("data/images/maison.png", renderer);
     // FONTS
     font = TTF_OpenFont("data/Text_font.ttf", 50);
     if (font == nullptr)
@@ -80,22 +87,20 @@ SDLJeu::SDLJeu(Terrain ter, unsigned int tS = 50)
         exit(1);
     }
 
-
     // SONS
-    //if (withSound)
+    // if (withSound)
     //{
-     //   sound = Mix_LoadWAV("data/son.wav");
-      //  if (sound == nullptr)
-      //      sound = Mix_LoadWAV("../data/son.wav");
-      //  if (sound == nullptr)
-      //  {
-      //      cout << "Failed to load son.mp3! SDL_mixer Error: " << Mix_GetError() << endl;
-      //      SDL_Quit();
-       //     exit(1);
-      //  }
-   // }
+    //   sound = Mix_LoadWAV("data/son.wav");
+    //  if (sound == nullptr)
+    //      sound = Mix_LoadWAV("../data/son.wav");
+    //  if (sound == nullptr)
+    //  {
+    //      cout << "Failed to load son.mp3! SDL_mixer Error: " << Mix_GetError() << endl;
+    //      SDL_Quit();
+    //     exit(1);
+    //  }
+    // }
 }
-
 
 SDLJeu::~SDLJeu()
 {
@@ -109,6 +114,7 @@ SDLJeu::~SDLJeu()
     SDL_DestroyWindow(window);
     SDL_Quit();
 }
+
 void SDLJeu::sdlAff(Terrain ter, Personage per)
 {
     // Remplir l'écran de blanc
@@ -116,66 +122,61 @@ void SDLJeu::sdlAff(Terrain ter, Personage per)
     SDL_RenderClear(renderer);
     unsigned int x, y;
 
-
     // Afficher les sprites des murs et des pastilles
     for (x = 0; x < ter.getDimX(); ++x)
     {
         for (y = 0; y < ter.getDimY(); ++y)
         {
-            //definer - copy  de case de terrain sur les coordonnais x y 
-            Case definer = ter.getCase_FromTerrain(x,y);
+            // definer - copy  de case de terrain sur les coordonnais x y
+            Case definer = ter.getCase_FromTerrain(x, y);
 
-            // ajouter les texturess sur renderer 
+            // ajouter les texturess sur renderer
             switch (definer.getType())
             {
-                //case s'il y a grasse
-                case Case::Terre:
-                    switch(definer.getOccupationType())
-                    {
-                        //si terrain n'est pas occuper
-                        case Case::Aucun:
-                        im_grass.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
-                        break;
-
-                        //si terrain est occuper par une maison
-                        case Case::Maison:
-                        im_maison.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite,tailleSprite);
-                        break;
-
-                        //si terrain est occuper par un personnage 
-                        case Case::Personnage:
-                        im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
-                        break;
-                    }
-
+            // case s'il y a grasse
+            case Case::Terre:
+                switch (definer.getOccupationType())
+                {
+                // si terrain n'est pas occuper
+                case Case::Aucun:
+                    im_grass.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
                     break;
+                // si terrain est occuper par une maison
+                case Case::Maison:
+                    im_maison.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
+                    break;
+                // si terrain est occuper par un personnage
+                case Case::Personnage:
+                    im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
+                    break;
+                }
+                break;
 
-                //case s'il y a forret
-                case Case::Foret:
-                    im_forret.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
-                    break;
-                //case s'il y a Ocean
-                case Case::Ocean:
-                    im_ocean.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
-                    break;
-                default:
-                    std::cerr << "Невідомий тип клітинки: " << definer.getType() << std::endl;
-                    break;
+            // case s'il y a forret
+            case Case::Foret:
+                im_forret.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
+                break;
+            // case s'il y a Ocean
+            case Case::Ocean:
+                im_ocean.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
+                break;
+            default:
+                std::cerr << "Невідомий тип клітинки: " << definer.getType() << std::endl;
+                break;
             }
         }
     }
-    //affichage de personnage
-    
-    im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
+    // affichage de personnage
 
+    im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
 
     // Afficher des enemis en future
     //
     //
     //
     //
-    //im_enemis.draw(renderer, fan.getX() * TAILLE_SPRITE, fan.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
-    
+    // im_enemis.draw(renderer, fan.getX() * TAILLE_SPRITE, fan.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
+
     // Ecrire un titre par dessus
     SDL_Rect positionTitre;
     positionTitre.x = 270;
@@ -185,8 +186,7 @@ void SDLJeu::sdlAff(Terrain ter, Personage per)
     SDL_RenderCopy(renderer, font_im.getTexture(), nullptr, &positionTitre);
     SDL_RenderPresent(renderer);
 }
-
-
+/*
 bool SDLJeu::sdlFermeture()
 {
     SDL_Event event;
@@ -198,11 +198,39 @@ bool SDLJeu::sdlFermeture()
         }
     }
     return false;
-}
+}*/
 
-void SDLJeu::sdlAffPersonage( Personage per)
-{   
+void SDLJeu::sdlAffPersonage(Personage per)
+{
     im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
     SDL_RenderPresent(renderer);
 }
 
+void SDLJeu::boucle()
+{
+    Event ev;
+    Game game(longeur, hauteur);
+    while (SDL_PollEvent(&event))
+    {
+        switch (event.type)
+        {
+        case SDL_QUIT:
+            ev.fermer = true;
+            break;
+        case SDL_KEYDOWN:
+            ev.sourisClique = false;
+            ev.clavierClique = true;
+            ev.derniereTouche = static_cast<char>(event.key.keysym.sym);
+            break;
+        case SDL_MOUSEBUTTONDOWN:
+            ev.clavierClique = false;
+            ev.sourisClique = true;
+            ev.sourisX = ((int)event.button.x + 1) / tailleSprite;
+            ev.sourisY = ((int)event.button.x + 1) / tailleSprite;
+            break;
+        default:
+            break;
+        }
+        game.update(ev);
+    }
+}

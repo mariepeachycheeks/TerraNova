@@ -2,6 +2,8 @@
 #define _PERSONAGE_H
 
 #include <vector>
+#include "Events.h"
+#include <SDL2/SDL.h>
 
 using namespace std;
 typedef pair<int, int> Pair;
@@ -20,7 +22,8 @@ public:
     int getY() const;
     void move(int posX, int posY); // Method to move the personage
     void moveOneSquare(int posX, int posY);
-    void updatePersonage(int x, int y);
+    void updatePersonage(Event e);
+    void getPersonage(int x, int y);
     // void moveNew(const Game *t);
 };
 

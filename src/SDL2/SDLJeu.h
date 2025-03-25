@@ -1,7 +1,6 @@
 #ifndef _SDLJEU_H
 #define _SDLJEU_H
 
-
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL_image.h>
@@ -17,9 +16,10 @@
 class SDLJeu
 {
 private:
-    unsigned int tailleSprite;
+    unsigned int tailleSprite, longeur, hauteur;
     SDL_Window *window;
     SDL_Renderer *renderer;
+    SDL_Event event;
 
     TTF_Font *font;
 
@@ -39,12 +39,13 @@ private:
     bool touche;
 
 public:
-    SDLJeu( Terrain ter, unsigned int tS );
+    SDLJeu(unsigned int x, unsigned int y, unsigned int tS);
     ~SDLJeu();
-    bool sdlFermeture();
+    // bool sdlFermeture();
     void sdlAff(Terrain ter, Personage per);
-    void sdlAffPersonage( Personage per);
-    SDL_Renderer* getRenderer() const;
+    void sdlAffPersonage(Personage per);
+    SDL_Renderer *getRenderer() const;
+    void boucle();
 };
 
 #endif

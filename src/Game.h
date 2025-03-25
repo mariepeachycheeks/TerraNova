@@ -3,6 +3,7 @@
 
 #include "Terrain.h"
 #include "Personage.h"
+#include "Events.h"
 #include <vector>
 
 using namespace std;
@@ -22,9 +23,10 @@ public:
     // void move(unsigned int positionPersonnage, int xFin, int yFin);
     void addPersonage(const Personage &p);
     const Personage *getPersonage(unsigned int posPersonage);
+    const Personage *getPersonage(int xPos, int yPos);
     const Terrain *getTerrain() const;
-    void update(int x, int y);
-    // void startGame();
+    void update(Event ev);
+    //  void startGame();
 };
 
 #endif
