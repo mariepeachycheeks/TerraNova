@@ -47,9 +47,9 @@ public:
 
     void cutForest_onTerrain(unsigned int x, unsigned int y);
 
-    Maison* buildHouse_onTerrain(unsigned int x, unsigned int y);
+    void buildHouse_onTerrain(unsigned int x, unsigned int y);
 
-    void destroyHouse_onTerrain(const Maison& m);
+    void destroyHouse_onTerrain(const Maison& m); //dorobiti
 
     unsigned int countForet() const;
 
