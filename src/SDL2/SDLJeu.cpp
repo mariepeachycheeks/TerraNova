@@ -263,6 +263,8 @@ void SDLJeu::boucle()
             ev.sourisClique = false;
             ev.derniereTouche = NULL;
             ev.clavierClique = false;
+            ev.sourisY = NULL;
+            ev.sourisY = NULL;
 
         }
     }
