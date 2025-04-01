@@ -42,7 +42,7 @@ public:
     SDLJeu(unsigned int x, unsigned int y, unsigned int tS);
     ~SDLJeu();
     // bool sdlFermeture();
-    void sdlAff(Terrain ter, Personage per);
+    void sdlAff(Terrain * ter, Personage * per);
     void sdlAffPersonage(Personage per);
     SDL_Renderer *getRenderer() const;
     void boucle();

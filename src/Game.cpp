@@ -26,12 +26,12 @@ void Game::addPersonage(const Personage &p)
     personages.push_back(p);
 }
 
-const Personage *Game::getPersonage(unsigned int posPersonage)
+Personage *Game::getPersonage(unsigned int posPersonage)
 {
     return &personages.at(posPersonage);
 }
 
-const Personage *Game::getPersonage(int xPos, int yPos)
+Personage *Game::getPersonage(int xPos, int yPos)
 {
 
     Personage p;
@@ -47,7 +47,7 @@ const Personage *Game::getPersonage(int xPos, int yPos)
     }
 }
 
-const Terrain *Game::getTerrain() const
+Terrain *Game::getTerrain() 
 {
     return &terrain;
 }
@@ -108,6 +108,7 @@ void Personage::updatePersonage(Event e)
     }
 }
 
+<<<<<<< HEAD
 
 Event::Event()
 {
@@ -143,3 +144,19 @@ void Game::updateTerrain(Event e)
     
     Terrain.cutForest_onTerrain_newVersion(e);
 }
+=======
+unsigned int Game::getXTerrain()
+{
+    return terrain.getDimX();
+}
+
+unsigned int Game::getYTerrain()
+{
+    return terrain.getDimY();
+}
+
+unsigned int Game::quantitePersonages()
+{
+    return personages.size();
+}
+>>>>>>> c687e8a816ff10c380a68d14d1b5d07f5f5a3f68

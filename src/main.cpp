@@ -1,10 +1,10 @@
 #include "Personage.h"
 #include "Terrain.h"
-#include "Personage.h"
+
 #include <iostream>
 using namespace std;
 
-int main()
+int main(int argc, char* argv[])
 {
     int x;
     int y;

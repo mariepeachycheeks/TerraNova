@@ -115,7 +115,7 @@ SDLJeu::~SDLJeu()
     SDL_Quit();
 }
 
-void SDLJeu::sdlAff(Terrain ter, Personage per)
+void SDLJeu::sdlAff(Terrain * ter, Personage * per)
 {
     // Remplir l'écran de blanc
     SDL_SetRenderDrawColor(renderer, 15, 170, 255, 255);
@@ -123,12 +123,12 @@ void SDLJeu::sdlAff(Terrain ter, Personage per)
     unsigned int x, y;
 
     // Afficher les sprites des murs et des pastilles
-    for (x = 0; x < ter.getDimX(); ++x)
+    for (x = 0; x < ter->getDimX(); ++x)
     {
-        for (y = 0; y < ter.getDimY(); ++y)
+        for (y = 0; y < ter->getDimY(); ++y)
         {
             // definer - copy  de case de terrain sur les coordonnais x y
-            Case definer = ter.getCase_FromTerrain(x, y);
+            Case definer = ter->getCase_FromTerrain(x, y);
 
             // ajouter les texturess sur renderer
             switch (definer.getType())
@@ -147,7 +147,7 @@ void SDLJeu::sdlAff(Terrain ter, Personage per)
                     break;
                 // si terrain est occuper par un personnage
                 case Case::Personnage:
-                    im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
+                    im_personage.draw(renderer, per->getX() * tailleSprite, per->getY() * tailleSprite, tailleSprite, tailleSprite);
                     break;
                 }
                 break;
@@ -168,7 +168,7 @@ void SDLJeu::sdlAff(Terrain ter, Personage per)
     }
     // affichage de personnage
 
-    im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
+    im_personage.draw(renderer, per->getX() * tailleSprite, per->getY() * tailleSprite, tailleSprite, tailleSprite);
 
     // Afficher des enemis en future
     //
@@ -210,27 +210,37 @@ void SDLJeu::boucle()
 {
     Event ev;
     Game game(longeur, hauteur);
-    while (SDL_PollEvent(&event))
+    while(!ev.fermer)
     {
-        switch (event.type)
+        while (SDL_PollEvent(&event))
         {
-        case SDL_QUIT:
-            ev.fermer = true;
-            break;
-        case SDL_KEYDOWN:
-            ev.sourisClique = false;
-            ev.clavierClique = true;
-            ev.derniereTouche = static_cast<char>(event.key.keysym.sym);
-            break;
-        case SDL_MOUSEBUTTONDOWN:
-            ev.clavierClique = false;
-            ev.sourisClique = true;
-            ev.sourisX = ((int)event.button.x + 1) / tailleSprite;
-            ev.sourisY = ((int)event.button.x + 1) / tailleSprite;
-            break;
-        default:
-            break;
+            switch (event.type)
+            {
+            case SDL_QUIT:
+                ev.fermer = true;
+                break;
+            case SDL_KEYDOWN:
+                ev.sourisClique = false;
+                ev.clavierClique = true;
+                ev.derniereTouche = static_cast<char>(event.key.keysym.sym);
+                break;
+            case SDL_MOUSEBUTTONDOWN:
+                ev.clavierClique = false;
+                ev.sourisClique = true;
+                ev.sourisX = ((int)event.button.x + 1) / tailleSprite;
+                ev.sourisY = ((int)event.button.y + 1) / tailleSprite;
+                break;
+            default:
+                break;
+            }
+
+
+        for(unsigned int i =0 ; i < game.quantitePersonages();i++)
+        {
+            Personage * p = game.getPersonage(i);
+            sdlAff(game.getTerrain(),p);
         }
-        game.update(ev);
+            game.update(ev);
+        }
     }
 }
