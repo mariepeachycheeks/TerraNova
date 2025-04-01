@@ -2,6 +2,7 @@
 #include "Terrain.h"
 #include "Case.h"
 #include "Maison.h"
+#include "Events.h"
 #include <vector>
 
 
@@ -149,6 +150,11 @@ const vector<vector<Case> > & Terrain::getGrid() const
     return grid; 
 }
 
+const vector<Maison> & Terrain::getHouses() const
+ {
+    return houses; 
+}
+
 bool Terrain:: isTerre(unsigned int x, unsigned int y)
 {
 
@@ -168,6 +174,25 @@ bool Terrain::isValidCase(unsigned int x, unsigned int y)
 }
 
 
+
+
+
+void Terrain:: cutForest_onTerrain_newVersion(Event e)
+{
+    if (e.sourisClique)
+    {
+  if (isValidCase(e.sourisX, e.sourisY)) {
+        if (grid[e.sourisX][e.sourisY].cutForest()) {
+            wood += 5;
+        }
+       
+    }
+    cout<<"wood after cut "<<wood<<endl;
+    }
+}
+
+
+
 void Terrain:: cutForest_onTerrain(unsigned int x, unsigned int y)
 {
   if (isValidCase(x, y)) {
@@ -185,10 +210,10 @@ void Terrain:: cutForest_onTerrain(unsigned int x, unsigned int y)
     if (isValidCase(x, y) && isValidCase(x + 1, y) &&
         isValidCase(x, y + 1) && isValidCase(x + 1, y + 1)&& wood >= 15) 
         {
-        if(!(grid[x][y].isOccupied()) &&
-           !(grid[x+1][y].isOccupied()) &&
-           !(grid[x][y+1].isOccupied()) &&
-           !(grid[x+1][y+1].isOccupied())){
+        if(not(grid[x][y].isOccupied()) &&
+           not(grid[x+1][y].isOccupied()) &&
+           not(grid[x][y+1].isOccupied()) &&
+           not(grid[x+1][y+1].isOccupied())){
 
             if(grid[x][y].getType()==Case::Terre &&
                grid[x+1][y].getType()==Case::Terre &&
@@ -229,9 +254,10 @@ void Terrain::destroyHouse_onTerrain(const Maison& m)
     int x = m.getMX();
     int y = m.getMY();
 
-     if (isValidCase(x, y) && isValidCase(x + 1, y) &&
-        isValidCase(x, y + 1) && isValidCase(x + 1, y + 1) && m.getScore()==0) 
-    {
+    cout << "Trying to remove house at (" << x << ", " << y << ")" << endl;
+    /* if (isValidCase(x, y) && isValidCase(x + 1, y) &&
+        isValidCase(x, y + 1) && isValidCase(x + 1, y + 1) && m.getScore()==0) */
+    
 
         if(grid[x][y].getOccupationType()==Case::Maison &&
                grid[x+1][y].getOccupationType()==Case::Maison &&
@@ -245,23 +271,28 @@ void Terrain::destroyHouse_onTerrain(const Maison& m)
         grid[x + 1][y + 1].destroyHouse();
 
 
-        for (auto check = houses.begin(); check != houses.end(); ++check) 
-            {
-                if (check->getMX() == x && check->getMY() == y) 
-                {
-                    houses.erase(check); 
-                    cout << "Maison at (" << x << ", " << y << ") destroyed and removed from the vector." << endl;
-                    
-                }
-            }
+
+       for (auto check = houses.begin(); check != houses.end(); ) {
+    cout << "Checking house at (" << check->getMX() << ", " << check->getMY() << ")" << endl;
+    if (check->getMX() == x && check->getMY() == y) {
+        
+        check = houses.erase(check);  // Update iterator after deletion
+        cout << "Maison at (" << x << ", " << y << ") destroyed and removed from the vector." << endl;
+        return; // Exit the function after removal
+    } else {
+        ++check; // Increment if not removed
+    }
+}
+
 
             
             cout << "house is not found in the tableau." << endl;
         
                }else cout<<"its not a house"<<endl;
        
-    }
     
+    cout << "Taille actuelle de houses: " << houses.size() << endl;
+
  }
 
 
@@ -288,9 +319,6 @@ unsigned int  Terrain:: countForet()const
 }
     
   
-
-
-
 
 
 void Terrain:: updateForest()

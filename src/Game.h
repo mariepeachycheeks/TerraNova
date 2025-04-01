@@ -26,6 +26,7 @@ public:
     const Personage *getPersonage(int xPos, int yPos);
     const Terrain *getTerrain() const;
     void update(Event ev);
+    //void updateTerrain(Event ev, const Personage p);
     //  void startGame();
 };
 

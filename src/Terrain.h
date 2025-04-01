@@ -2,6 +2,7 @@
 #define _Terrain_H
 #include "Case.h"
 #include "Maison.h"
+#include "Events.h"
 #include <vector>
 using namespace std;
 
@@ -30,6 +31,7 @@ public:
     Case& getCase_FromTerrain( unsigned int x,  unsigned int y) ;
 
     const std::vector<std::vector<Case> >& getGrid() const;
+    const std::vector<Maison> & getHouses() const;
 
     void afficherTerrain() const;
 
@@ -40,6 +42,8 @@ public:
     bool isTerre(unsigned int x, unsigned int y);
 
     bool isValidCase(unsigned int x, unsigned int y);
+
+    void cutForest_onTerrain_newVersion(Event e);
 
     void cutForest_onTerrain(unsigned int x, unsigned int y);
 
