@@ -236,15 +236,15 @@ void Terrain::buildHouse_onTerrain(unsigned int x, unsigned int y)
             // return nullptr;
         }
     }
-    else if
+    else 
     {
         cout << "case is not valid" << endl;
         // return nullptr;
     }
-    else
+   /*else
     {
         cout << "case is not valid" << endl; // return nullptr;
-    }
+    }*/ 
 }
 
 void Terrain::destroyHouse_onTerrain(const Maison &m)
