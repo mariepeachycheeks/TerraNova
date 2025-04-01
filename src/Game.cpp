@@ -67,7 +67,7 @@ void Game::update(Event e)
             {
                 personages[i].chosen = true; // ajouter sleep for
             }
-            if ((personages[i].chosen == true) && (e.sourisX != posX) && (e.sourisY != posY))
+            if ((personages[i].chosen == true) && (e.sourisX != posX) || (e.sourisY != posY))
             {
 
                 personages[i].move(e.sourisX, e.sourisY);
