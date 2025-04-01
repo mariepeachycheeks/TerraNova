@@ -75,7 +75,8 @@ void Game::update(Event e)
                 terrain.cutForest_onTerrain_newVersion(e);
                 /*if (e.toucheConstuire){
                 terrain::buildHouse_onTerrain(e.sourisX, e.sourisY);}*/
-                chosen = false;
+                personages[i].chosen = false;
+                cout << i << " " << personages[i].chosen << endl;
             }
         }
 
