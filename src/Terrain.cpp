@@ -321,6 +321,12 @@ void Terrain:: updateForest()
 }
 }
 
+unsigned int Terrain::getWood()
+{
+    return wood;
+}
+
+
 /*switch (grid[y][x]) {
     case Ocean:
         // Handle Ocean case (e.g., leave as it is)

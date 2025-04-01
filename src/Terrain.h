@@ -50,6 +50,8 @@ public:
     unsigned int countForet() const;
 
     void updateForest();
+    
+    unsigned int getWood();
 
     //void forestUpdate();
 };
