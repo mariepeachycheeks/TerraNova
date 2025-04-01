@@ -12,10 +12,11 @@ class Personage
 {
 private:
     int m_x, m_y;
-    bool chosen;
+
     vector<Pair> findWay(int xFin, int yFin); // Function declaration
 
 public:
+    bool chosen;
     Personage();
     Personage(int x, int y);
     int getX() const;
