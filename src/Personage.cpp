@@ -87,7 +87,7 @@ void Personage::updatePersonage(Event e)
         {
             chosen = true; // ajouter sleep for
         }
-        if ((chosen == true) && (e.sourisX != m_x) && (e.sourisY != m_y))
+        if ((chosen == true) && ((e.sourisX != m_x) || (e.sourisY != m_y)))
         {
             move(e.sourisX, e.sourisY);
             chosen = false;

@@ -22,10 +22,14 @@ public:
     // vector<Pair> findWayA(int xStart, int yStart, int xFin, int yFin);
     // void move(unsigned int positionPersonnage, int xFin, int yFin);
     void addPersonage(const Personage &p);
-    const Personage *getPersonage(unsigned int posPersonage);
-    const Personage *getPersonage(int xPos, int yPos);
-    const Terrain *getTerrain() const;
+    Personage *getPersonage(unsigned int posPersonage);
+    Personage *getPersonage(int xPos, int yPos);
+    Terrain *getTerrain();
     void update(Event ev);
+    unsigned int getXTerrain();
+    unsigned int getYTerrain();
+    unsigned int quantitePersonages();
+
     //  void startGame();
 };
 
