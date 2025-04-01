@@ -47,17 +47,39 @@ Personage *Game::getPersonage(int xPos, int yPos)
     }
 }
 
-Terrain *Game::getTerrain() 
+Terrain *Game::getTerrain()
 {
     return &terrain;
 }
 
 void Game::update(Event e)
 {
+
     // terrain.updateTerrain(x, y);
     for (unsigned int i = 0; i < personages.size(); ++i)
     {
-        personages[i].updatePersonage(e);
+        int posX, posY;
+        posX = personages[i].getX();
+        posY = personages[i].getY();
+        if (e.sourisClique)
+        {
+
+            if ((e.sourisX == posX) && (e.sourisY == posY))
+            {
+                personages[i].chosen = true; // ajouter sleep for
+            }
+            if ((personages[i].chosen == true) && (e.sourisX != posX) && (e.sourisY != posY))
+            {
+
+                personages[i].move(e.sourisX, e.sourisY);
+                terrain.cutForest_onTerrain_newVersion(e);
+                /*if (e.toucheConstuire){
+                terrain::buildHouse_onTerrain(e.sourisX, e.sourisY);}*/
+                chosen = false;
+            }
+        }
+
+        // personages[i].updatePersonage(e);
     }
 }
 
