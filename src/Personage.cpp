@@ -56,12 +56,20 @@ vector<Pair> Personage::findWay(int xFin, int yFin)
 
 void Personage::move(int xFin, int yFin)
 {
+    // mettre a l'heure qui l'est chrono
     vector<Pair> path = findWay(xFin, yFin);
     cout << endl;
     while (!path.empty())
     {
         Pair currentPair = path.front();
+        // est-ce que le temps est ecoule
+        // if (chrono.hasElapsed())
+        //{
+        SDL_Delay(150);
         moveOneSquare(currentPair.first, currentPair.second);
+        // mettre a l'heure qui l'est chrono
+        //}
+
         // cout pour debbuger
         cout << "(" << currentPair.first << ", " << currentPair.second << ") ";
         path.erase(path.begin());
@@ -70,12 +78,11 @@ void Personage::move(int xFin, int yFin)
 
 void Personage::moveOneSquare(int posX, int posY)
 {
-    // Chronolog(10).hasElapsed();
 
     m_x = posX;
     m_y = posY;
     cout << "Moved to: (" << m_x << ", " << m_y << ")" << endl;
-    SDL_Delay(150);
+    // SDL_Delay(150);
 }
 
 void Personage::updatePersonage(Event e)

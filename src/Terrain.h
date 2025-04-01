@@ -2,6 +2,7 @@
 #define _Terrain_H
 #include "Case.h"
 #include "Maison.h"
+#include "Events.h"
 #include <vector>
 using namespace std;
 
@@ -30,6 +31,7 @@ public:
     Case& getCase_FromTerrain( unsigned int x,  unsigned int y) ;
 
     const std::vector<std::vector<Case> >& getGrid() const;
+    const std::vector<Maison> & getHouses() const;
 
     void afficherTerrain() const;
 
@@ -41,11 +43,13 @@ public:
 
     bool isValidCase(unsigned int x, unsigned int y);
 
+    void cutForest_onTerrain_newVersion(Event e);
+
     void cutForest_onTerrain(unsigned int x, unsigned int y);
 
-    Maison* buildHouse_onTerrain(unsigned int x, unsigned int y);
+    void buildHouse_onTerrain(unsigned int x, unsigned int y);
 
-    void destroyHouse_onTerrain(const Maison& m);
+    void destroyHouse_onTerrain(const Maison& m); //dorobiti
 
     unsigned int countForet() const;
 

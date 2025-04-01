@@ -1,6 +1,8 @@
 #ifndef _CASE_H
 #define _CASE_H
 
+#include "Maison.h"
+
 class Case
 {
  

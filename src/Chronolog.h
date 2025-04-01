@@ -20,12 +20,14 @@ public:
     }
 
     bool hasElapsed() {
-        
+         cout << "hasElapsed() appelé !" << endl;
         auto now = std::chrono::steady_clock::now(); 
 
         auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - lastTime);
 
-        if (elapsed.count() == interval.count()) {
+        cout << "Temps écoulé : " << elapsed.count() << " ms, Intervalle : " << interval.count() << " ms" << endl;
+
+        if (elapsed.count() >= interval.count()) {
             lastTime = now; 
             return true; 
         }
