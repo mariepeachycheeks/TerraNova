@@ -26,6 +26,7 @@ public:
     Personage *getPersonage(int xPos, int yPos);
     Terrain *getTerrain();
     void update(Event ev);
+    //void updateTerrain(Event ev, const Personage p);
     unsigned int getXTerrain();
     unsigned int getYTerrain();
     unsigned int quantitePersonages();

@@ -1,7 +1,7 @@
 #include<iostream>
 #include "Case.h"
 #include <vector>
-
+#include "Maison.h"
 
 
 #include <cassert> //for assert
@@ -25,7 +25,7 @@ Case:: Case(unsigned int x_given, unsigned int y_given, Case:: Type_Case caseTyp
 
 }
 
-Case& Case::getCase() {
+Case& Case::getCase()  {
     return *this;}
 
 void Case::initializeCase_Terre()
