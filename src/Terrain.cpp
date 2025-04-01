@@ -205,7 +205,7 @@ void Terrain:: cutForest_onTerrain(unsigned int x, unsigned int y)
 
 }
 
- Maison* Terrain::buildHouse_onTerrain(unsigned int x, unsigned int y)
+ void Terrain::buildHouse_onTerrain(unsigned int x, unsigned int y)
  {
     if (isValidCase(x, y) && isValidCase(x + 1, y) &&
         isValidCase(x, y + 1) && isValidCase(x + 1, y + 1)&& wood >= 15) 
@@ -233,13 +233,13 @@ void Terrain:: cutForest_onTerrain(unsigned int x, unsigned int y)
 
          Maison* newMaison = new Maison(x, y);  
          houses.push_back(*newMaison);          
-        return newMaison;       
+               
 
-               }else {cout<<"it is not a terre"<<endl; return nullptr;}
-           }else {cout<<"this case is already occupied"<<endl; return nullptr;}
+               }else {cout<<"it is not a terre"<<endl;}
+           }else {cout<<"this case is already occupied"<<endl; }
        
     }
-    else {cout<<"case is not valid"<<endl; return nullptr;}
+    else {cout<<"case is not valid"<<endl; }
 
  }
 
