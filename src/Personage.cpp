@@ -93,9 +93,11 @@ void Personage::updatePersonage(Event e)
         if ((e.sourisX == m_x) && (e.sourisY == m_y))
         {
             chosen = true; // ajouter sleep for
+            cout << "fadfaasfasfasff";
         }
         if ((chosen == true) && ((e.sourisX != m_x) || (e.sourisY != m_y)))
         {
+            cout << "fadfaasfasfasff";
             move(e.sourisX, e.sourisY);
             chosen = false;
         }
