@@ -54,7 +54,7 @@ Terrain *Game::getTerrain()
 
 void Game::update(Event e)
 {
-    // terrain.updateTerrain(x, y);
+    terrain.updateForest();
     for (unsigned int i = 0; i < personages.size(); ++i)
     {
         int posX, posY;
