@@ -7,6 +7,7 @@
 #include <SDL2/SDL_mixer.h>
 #include "../Terrain.h"
 #include "../Personage.h"
+#include "../Game.h"
 #include "SDLSprite.h"
 #include "../Case.h"
 
@@ -42,7 +43,7 @@ public:
     SDLJeu(unsigned int x, unsigned int y, unsigned int tS);
     ~SDLJeu();
     // bool sdlFermeture();
-    void sdlAff(Terrain * ter, Personage * per);
+    void sdlAff(Terrain * ter, Game game);
     void sdlAffPersonage(Personage per);
     SDL_Renderer *getRenderer() const;
     void boucle();
