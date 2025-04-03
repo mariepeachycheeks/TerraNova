@@ -236,12 +236,16 @@ void Terrain::buildHouse_onTerrain(unsigned int x, unsigned int y)
             // return nullptr;
         }
     }
+<<<<<<< HEAD
+    else
+=======
     else 
     {
         cout << "case is not valid" << endl;
         // return nullptr;
     }
    /*else
+>>>>>>> 2cecde25cc627c778cb987250ed469f57e04dabd
     {
         cout << "case is not valid" << endl; // return nullptr;
     }*/ 
@@ -339,6 +343,12 @@ void Terrain::updateForest()
         cout << "forest was successfuly updated" << endl;
     }
 }
+
+unsigned int Terrain::getWood()
+{
+    return wood;
+}
+
 
 /*switch (grid[y][x]) {
     case Ocean:

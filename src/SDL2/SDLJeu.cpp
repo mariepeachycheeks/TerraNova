@@ -2,6 +2,8 @@
 #include <time.h>
 #include <stdlib.h>
 #include <iostream>
+#include <string>
+
 #include "SDLJeu.h"
 #include "../Terrain.h"
 #include "../Personage.h"
@@ -115,7 +117,7 @@ SDLJeu::~SDLJeu()
     SDL_Quit();
 }
 
-void SDLJeu::sdlAff(Terrain * ter, Personage * per)
+void SDLJeu::sdlAff(Terrain * ter, Game game)
 {
     // Remplir l'écran de blanc
     SDL_SetRenderDrawColor(renderer, 15, 170, 255, 255);
@@ -146,9 +148,6 @@ void SDLJeu::sdlAff(Terrain * ter, Personage * per)
                     im_maison.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
                     break;
                 // si terrain est occuper par un personnage
-                case Case::Personnage:
-                    im_personage.draw(renderer, per->getX() * tailleSprite, per->getY() * tailleSprite, tailleSprite, tailleSprite);
-                    break;
                 }
                 break;
 
@@ -167,8 +166,12 @@ void SDLJeu::sdlAff(Terrain * ter, Personage * per)
         }
     }
     // affichage de personnage
-
-    im_personage.draw(renderer, per->getX() * tailleSprite, per->getY() * tailleSprite, tailleSprite, tailleSprite);
+    for(unsigned int i =0 ; i < game.quantitePersonages();i++)
+    {
+        Personage * p = game.getPersonage(i);
+        im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+    }
+    
 
     // Afficher des enemis en future
     //
@@ -178,9 +181,16 @@ void SDLJeu::sdlAff(Terrain * ter, Personage * per)
     // im_enemis.draw(renderer, fan.getX() * TAILLE_SPRITE, fan.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
 
     // Ecrire un titre par dessus
+    font_color.r = 137;
+    font_color.g = 27;
+    font_color.b = 27;
+    string text = "Tree score: " + to_string( ter->getWood());
+    font_im.setSurface(TTF_RenderText_Solid(font, text.c_str(), font_color));
+    font_im.loadFromCurrentSurface(renderer);
+
     SDL_Rect positionTitre;
-    positionTitre.x = 270;
-    positionTitre.y = 49;
+    positionTitre.x = (longeur - 4) * tailleSprite;
+    positionTitre.y = 0;
     positionTitre.w = 100;
     positionTitre.h = 30;
     SDL_RenderCopy(renderer, font_im.getTexture(), nullptr, &positionTitre);
@@ -234,13 +244,28 @@ void SDLJeu::boucle()
                 break;
             }
 
+            //actions
+            if(ev.clavierClique)
+            {
+                if(ev.derniereTouche == 'm')
+                {
+                    Personage p(10,10);
+                    game.addPersonage(p);
+                }
+                ev.derniereTouche = NULL;
+                ev.clavierClique = false;
+            }
 
-        for(unsigned int i =0 ; i < game.quantitePersonages();i++)
-        {
-            Personage * p = game.getPersonage(i);
-            sdlAff(game.getTerrain(),p);
-        }
+            sdlAff(game.getTerrain(),game);
             game.update(ev);
+
+            //destruction d`events
+            ev.sourisClique = false;
+            ev.derniereTouche = NULL;
+            ev.clavierClique = false;
+            ev.sourisY = NULL;
+            ev.sourisY = NULL;
+
         }
     }
 }

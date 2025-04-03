@@ -77,26 +77,26 @@ void Personage::move(int xFin, int yFin)
         if (chron.hasElapsed())
             moveOneSquare(pair.first, pair.second);
     }
-    /*Pair pair = path.front();
+/*Pair pair = path.front();
+cout << "(" << pair.first << ", " << pair.second << ") ";
+
+if (pair.first != xFin && pair.second != yFin)
+{
+    Pair pair = path.front();
+    // if (chron.hasElapsed())
+    //{
+    SDL_Delay(150);
+    cout << "renre dans la boucle" << xFin << " " << yFin << endl;
+    moveOneSquare(pair.first, pair.second);
+    //}
     cout << "(" << pair.first << ", " << pair.second << ") ";
 
-    if (pair.first != xFin && pair.second != yFin)
-    {
-        Pair pair = path.front();
-        // if (chron.hasElapsed())
-        //{
-        SDL_Delay(150);
-        cout << "renre dans la boucle" << xFin << " " << yFin << endl;
-        moveOneSquare(pair.first, pair.second);
-        //}
-        cout << "(" << pair.first << ", " << pair.second << ") ";
+    path.erase(path.begin());
+}
+moveOneSquare(xFin, yFin);*/
 
-        path.erase(path.begin());
-    }
-    moveOneSquare(xFin, yFin);*/
-
-    // Check if enough time has passed before moving
-    // Mettre now
+// Check if enough time has passed before moving
+// Mettre now
     /*if (chron.hasElapsed())
     {
         moveOneSquare(currentPair.first, currentPair.second);
