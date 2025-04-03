@@ -5,7 +5,7 @@
 #include "Maison.h"
 #include "Events.h"
 #include <vector>
-
+#include<math.h>
 // #include "winTxt.h"
 // #include "txtJeu.h"
 
