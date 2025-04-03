@@ -210,7 +210,7 @@ void Terrain::cutForest_onTerrain_newVersion(Event e)
     int pX=p.getX();
     int pY=p.getY();
 
-     if (e.homeInConststruction){
+     if (e.homeInConstruction){
      if(wood >= 15)
     {
          if (isValidCase(pX, pY) && isValidCase(pX + 1, pY) &&
