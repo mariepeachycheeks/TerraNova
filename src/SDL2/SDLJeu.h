@@ -25,6 +25,8 @@ private:
     TTF_Font *font;
 
     SDLSprite font_im;
+    SDLSprite font_im_menu1;
+    SDLSprite font_im_menu2;
     SDL_Color font_color;
 
     Mix_Chunk *sound;
@@ -36,6 +38,9 @@ private:
     SDLSprite im_personage;
     SDLSprite im_maison;
 
+    SDLSprite im_menu;
+    SDLSprite im_home_bottom;
+
     bool souris;
     bool touche;
 
@@ -43,8 +48,9 @@ public:
     SDLJeu(unsigned int x, unsigned int y, unsigned int tS);
     ~SDLJeu();
     // bool sdlFermeture();
-    void sdlAff(Terrain * ter, Game game);
+    void sdlAff(Terrain * ter, Game game, Event e);
     void sdlAffPersonage(Personage per);
+    void sdlAffMenu();
     SDL_Renderer *getRenderer() const;
     void boucle();
 };
