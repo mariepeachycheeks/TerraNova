@@ -15,7 +15,6 @@ using namespace std;
 
 Terrain::Terrain(unsigned int width, unsigned int height)
 {
-
     wood = 0;
     dx = width;
     dy = height;
@@ -33,28 +32,45 @@ Terrain::Terrain(unsigned int width, unsigned int height)
 
     srand(static_cast<unsigned int>(std::time(0)));
 
-    int terreWidth = dx * 0.8;
-    int terreHeight = dy * 0.8;
+    int centerX = dx / 2;
+    int centerY = dy / 2;
+    int radius = std::min(dx, dy) / 2.5;  // Defines the island size
 
-    int startX = (dx - terreWidth) / 2;
-    int startY = (dy - terreHeight) / 2;
-
-    for (int i = startX; i < startX + terreWidth; i++)
+    // Generate an island shape instead of a perfect rectangle
+    for (int i = 0; i < dx; i++)
     {
-        for (int j = startY; j < startY + terreHeight; j++)
+        for (int j = 0; j < dy; j++)
         {
-            grid[i][j].initializeCase_Terre();
+            int distX = i - centerX;
+            int distY = j - centerY;
+            double distance = sqrt(distX * distX + distY * distY);
+
+            // Smooth edges using a randomized threshold
+            if (distance < radius * (0.85 + 0.15 * ((rand() % 100) / 100.0)))
+            {
+                grid[i][j].initializeCase_Terre();
+            }
         }
     }
 
-    int totalTerreCells = terreWidth * terreHeight;
-    int numForests = totalTerreCells * 0.3;
+    // Count total land cells
+    int totalTerreCells = 0;
+    for (int i = 0; i < dx; i++)
+    {
+        for (int j = 0; j < dy; j++)
+        {
+            if (grid[i][j].getType() == Case::Terre)
+                totalTerreCells++;
+        }
+    }
 
+    int numForests = totalTerreCells * 0.3;
     int forestCount = 0;
+
     while (forestCount < numForests)
     {
-        int x = startX + (rand() % terreWidth);
-        int y = startY + (rand() % terreHeight);
+        int x = rand() % dx;
+        int y = rand() % dy;
 
         if (grid[x][y].getType() == Case::Terre)
         {
@@ -65,6 +81,7 @@ Terrain::Terrain(unsigned int width, unsigned int height)
 
     initialNB_Forest = forestCount;
 }
+
 
 unsigned int Terrain::getDimX() const
 {
@@ -142,7 +159,7 @@ size_t Terrain::getMaisonCount() const
     return houses.size();
 }
 
-const vector<vector<Case>> &Terrain::getGrid() const
+const vector<vector<Case> > &Terrain::getGrid() const
 {
     return grid;
 }
