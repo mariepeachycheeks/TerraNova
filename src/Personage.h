@@ -17,7 +17,7 @@ private:
     vector<Pair> findWay(int xFin, int yFin); // Function declaration
 
 public:
-    // Chronolog chrono;
+    Chronolog chron;
     bool chosen;
     Personage();
     Personage(int x, int y);
