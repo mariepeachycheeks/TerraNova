@@ -51,8 +51,10 @@ public:
     void sdlAff(Terrain * ter, Game game, Event e);
     void sdlAffPersonage(Personage per);
     void sdlAffMenu();
+    void sdlAffMenuMaison();
     SDL_Renderer *getRenderer() const;
     void boucle();
+    bool retrouverMaison(Game g, int x ,int y);
 };
 
 #endif

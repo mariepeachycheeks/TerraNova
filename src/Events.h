@@ -11,10 +11,12 @@ public:
     bool clavierClique;
     bool menuOpen;
     bool homeInConstruction;
+    bool homeMenuIsOpen;
     char derniereTouche;
     int sourisX, sourisY, propreX, propreY;
 
     Event();
+    void renouveller();
 };
 
 #endif
