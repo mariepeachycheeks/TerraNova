@@ -11,6 +11,7 @@ Event::Event()
     menuOpen = false;
     homeInConstruction = false;
     homeMenuIsOpen = false;
+    personageInCreation = false;
     derniereTouche = 0;
     sourisX = 0;
     sourisY = 0;
@@ -26,6 +27,7 @@ void Event::renouveller()
     menuOpen = false;
     homeInConstruction = false;
     homeMenuIsOpen = false;
+    personageInCreation = false;
     derniereTouche = 0;
     sourisX = 0;
     sourisY = 0;

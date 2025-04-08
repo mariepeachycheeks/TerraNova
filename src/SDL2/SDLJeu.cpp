@@ -316,38 +316,42 @@ void SDLJeu::boucle()
     Personage p(10,10);
     while(!ev.fermer)
     {
+        //DECLARATUON DES EVENTS
         while (SDL_PollEvent(&event))
         {
             switch (event.type)
             {
-            case SDL_QUIT:
-                ev.fermer = true;
-                break;
-            case SDL_KEYDOWN:
-                if(event.key.keysym.sym == SDLK_ESCAPE)
-                {               
-                    ev.renouveller();
-                }else
-                {
-                ev.sourisClique = false;
-                ev.clavierClique = true;
-                ev.derniereTouche = static_cast<char>(event.key.keysym.sym);
-                }
-                break;
-            case SDL_MOUSEBUTTONDOWN:
-                ev.clavierClique = false;
-                ev.sourisClique = true;
-                ev.propreX = event.button.x;
-                ev.propreY = event.button.y;
-                ev.sourisX = ((int)ev.propreX + 1) / tailleSprite;
-                ev.sourisY = ((int)ev.propreY + 1) / tailleSprite;
-                break;
-            default:
-                break;
+                case SDL_QUIT:
+                    ev.fermer = true;
+                    break;
+                case SDL_KEYDOWN:
+                    if(event.key.keysym.sym == SDLK_ESCAPE)
+                    {               
+                        ev.renouveller();
+                    }else
+                    {
+                    ev.sourisClique = false;
+                    ev.clavierClique = true;
+                    ev.derniereTouche = static_cast<char>(event.key.keysym.sym);
+                    }
+                    break;
+                case SDL_MOUSEBUTTONDOWN:
+                    ev.clavierClique = false;
+                    ev.sourisClique = true;
+                    ev.propreX = event.button.x;
+                    ev.propreY = event.button.y;
+                    ev.sourisX = ((int)ev.propreX + 1) / tailleSprite;
+                    ev.sourisY = ((int)ev.propreY + 1) / tailleSprite;
+                    break;
+                default:
+                    break;
             }
         }
 
-        //actions
+        //UPDADE DE JEU
+        game.update(ev);
+
+        //ACTION DES TOUCHES
         if(ev.clavierClique)
         {
             switch (ev.derniereTouche)
@@ -369,9 +373,9 @@ void SDLJeu::boucle()
 
         }    
 
-        sdlAff(game.getTerrain(),game,ev);
+        
 
-       
+        //ACTIONS AVEC CLIQUE SURIS
         if(ev.sourisClique)
         {
 
@@ -396,16 +400,26 @@ void SDLJeu::boucle()
                 ev.sourisY = NULL;
             }
 
+            //CREATION DE PERSONAGE
+            if(ev.personageInCreation)
+            {
+                ev.homeMenuIsOpen = false;
+                Personage p1(ev.sourisX,ev.sourisY);
+                game.addPersonage(p1);
+                ev.personageInCreation = false;
+                ev.sourisClique = false;
+                ev.sourisX = NULL;
+                ev.sourisY = NULL;
+                p1.~Personage();
+            }
+
             //ACTION POUR LE MENU DE MAISON
             if(ev.homeMenuIsOpen)
             {
                 ev.menuOpen = false;
-
-                cout << "Open";
                 if((ev.propreX >= longeur*4/5*tailleSprite && ev.propreX <= (longeur*4/5*tailleSprite + tailleSprite + 120 ) ) && (ev.propreY >= tailleSprite && ev.propreY <= tailleSprite*2))
                 {
-                    cout << "Itut";
-                    game.addPersonage(p);
+                    ev.personageInCreation = true;
                     ev.homeMenuIsOpen = false;
                 } 
 
@@ -413,6 +427,8 @@ void SDLJeu::boucle()
                 ev.sourisX = NULL;
                 ev.sourisY = NULL;
             }
+
+            
         }
        
         
@@ -428,11 +444,8 @@ void SDLJeu::boucle()
             }
         }
 
-
-        game.update(ev);
-
-
-        //AFFICHAGE ET UPDADE DE JEU
+        //AFFICAHGE DE JEU
+        sdlAff(game.getTerrain(),game,ev);
 
 
         //destruction d`events

@@ -12,6 +12,7 @@ public:
     bool menuOpen;
     bool homeInConstruction;
     bool homeMenuIsOpen;
+    bool personageInCreation;
     char derniereTouche;
     int sourisX, sourisY, propreX, propreY;
 
