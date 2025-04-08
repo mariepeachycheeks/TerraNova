@@ -26,6 +26,11 @@ void Game::addPersonage(const Personage &p)
     personages.push_back(p);
 }
 
+void Game::addMaison(const Maison &m)
+{
+    maisons.push_back(m);
+}
+
 Personage *Game::getPersonage(unsigned int posPersonage)
 {
     return &personages.at(posPersonage);
@@ -80,6 +85,8 @@ void Game::update(Event e)
         {
             // Terrain *t = getTerrain();
             terrain.buildHouse_onTerrain(e.sourisX, e.sourisY);
+            Maison m(e.sourisX, e.sourisY);
+            addMaison(m);
             e.homeInConstruction = false;
             e.sourisClique = false;
             // t = nullptr;
