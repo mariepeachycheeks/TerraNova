@@ -58,11 +58,11 @@ vector<Pair> Personage::findWay(int xFin, int yFin)
     }
 
     // cout pour debugger
-    cout << "Path: ";
-    for (int i = 0; i < path.size(); i++)
-    {
-        cout << "(" << path[i].first << ", " << path[i].second << ") ";
-    }
+    /*cout << "Path: ";
+     for (int i = 0; i < path.size(); i++)
+     {
+         cout << "(" << path[i].first << ", " << path[i].second << ") ";
+     }*/
 
     return path;
 }
@@ -122,8 +122,8 @@ void Personage::moveOneSquare(int posX, int posY)
 
     m_x = posX;
     m_y = posY;
-    cout << "Moved to: (" << m_x << ", " << m_y << ")" << endl;
-    // SDL_Delay(150);
+    // cout << "Moved to: (" << m_x << ", " << m_y << ")" << endl;
+    //  SDL_Delay(150);
 }
 
 void Personage::updatePersonage(Event e)

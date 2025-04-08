@@ -29,6 +29,11 @@ void Game::addPersonage(const Personage &p)
     personages.push_back(p);
 }
 
+void Game::addMaison(const Maison &m)
+{
+    maisons.push_back(m);
+}
+
 Personage *Game::getPersonage(unsigned int posPersonage)
 {
     return &personages.at(posPersonage);
@@ -113,7 +118,7 @@ void Game::update(Event& e)
     //CREE PERSONAGE
     if (e.personageInCreation)
     {
-        if(e.sourisClique)
+        if (e.sourisClique)
         {
             e.homeMenuIsOpen = false;
             Personage p1(e.sourisX, e.sourisY);

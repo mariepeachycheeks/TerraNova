@@ -9,38 +9,32 @@ using namespace std;
 class Maison
 {
 
-    private:
-        unsigned int mx, my;
-        unsigned int score;
-        unsigned int max_people;
-        unsigned int current_people;
+private:
+    unsigned int mx, my;
+    unsigned int score;
+    unsigned int max_people;
+    unsigned int current_people;
+vector<unsigned int> Person
 
-    public:
+    public : Maison(int x, int y);
 
-        Maison(unsigned int x, unsigned int y);
+    int getMX() const;
 
-        int getMX()const;
+    int getMY() const;
 
-        int getMY()const;
+    unsigned int getScore() const;
 
-        unsigned int getScore()const;
+    Maison &getMaison();
 
-        Maison& getMaison();
+    void personageEnter(unsigned int people);
 
-        void personageEnter(unsigned int people);
+    void personageExit(unsigned int people);
 
-        void personageExit(unsigned int people);
+    bool isInside(Personage p);
 
-        bool isInside(Personage p);
+    unsigned int damage(unsigned int damage);
 
-        unsigned int damage(unsigned int damage);
-
-        //void destroy();
-
-
-    
+    // void destroy();
 };
-
-
 
 #endif

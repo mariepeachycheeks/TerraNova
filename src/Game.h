@@ -4,6 +4,7 @@
 #include "Terrain.h"
 #include "Personage.h"
 #include "Events.h"
+#include "Maison.h"
 #include <vector>
 
 using namespace std;
@@ -13,6 +14,7 @@ class Game
 
 private:
     vector<Personage> personages;
+    vector<Maison> maisons;
     Terrain terrain;
     unsigned int tailleSprite;
     unsigned int tailleX;
@@ -38,6 +40,7 @@ public:
     {
         return &personages;
     }
+    void addMaison(const Maison &m);
     //  void startGame();
 };
 
