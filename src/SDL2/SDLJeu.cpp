@@ -117,7 +117,7 @@ SDLJeu::~SDLJeu()
     SDL_Quit();
 }
 
-void SDLJeu::sdlAff(Terrain * ter, Game game)
+void SDLJeu::sdlAff(Terrain *ter, Game game)
 {
     // Remplir l'écran de blanc
     SDL_SetRenderDrawColor(renderer, 15, 170, 255, 255);
@@ -147,7 +147,7 @@ void SDLJeu::sdlAff(Terrain * ter, Game game)
                 case Case::Maison:
                     im_maison.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
                     break;
-                // si terrain est occuper par un personnage
+                    // si terrain est occuper par un personnage
                 }
                 break;
 
@@ -166,12 +166,11 @@ void SDLJeu::sdlAff(Terrain * ter, Game game)
         }
     }
     // affichage de personnage
-    for(unsigned int i =0 ; i < game.quantitePersonages();i++)
+    for (unsigned int i = 0; i < game.quantitePersonages(); i++)
     {
-        Personage * p = game.getPersonage(i);
+        Personage *p = game.getPersonage(i);
         im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
     }
-    
 
     // Afficher des enemis en future
     //
@@ -184,7 +183,7 @@ void SDLJeu::sdlAff(Terrain * ter, Game game)
     font_color.r = 137;
     font_color.g = 27;
     font_color.b = 27;
-    string text = "Tree score: " + to_string( ter->getWood());
+    string text = "Tree score: " + to_string(ter->getWood());
     font_im.setSurface(TTF_RenderText_Solid(font, text.c_str(), font_color));
     font_im.loadFromCurrentSurface(renderer);
 
@@ -220,7 +219,7 @@ void SDLJeu::boucle()
 {
     Event ev;
     Game game(longeur, hauteur);
-    while(!ev.fermer)
+    while (!ev.fermer)
     {
         while (SDL_PollEvent(&event))
         {
@@ -244,28 +243,26 @@ void SDLJeu::boucle()
                 break;
             }
 
-            //actions
-            if(ev.clavierClique)
+            // actions
+            if (ev.clavierClique)
             {
-                if(ev.derniereTouche == 'm')
+                if (ev.derniereTouche == 'm')
                 {
-                    Personage p(10,10);
+                    Personage p(10, 10);
                     game.addPersonage(p);
                 }
                 ev.derniereTouche = NULL;
                 ev.clavierClique = false;
             }
 
-            sdlAff(game.getTerrain(),game);
             game.update(ev);
-
-            //destruction d`events
+            sdlAff(game.getTerrain(), game);
+            // destruction d`events
             ev.sourisClique = false;
             ev.derniereTouche = NULL;
             ev.clavierClique = false;
             ev.sourisY = NULL;
             ev.sourisY = NULL;
-
         }
     }
 }
