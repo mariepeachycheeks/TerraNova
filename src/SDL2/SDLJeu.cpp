@@ -402,7 +402,7 @@ void SDLJeu::boucle()
             }
 
             // CREATION DE PERSONAGE
-            if (ev.personageInCreation)
+            /*if (ev.personageInCreation)
             {
                 ev.homeMenuIsOpen = false;
                 Personage p1(ev.sourisX, ev.sourisY);
@@ -412,7 +412,7 @@ void SDLJeu::boucle()
                 ev.sourisX = NULL;
                 ev.sourisY = NULL;
                 p1.~Personage();
-            }
+            }*/
 
             // ACTION POUR LE MENU DE MAISON
             if (ev.homeMenuIsOpen)
@@ -431,7 +431,7 @@ void SDLJeu::boucle()
         }
 
         // CONSTUIR MAISON
-        if (ev.homeInConstruction)
+        /*if (ev.homeInConstruction)
         {
             if (ev.sourisClique)
             {
@@ -440,7 +440,7 @@ void SDLJeu::boucle()
                 ev.homeInConstruction = false;
                 t = nullptr;
             }
-        }
+        }*/
 
         // AFFICAHGE DE JEU
         sdlAff(game.getTerrain(), game, ev);

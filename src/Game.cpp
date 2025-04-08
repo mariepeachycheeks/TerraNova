@@ -56,12 +56,33 @@ void Game::update(Event e)
 {
     // cout << "Game update" << endl;
     terrain.updateForest();
+    if (e.personageInCreation)
+    {
+        e.homeMenuIsOpen = false;
+        Personage p1(e.sourisX, e.sourisY);
+        addPersonage(p1);
+        e.personageInCreation = false;
+        e.sourisClique = false;
+        e.sourisX = NULL;
+        e.sourisY = NULL;
+    }
     for (unsigned int i = 0; i < personages.size(); ++i)
     {
         int posX, posY;
         posX = personages[i].getX();
         posY = personages[i].getY();
         personages[i].updatePersonage(e);
+    }
+    if (e.homeInConstruction)
+    {
+        if (e.sourisClique)
+        {
+            // Terrain *t = getTerrain();
+            terrain.buildHouse_onTerrain(e.sourisX, e.sourisY);
+            e.homeInConstruction = false;
+            e.sourisClique = false;
+            // t = nullptr;
+        }
     }
 }
 
