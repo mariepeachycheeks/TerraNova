@@ -19,11 +19,14 @@ private:
 public:
     Chronolog chron;
     bool chosen;
+    bool movePersonnage;
+    vector<Pair> pathPersonage = {};
+    int indexPathPersonage = 0;
     Personage();
     Personage(int x, int y);
     int getX() const;
     int getY() const;
-    void move(int posX, int posY); // Method to move the personage
+    // void move(int posX, int posY, vector<Pair> path, Chronolog chron); // Method to move the personage
     void moveOneSquare(int posX, int posY);
     void updatePersonage(Event e);
     void getPersonage(int x, int y);

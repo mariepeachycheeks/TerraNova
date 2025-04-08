@@ -54,32 +54,14 @@ Terrain *Game::getTerrain()
 
 void Game::update(Event e)
 {
+    // cout << "Game update" << endl;
     terrain.updateForest();
     for (unsigned int i = 0; i < personages.size(); ++i)
     {
         int posX, posY;
         posX = personages[i].getX();
         posY = personages[i].getY();
-        if (e.sourisClique)
-        {
-
-            if ((e.sourisX == posX) && (e.sourisY == posY))
-            {
-                personages[i].chosen = true; // ajouter sleep for
-            }
-            if ((personages[i].chosen == true) && ((e.sourisX != posX) || (e.sourisY != posY)))
-            {
-
-                personages[i].move(e.sourisX, e.sourisY);
-                terrain.cutForest_onTerrain_newVersion(e);
-                /*if (e.toucheConstuire){
-                terrain::buildHouse_onTerrain(e.sourisX, e.sourisY);}*/
-                personages[i].chosen = false;
-                cout << i << " " << personages[i].chosen << endl;
-            }
-        }
-
-        // personages[i].updatePersonage(e);
+        personages[i].updatePersonage(e);
     }
 }
 

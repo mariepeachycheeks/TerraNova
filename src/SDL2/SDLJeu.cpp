@@ -79,9 +79,9 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
     im_grass.loadFromFile("data/images/grass.png", renderer);
     im_maison.loadFromFile("data/images/maison.png", renderer);
 
-    //IMAGES MENU
-    im_menu.loadFromFile("data/images/menu.png",renderer);
-    im_home_bottom.loadFromFile("data/images/home_bottom.png",renderer);
+    // IMAGES MENU
+    im_menu.loadFromFile("data/images/menu.png", renderer);
+    im_home_bottom.loadFromFile("data/images/home_bottom.png", renderer);
     // FONTS
     font = TTF_OpenFont("data/Text_font.ttf", 50);
     if (font == nullptr)
@@ -121,7 +121,7 @@ SDLJeu::~SDLJeu()
     SDL_Quit();
 }
 
-void SDLJeu::sdlAff(Terrain * ter, Game game,  Event e)
+void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
 {
     // Remplir l'écran de blanc
     SDL_SetRenderDrawColor(renderer, 15, 170, 255, 255);
@@ -151,7 +151,7 @@ void SDLJeu::sdlAff(Terrain * ter, Game game,  Event e)
                 case Case::Maison:
                     im_maison.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
                     break;
-                // si terrain est occuper par un personnage
+                    // si terrain est occuper par un personnage
                 }
                 break;
 
@@ -170,12 +170,11 @@ void SDLJeu::sdlAff(Terrain * ter, Game game,  Event e)
         }
     }
     // affichage de personnage
-    for(unsigned int i =0 ; i < game.quantitePersonages();i++)
+    for (unsigned int i = 0; i < game.quantitePersonages(); i++)
     {
-        Personage * p = game.getPersonage(i);
+        Personage *p = game.getPersonage(i);
         im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
     }
-    
 
     // Afficher des enemis en future
     //
@@ -188,7 +187,7 @@ void SDLJeu::sdlAff(Terrain * ter, Game game,  Event e)
     font_color.r = 137;
     font_color.g = 27;
     font_color.b = 27;
-    string text = "Tree score: " + to_string( ter->getWood());
+    string text = "Tree score: " + to_string(ter->getWood());
     font_im.setSurface(TTF_RenderText_Solid(font, text.c_str(), font_color));
     font_im.loadFromCurrentSurface(renderer);
 
@@ -199,14 +198,14 @@ void SDLJeu::sdlAff(Terrain * ter, Game game,  Event e)
     positionTitre.h = 30;
     SDL_RenderCopy(renderer, font_im.getTexture(), nullptr, &positionTitre);
 
-    //MENU AFFICHAGE
-    if(e.menuOpen)
+    // MENU AFFICHAGE
+    if (e.menuOpen)
     {
         sdlAffMenu();
     }
 
-    //MAISON MENU AFFICHAGE
-    if(e.homeMenuIsOpen)
+    // MAISON MENU AFFICHAGE
+    if (e.homeMenuIsOpen)
     {
         sdlAffMenuMaison();
     }
@@ -227,34 +226,28 @@ bool SDLJeu::sdlFermeture()
     return false;
 }*/
 
-
-
 void SDLJeu::sdlAffPersonage(Personage per)
 {
     im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
     SDL_RenderPresent(renderer);
 }
 
-
-
-bool SDLJeu::retrouverMaison(Game g, int x ,int y)
+bool SDLJeu::retrouverMaison(Game g, int x, int y)
 {
-    Terrain* t = g.getTerrain();
+    Terrain *t = g.getTerrain();
     Case definer = t->getCase_FromTerrain(x, y);
-    if(definer.getType() == Case::Terre && definer.getOccupationType() == Case::Maison)
+    if (definer.getType() == Case::Terre && definer.getOccupationType() == Case::Maison)
     {
         return true;
     }
     return false;
 }
 
-
-
 void SDLJeu::sdlAffMenu()
 {
     SDL_Rect positionTitre;
-    im_menu.draw(renderer, longeur*4/5*tailleSprite, 0, longeur/5*tailleSprite, hauteur*tailleSprite); 
-    im_home_bottom.draw(renderer, longeur*4/5*tailleSprite, tailleSprite, tailleSprite, tailleSprite);
+    im_menu.draw(renderer, longeur * 4 / 5 * tailleSprite, 0, longeur / 5 * tailleSprite, hauteur * tailleSprite);
+    im_home_bottom.draw(renderer, longeur * 4 / 5 * tailleSprite, tailleSprite, tailleSprite, tailleSprite);
     font_color.r = 0;
     font_color.g = 0;
     font_color.b = 0;
@@ -262,7 +255,7 @@ void SDLJeu::sdlAffMenu()
     font_im_menu1.setSurface(TTF_RenderText_Solid(font, "Menu", font_color));
     font_im_menu1.loadFromCurrentSurface(renderer);
 
-    positionTitre.x = longeur*4/5*tailleSprite + 2*tailleSprite+20;
+    positionTitre.x = longeur * 4 / 5 * tailleSprite + 2 * tailleSprite + 20;
     positionTitre.y = 0;
     positionTitre.w = 70;
     positionTitre.h = 30;
@@ -271,20 +264,18 @@ void SDLJeu::sdlAffMenu()
     font_im_menu2.setSurface(TTF_RenderText_Solid(font, "Construir maison", font_color));
     font_im_menu2.loadFromCurrentSurface(renderer);
 
-    positionTitre.x = longeur*4/5*tailleSprite + tailleSprite;
+    positionTitre.x = longeur * 4 / 5 * tailleSprite + tailleSprite;
     positionTitre.y = tailleSprite + 20;
     positionTitre.w = 120;
     positionTitre.h = 30;
     SDL_RenderCopy(renderer, font_im_menu2.getTexture(), nullptr, &positionTitre);
-     
 }
-
 
 void SDLJeu::sdlAffMenuMaison()
 {
     SDL_Rect positionTitre;
-    im_menu.draw(renderer, longeur*4/5*tailleSprite, 0, longeur/5*tailleSprite, hauteur*tailleSprite); 
-    im_home_bottom.draw(renderer, longeur*4/5*tailleSprite, tailleSprite, tailleSprite, tailleSprite);
+    im_menu.draw(renderer, longeur * 4 / 5 * tailleSprite, 0, longeur / 5 * tailleSprite, hauteur * tailleSprite);
+    im_home_bottom.draw(renderer, longeur * 4 / 5 * tailleSprite, tailleSprite, tailleSprite, tailleSprite);
     font_color.r = 0;
     font_color.g = 0;
     font_color.b = 0;
@@ -292,7 +283,7 @@ void SDLJeu::sdlAffMenuMaison()
     font_im_menu1.setSurface(TTF_RenderText_Solid(font, "Menu maison", font_color));
     font_im_menu1.loadFromCurrentSurface(renderer);
 
-    positionTitre.x = longeur*4/5*tailleSprite + 2*tailleSprite;
+    positionTitre.x = longeur * 4 / 5 * tailleSprite + 2 * tailleSprite;
     positionTitre.y = 0;
     positionTitre.w = 110;
     positionTitre.h = 40;
@@ -301,96 +292,93 @@ void SDLJeu::sdlAffMenuMaison()
     font_im_menu2.setSurface(TTF_RenderText_Solid(font, "Cree personage", font_color));
     font_im_menu2.loadFromCurrentSurface(renderer);
 
-    positionTitre.x = longeur*4/5*tailleSprite + tailleSprite;
+    positionTitre.x = longeur * 4 / 5 * tailleSprite + tailleSprite;
     positionTitre.y = tailleSprite + 20;
     positionTitre.w = 120;
     positionTitre.h = 30;
     SDL_RenderCopy(renderer, font_im_menu2.getTexture(), nullptr, &positionTitre);
 }
 
-
 void SDLJeu::boucle()
 {
     Event ev;
     Game game(longeur, hauteur);
-    Personage p(10,10);
-    while(!ev.fermer)
+    Personage p(10, 10);
+    while (!ev.fermer)
     {
-        //DECLARATUON DES EVENTS
+        // DECLARATUON DES EVENTS
         while (SDL_PollEvent(&event))
         {
             switch (event.type)
             {
-                case SDL_QUIT:
-                    ev.fermer = true;
-                    break;
-                case SDL_KEYDOWN:
-                    if(event.key.keysym.sym == SDLK_ESCAPE)
-                    {               
-                        ev.renouveller();
-                    }else
-                    {
+            case SDL_QUIT:
+                ev.fermer = true;
+                break;
+            case SDL_KEYDOWN:
+                if (event.key.keysym.sym == SDLK_ESCAPE)
+                {
+                    ev.renouveller();
+                }
+                else
+                {
                     ev.sourisClique = false;
                     ev.clavierClique = true;
                     ev.derniereTouche = static_cast<char>(event.key.keysym.sym);
-                    }
-                    break;
-                case SDL_MOUSEBUTTONDOWN:
-                    ev.clavierClique = false;
-                    ev.sourisClique = true;
-                    ev.propreX = event.button.x;
-                    ev.propreY = event.button.y;
-                    ev.sourisX = ((int)ev.propreX + 1) / tailleSprite;
-                    ev.sourisY = ((int)ev.propreY + 1) / tailleSprite;
-                    break;
-                default:
-                    break;
+                }
+                break;
+            case SDL_MOUSEBUTTONDOWN:
+                ev.clavierClique = false;
+                ev.sourisClique = true;
+                ev.propreX = event.button.x;
+                ev.propreY = event.button.y;
+                ev.sourisX = ((int)ev.propreX + 1) / tailleSprite;
+                ev.sourisY = ((int)ev.propreY + 1) / tailleSprite;
+                break;
+            default:
+                break;
             }
         }
 
-        //UPDADE DE JEU
+        // UPDADE DE JEU
         game.update(ev);
 
-        //ACTION DES TOUCHES
-        if(ev.clavierClique)
+        // ACTION DES TOUCHES
+        if (ev.clavierClique)
         {
             switch (ev.derniereTouche)
             {
-                case 'p':
-                    // CREATION PERSONAGE
-                    ev.homeInConstruction = false;
-                    game.addPersonage(p);
-                    break;
-                case 'm':
-                    //OPEN MENU
-                    ev.homeInConstruction = false;
-                    ev.menuOpen = !ev.menuOpen;
-                    ev.homeInConstruction = !ev.homeInConstruction;
-                    break;
-                default:
-                    break;
+            case 'p':
+                // CREATION PERSONAGE
+                ev.homeInConstruction = false;
+                game.addPersonage(p);
+                break;
+            case 'm':
+                // OPEN MENU
+                ev.homeInConstruction = false;
+                ev.menuOpen = !ev.menuOpen;
+                ev.homeInConstruction = !ev.homeInConstruction;
+                break;
+            default:
+                break;
             }
+        }
 
-        }    
-
-        
-
-        //ACTIONS AVEC CLIQUE SURIS
-        if(ev.sourisClique)
+        // ACTIONS AVEC CLIQUE SURIS
+        if (ev.sourisClique)
         {
 
-            //VERIFICATION SI ON CLIQUE SUR LA MAISON
-            if(ev.homeMenuIsOpen == false)
+            // VERIFICATION SI ON CLIQUE SUR LA MAISON
+            if (ev.homeMenuIsOpen == false)
             {
-                ev.homeMenuIsOpen = retrouverMaison(game,ev.sourisX,ev.sourisY);
+                ev.homeMenuIsOpen = retrouverMaison(game, ev.sourisX, ev.sourisY);
             }
 
-            //ACTION POUR LE MENU
-            if(ev.menuOpen)
+            // ACTION POUR LE MENU
+            if (ev.menuOpen)
             {
                 ev.homeMenuIsOpen = false;
 
-                if((ev.propreX >= longeur*4/5*tailleSprite && ev.propreX <= (longeur*4/5*tailleSprite + tailleSprite + 120 ) ) && (ev.propreY >= tailleSprite && ev.propreY <= tailleSprite*2))
+                if ((ev.propreX >= longeur * 4 / 5 * tailleSprite && ev.propreX <= (longeur * 4 / 5 * tailleSprite + tailleSprite + 120)) && (ev.propreY >= tailleSprite && ev.propreY <= tailleSprite * 2))
                 {
                     ev.homeInConstruction = true;
                     ev.menuOpen = false;
@@ -400,11 +388,11 @@ void SDLJeu::boucle()
                 ev.sourisY = NULL;
             }
 
-            //CREATION DE PERSONAGE
-            if(ev.personageInCreation)
+            // CREATION DE PERSONAGE
+            if (ev.personageInCreation)
             {
                 ev.homeMenuIsOpen = false;
-                Personage p1(ev.sourisX,ev.sourisY);
+                Personage p1(ev.sourisX, ev.sourisY);
                 game.addPersonage(p1);
                 ev.personageInCreation = false;
                 ev.sourisClique = false;
@@ -413,42 +401,51 @@ void SDLJeu::boucle()
                 p1.~Personage();
             }
 
-            //ACTION POUR LE MENU DE MAISON
-            if(ev.homeMenuIsOpen)
+            // CREATION DE PERSONAGE
+            if (ev.personageInCreation)
+            {
+                ev.homeMenuIsOpen = false;
+                Personage p1(ev.sourisX, ev.sourisY);
+                game.addPersonage(p1);
+                ev.personageInCreation = false;
+                ev.sourisClique = false;
+                ev.sourisX = NULL;
+                ev.sourisY = NULL;
+                p1.~Personage();
+            }
+
+            // ACTION POUR LE MENU DE MAISON
+            if (ev.homeMenuIsOpen)
             {
                 ev.menuOpen = false;
-                if((ev.propreX >= longeur*4/5*tailleSprite && ev.propreX <= (longeur*4/5*tailleSprite + tailleSprite + 120 ) ) && (ev.propreY >= tailleSprite && ev.propreY <= tailleSprite*2))
+                if ((ev.propreX >= longeur * 4 / 5 * tailleSprite && ev.propreX <= (longeur * 4 / 5 * tailleSprite + tailleSprite + 120)) && (ev.propreY >= tailleSprite && ev.propreY <= tailleSprite * 2))
                 {
                     ev.personageInCreation = true;
                     ev.homeMenuIsOpen = false;
-                } 
+                }
 
                 ev.sourisClique = false;
                 ev.sourisX = NULL;
                 ev.sourisY = NULL;
             }
-
-            
         }
-       
-        
-        //CONSTUIR MAISON
-        if(ev.homeInConstruction)
+
+        // CONSTUIR MAISON
+        if (ev.homeInConstruction)
         {
-            if(ev.sourisClique)
+            if (ev.sourisClique)
             {
-                Terrain* t = game.getTerrain();
-                t->buildHouse_onTerrain(ev.sourisX,ev.sourisY);
+                Terrain *t = game.getTerrain();
+                t->buildHouse_onTerrain(ev.sourisX, ev.sourisY);
                 ev.homeInConstruction = false;
                 t = nullptr;
             }
         }
 
-        //AFFICAHGE DE JEU
-        sdlAff(game.getTerrain(),game,ev);
+        // AFFICAHGE DE JEU
+        sdlAff(game.getTerrain(), game, ev);
 
-
-        //destruction d`events
+        // destruction d`events
         ev.derniereTouche = NULL;
         ev.clavierClique = false;
         ev.sourisClique = false;
@@ -456,7 +453,5 @@ void SDLJeu::boucle()
         ev.clavierClique = false;
         ev.sourisY = NULL;
         ev.sourisY = NULL;
-
-        
     }
 }
