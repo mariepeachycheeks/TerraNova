@@ -12,10 +12,13 @@
 using namespace std;
 typedef pair<int, int> Pair;
 
-Game::Game(unsigned int terrainWidth, unsigned int terrainHeight)
+Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int tS)
     : terrain(terrainWidth, terrainHeight)
 {
     cout << "Game initialized with terrain size: " << terrainWidth << "x" << terrainHeight << endl;
+    tailleSprite = tS;
+    tailleX = terrainWidth;
+    tailleY = terrainHeight;
     personages = vector<Personage>();
     Personage p = Personage();
     personages.push_back(p);
@@ -52,11 +55,62 @@ Terrain *Game::getTerrain()
     return &terrain;
 }
 
+bool Game::retrouverMaison(int x, int y)
+{
+    Terrain *t = getTerrain();
+    Case definer = t->getCase_FromTerrain(x, y);
+    if (definer.getType() == Case::Terre && definer.getOccupationType() == Case::Maison)
+    {
+        return true;
+    }
+    return false;
+}
+
 void Game::update(Event& e)
 {
     // cout << "Game update" << endl;
     terrain.updateForest();
     terrain.updateTerrain(e, getPersonages());
+
+    //BOUGER PERSONAGE
+    for (unsigned int i = 0; i < personages.size(); ++i)
+    {
+        int posX, posY;
+        posX = personages[i].getX();
+        posY = personages[i].getY();
+        cout << "hui";
+        personages[i].updatePersonage(e);
+    }
+    
+    // ACTION DES TOUCHES
+    if (e.clavierClique)
+    {
+        switch (e.derniereTouche)
+        {
+        case 'm':
+            // OPEN MENU
+            e.homeInConstruction = false;
+            e.menuOpen = !e.menuOpen;
+            e.homeInConstruction = !e.homeInConstruction;
+            break;
+        default:
+            break;
+        }
+    }
+
+    // ACTIONS AVEC CLIQUE SURIS
+    if (e.sourisClique)
+    {
+
+        // VERIFICATION SI ON CLIQUE SUR LA MAISON
+        if (e.homeMenuIsOpen == false)
+        {
+            e.homeMenuIsOpen = retrouverMaison(e.sourisX, e.sourisY);
+        }
+
+    }
+
+    //CREE PERSONAGE
     if (e.personageInCreation)
     {
         if(e.sourisClique)
@@ -70,33 +124,53 @@ void Game::update(Event& e)
             e.sourisY = NULL;
             cout << "pers cr";
         }
-    }else
+    }
+    
+    //CONSTRUIR MAISON
+    if (e.homeInConstruction)
     {
-        if (e.homeInConstruction)
+        if (e.sourisClique)
         {
-            if (e.sourisClique)
-            {
-                // Terrain *t = getTerrain();
-                terrain.buildHouse_onTerrain(e.sourisX, e.sourisY);
-                e.homeInConstruction = false;
-                e.sourisClique = false;
-                e.sourisX = NULL;
-                e.sourisY = NULL;
-                // t = nullptr;
-            }
-        }
-        else
-        {
-            for (unsigned int i = 0; i < personages.size(); ++i)
-            {
-                int posX, posY;
-                posX = personages[i].getX();
-                posY = personages[i].getY();
-                cout << "hui";
-                personages[i].updatePersonage(e);
-            }
+            // Terrain *t = getTerrain();
+            terrain.buildHouse_onTerrain(e.sourisX, e.sourisY);
+            e.homeInConstruction = false;
+            e.sourisClique = false;
+            e.sourisX = NULL;
+            e.sourisY = NULL;
+            // t = nullptr;
         }
     }
+        
+    // ACTION POUR LE MENU
+    if (e.menuOpen)
+    {
+        e.homeMenuIsOpen = false;
+
+        if ((e.propreX >= tailleX * 4 / 5 * tailleSprite && e.propreX <= (tailleX * 4 / 5 * tailleSprite + tailleSprite + 120)) && (e.propreY >= tailleSprite && e.propreY <= tailleSprite * 2))
+        {
+            e.homeInConstruction = true;
+            e.menuOpen = false;
+        }
+        e.sourisClique = false;
+        e.sourisX = NULL;
+        e.sourisY = NULL;
+    } 
+
+    //ACTION POUR LE MENU MAISON
+    if (e.homeMenuIsOpen)
+    {
+        e.menuOpen = false;
+        if ((e.propreX >= tailleX * 4 / 5 * tailleSprite && e.propreX <= (tailleX * 4 / 5 * tailleSprite + tailleSprite + 120)) && (e.propreY >= tailleSprite && e.propreY <= tailleSprite * 2))
+        {
+            e.personageInCreation = true;
+            e.homeMenuIsOpen = false;
+        }
+
+        e.sourisClique = false;
+        e.sourisX = NULL;
+        e.sourisY = NULL;
+    }   
+    
 }
 
 unsigned int Game::getXTerrain()

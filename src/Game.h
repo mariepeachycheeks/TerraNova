@@ -14,10 +14,13 @@ class Game
 private:
     vector<Personage> personages;
     Terrain terrain;
-
+    unsigned int tailleSprite;
+    unsigned int tailleX;
+    unsigned int tailleY;
 public:
+
     void gameAfficherTerrain() const;
-    Game(unsigned int terrainWidth, unsigned int terrainHeight);
+    Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int tS);
     // void moveOnePersonage(unsigned int positionPersonnage, int xFin, int yFin);
     // vector<Pair> findWayA(int xStart, int yStart, int xFin, int yFin);
     // void move(unsigned int positionPersonnage, int xFin, int yFin);
@@ -30,6 +33,7 @@ public:
     unsigned int getXTerrain();
     unsigned int getYTerrain();
     unsigned int quantitePersonages();
+    bool retrouverMaison(int x, int y);
     const vector<Personage> *getPersonages() const
     {
         return &personages;

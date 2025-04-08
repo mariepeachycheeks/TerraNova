@@ -13,9 +13,9 @@ const unsigned int HAUTEUR = 15;
 
 int main(int argc, char **argv)
 {
-
+    Game game(LONGEUR,HAUTEUR,50);
     SDLJeu sj(LONGEUR, HAUTEUR, 50);
-    sj.boucle();
+    sj.boucle(game);
 
     /*unsigned int sprite = 45;
    MySDLEvent e(sprite);

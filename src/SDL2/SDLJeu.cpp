@@ -232,16 +232,6 @@ void SDLJeu::sdlAffPersonage(Personage per)
     SDL_RenderPresent(renderer);
 }
 
-bool SDLJeu::retrouverMaison(Game g, int x, int y)
-{
-    Terrain *t = g.getTerrain();
-    Case definer = t->getCase_FromTerrain(x, y);
-    if (definer.getType() == Case::Terre && definer.getOccupationType() == Case::Maison)
-    {
-        return true;
-    }
-    return false;
-}
 
 void SDLJeu::sdlAffMenu()
 {
@@ -299,10 +289,9 @@ void SDLJeu::sdlAffMenuMaison()
     SDL_RenderCopy(renderer, font_im_menu2.getTexture(), nullptr, &positionTitre);
 }
 
-void SDLJeu::boucle()
+void SDLJeu::boucle(Game game)
 {
     Event ev;
-    Game game(longeur, hauteur);
     Personage p(10, 10);
     while (!ev.fermer)
     {
@@ -337,68 +326,6 @@ void SDLJeu::boucle()
             default:
                 break;
             }
-        }
-
-        // ACTION DES TOUCHES
-        if (ev.clavierClique)
-        {
-            switch (ev.derniereTouche)
-            {
-            case 'p':
-                // CREATION PERSONAGE
-                ev.homeInConstruction = false;
-                game.addPersonage(p);
-                break;
-            case 'm':
-                // OPEN MENU
-                ev.homeInConstruction = false;
-                ev.menuOpen = !ev.menuOpen;
-                ev.homeInConstruction = !ev.homeInConstruction;
-                break;
-            default:
-                break;
-            }
-        }
-
-        // ACTIONS AVEC CLIQUE SURIS
-        if (ev.sourisClique)
-        {
-
-            // VERIFICATION SI ON CLIQUE SUR LA MAISON
-            if (ev.homeMenuIsOpen == false)
-            {
-                ev.homeMenuIsOpen = retrouverMaison(game, ev.sourisX, ev.sourisY);
-            }
-
-            // ACTION POUR LE MENU
-            if (ev.menuOpen)
-            {
-                ev.homeMenuIsOpen = false;
-
-                if ((ev.propreX >= longeur * 4 / 5 * tailleSprite && ev.propreX <= (longeur * 4 / 5 * tailleSprite + tailleSprite + 120)) && (ev.propreY >= tailleSprite && ev.propreY <= tailleSprite * 2))
-                {
-                    ev.homeInConstruction = true;
-                    ev.menuOpen = false;
-                }
-                ev.sourisClique = false;
-                ev.sourisX = NULL;
-                ev.sourisY = NULL;
-            }
-
-            if (ev.homeMenuIsOpen)
-            {
-                ev.menuOpen = false;
-                if ((ev.propreX >= longeur * 4 / 5 * tailleSprite && ev.propreX <= (longeur * 4 / 5 * tailleSprite + tailleSprite + 120)) && (ev.propreY >= tailleSprite && ev.propreY <= tailleSprite * 2))
-                {
-                    ev.personageInCreation = true;
-                    ev.homeMenuIsOpen = false;
-                }
-
-                ev.sourisClique = false;
-                ev.sourisX = NULL;
-                ev.sourisY = NULL;
-            }
-
         }
 
         // UPDADE DE JEU

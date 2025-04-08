@@ -13,6 +13,8 @@ Personage::Personage()
     m_x = m_y = 1; // Default starting position (1, 1)
     cout << "Position personnage " << m_x << " " << m_y << endl;
     chosen = false;
+    movePersonnage = false;
+    pathPersonage = {};
 }
 
 Personage::Personage(int x, int y)

@@ -53,8 +53,7 @@ public:
     void sdlAffMenu();
     void sdlAffMenuMaison();
     SDL_Renderer *getRenderer() const;
-    void boucle();
-    bool retrouverMaison(Game g, int x ,int y);
+    void boucle(Game game);
 };
 
 #endif
