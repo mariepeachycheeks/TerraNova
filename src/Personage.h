@@ -15,6 +15,7 @@ private:
     int m_x, m_y;
 
     vector<Pair> findWay(int xFin, int yFin); // Function declaration
+    bool cacheDansMaison;
 
 public:
     Chronolog chron;
@@ -30,6 +31,8 @@ public:
     void moveOneSquare(int posX, int posY);
     void updatePersonage(Event e);
     void getPersonage(int x, int y);
+    bool getcacheDansMaison() const;
+    void setcacheDansMaison(bool val);
     // void moveNew(const Game *t);
 };
 

@@ -24,6 +24,15 @@ Personage::Personage(int x, int y)
     chosen = false;
 }
 
+bool Personage::getcacheDansMaison() const
+{
+    return cacheDansMaison;
+}
+void Personage::setcacheDansMaison(bool val)
+{
+    cacheDansMaison = val;
+}
+
 vector<Pair> Personage::findWay(int xFin, int yFin)
 {
     vector<Pair> path;

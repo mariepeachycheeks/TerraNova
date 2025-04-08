@@ -26,11 +26,14 @@ public:
     Personage *getPersonage(int xPos, int yPos);
     Terrain *getTerrain();
     void update(Event ev);
-    //void updateTerrain(Event ev, const Personage p);
+    // void updateTerrain(Event ev, const Personage p);
     unsigned int getXTerrain();
     unsigned int getYTerrain();
     unsigned int quantitePersonages();
-
+    const vector<Personage> *getPersonages() const
+    {
+        return &personages;
+    }
     //  void startGame();
 };
 

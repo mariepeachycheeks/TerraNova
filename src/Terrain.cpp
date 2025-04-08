@@ -403,6 +403,12 @@ void Terrain::updateTerrain(Event e, const vector<Personage> *personages)
             cout << "I cut the tree" << endl;
             cutForest_onTerrain(posX, posY);
         }
+
+        if ((grid[posX][posY].getOccupationType() == Case::Maison) && ((*personages)[i].movePersonnage == false) && ((*personages)[i].getcacheDansMaison() == false))
+        {
+            cout << "I hide" << endl;
+            //(*personages)[i].setcacheDansMaison(true);
+        }
     }
 }
 
