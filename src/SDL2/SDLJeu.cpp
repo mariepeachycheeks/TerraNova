@@ -399,34 +399,7 @@ void SDLJeu::boucle()
                 ev.sourisY = NULL;
             }
 
-            // CREATION DE PERSONAGE
-            /*if (ev.personageInCreation)
-            {
-                ev.homeMenuIsOpen = false;
-                Personage p1(ev.sourisX, ev.sourisY);
-                game.addPersonage(p1);
-                ev.personageInCreation = false;
-                ev.sourisClique = false;
-                ev.sourisX = NULL;
-                ev.sourisY = NULL;
-                p1.~Personage();
-            }*/
-
-            // ACTION POUR LE MENU DE MAISON
-
         }
-
-        // CONSTUIR MAISON
-        /*if (ev.homeInConstruction)
-        {
-            if (ev.sourisClique)
-            {
-                Terrain *t = game.getTerrain();
-                t->buildHouse_onTerrain(ev.sourisX, ev.sourisY);
-                ev.homeInConstruction = false;
-                t = nullptr;
-            }
-        }*/
 
         // UPDADE DE JEU
         game.update(ev);
