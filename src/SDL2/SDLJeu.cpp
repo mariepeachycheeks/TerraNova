@@ -339,9 +339,6 @@ void SDLJeu::boucle()
             }
         }
 
-        // UPDADE DE JEU
-        game.update(ev);
-
         // ACTION DES TOUCHES
         if (ev.clavierClique)
         {
@@ -388,17 +385,18 @@ void SDLJeu::boucle()
                 ev.sourisY = NULL;
             }
 
-            // CREATION DE PERSONAGE
-            if (ev.personageInCreation)
+            if (ev.homeMenuIsOpen)
             {
-                ev.homeMenuIsOpen = false;
-                Personage p1(ev.sourisX, ev.sourisY);
-                game.addPersonage(p1);
-                ev.personageInCreation = false;
+                ev.menuOpen = false;
+                if ((ev.propreX >= longeur * 4 / 5 * tailleSprite && ev.propreX <= (longeur * 4 / 5 * tailleSprite + tailleSprite + 120)) && (ev.propreY >= tailleSprite && ev.propreY <= tailleSprite * 2))
+                {
+                    ev.personageInCreation = true;
+                    ev.homeMenuIsOpen = false;
+                }
+
                 ev.sourisClique = false;
                 ev.sourisX = NULL;
                 ev.sourisY = NULL;
-                p1.~Personage();
             }
 
             // CREATION DE PERSONAGE
@@ -415,19 +413,7 @@ void SDLJeu::boucle()
             }*/
 
             // ACTION POUR LE MENU DE MAISON
-            if (ev.homeMenuIsOpen)
-            {
-                ev.menuOpen = false;
-                if ((ev.propreX >= longeur * 4 / 5 * tailleSprite && ev.propreX <= (longeur * 4 / 5 * tailleSprite + tailleSprite + 120)) && (ev.propreY >= tailleSprite && ev.propreY <= tailleSprite * 2))
-                {
-                    ev.personageInCreation = true;
-                    ev.homeMenuIsOpen = false;
-                }
 
-                ev.sourisClique = false;
-                ev.sourisX = NULL;
-                ev.sourisY = NULL;
-            }
         }
 
         // CONSTUIR MAISON
@@ -442,6 +428,8 @@ void SDLJeu::boucle()
             }
         }*/
 
+        // UPDADE DE JEU
+        game.update(ev);
         // AFFICAHGE DE JEU
         sdlAff(game.getTerrain(), game, ev);
 
