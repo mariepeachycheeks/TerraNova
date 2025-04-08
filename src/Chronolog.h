@@ -21,13 +21,13 @@ public:
 
     bool hasElapsed()
     {
-        std::cout << "I have elapced" << std::endl;
+        // std::cout << "I have elapced" << std::endl;
         auto now = std::chrono::steady_clock::now();
         auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - timeStart);
 
         if (elapsed >= interval)
         {
-            std::cout << "J'ai fini" << std::endl;
+            // std::cout << "J'ai fini" << std::endl;
             timeStart = now;
             return true;
         }

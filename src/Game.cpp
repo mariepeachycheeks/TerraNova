@@ -55,6 +55,7 @@ Terrain *Game::getTerrain()
 void Game::update(Event e)
 {
     // cout << "Game update" << endl;
+    terrain.updateTerrain(e, getPersonages());
     terrain.updateForest();
     if (e.personageInCreation)
     {

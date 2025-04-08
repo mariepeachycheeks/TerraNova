@@ -16,7 +16,7 @@ using namespace std;
 
 Terrain::Terrain(unsigned int width, unsigned int height)
 {
-    wood = 0;
+    wood = 100;
     dx = width;
     dy = height;
 
@@ -386,6 +386,24 @@ void Terrain::updateForest()
 unsigned int Terrain::getWood()
 {
     return wood;
+}
+
+void Terrain::updateTerrain(Event e, const vector<Personage> *personages)
+{
+    for (unsigned int i = 0; i < (*personages).size(); ++i)
+    {
+
+        int posX, posY;
+        posX = (*personages)[i].getX();
+        posY = (*personages)[i].getY();
+        cout << "Personnage positionneé " << posX << " " << posY << endl;
+
+        if ((grid[posX][posY].getType() == Case::Foret) && ((*personages)[i].movePersonnage == false))
+        {
+            cout << "I cut the tree" << endl;
+            cutForest_onTerrain(posX, posY);
+        }
+    }
 }
 
 /*switch (grid[y][x]) {

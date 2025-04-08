@@ -127,7 +127,7 @@ void Personage::updatePersonage(Event e)
         if ((e.sourisX == m_x) && (e.sourisY == m_y))
         {
             chosen = true; // ajouter sleep for
-            cout << "i have chosen a parsonnage" << endl;
+            // cout << "i have chosen a parsonnage" << endl;
         }
         if ((chosen == true) && ((e.sourisX != m_x) || (e.sourisY != m_y)))
         {
@@ -140,17 +140,17 @@ void Personage::updatePersonage(Event e)
     }
     if (movePersonnage)
     {
-        cout << "vasy" << endl;
+        // cout << "vasy" << endl;
         if (indexPathPersonage == pathPersonage.size())
 
         {
-            cout << indexPathPersonage << " index" << endl;
+            // cout << indexPathPersonage << " index" << endl;
             movePersonnage = false;
             indexPathPersonage = 0;
         }
         if (chron.hasElapsed())
         {
-            cout << indexPathPersonage << " index" << endl;
+            // cout << indexPathPersonage << " index" << endl;
 
             Pair pair = pathPersonage[indexPathPersonage];
             moveOneSquare(pair.first, pair.second);

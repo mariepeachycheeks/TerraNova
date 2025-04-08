@@ -7,32 +7,30 @@
 #include <vector>
 using namespace std;
 
-class Terrain 
+class Terrain
 
 {
-    
-private:
 
+private:
     unsigned int wood;
     unsigned int dx, dy;
 
     unsigned int initialNB_Forest;
 
-    vector< vector<Case> > grid; //grid is our 2D vector
-    vector<Maison> houses; 
+    vector<vector<Case>> grid; // grid is our 2D vector
+    vector<Maison> houses;
 
 public:
-    
     Terrain(unsigned int width, unsigned int height);
 
     unsigned int getDimX() const;
 
     unsigned int getDimY() const;
 
-    Case& getCase_FromTerrain( unsigned int x,  unsigned int y) ;
+    Case &getCase_FromTerrain(unsigned int x, unsigned int y);
 
-    const std::vector<std::vector<Case> >& getGrid() const;
-    const std::vector<Maison> & getHouses() const;
+    const std::vector<std::vector<Case>> &getGrid() const;
+    const std::vector<Maison> &getHouses() const;
 
     void afficherTerrain() const;
 
@@ -52,15 +50,17 @@ public:
 
     bool radarHouse(Event e, Personage p);
 
-    void destroyHouse_onTerrain(const Maison& m); //dorobiti
+    void destroyHouse_onTerrain(const Maison &m); // dorobiti
 
     unsigned int countForet() const;
 
     void updateForest();
-    
+
+    void updateTerrain(Event e, const vector<Personage> *personages);
+
     unsigned int getWood();
 
-    //void forestUpdate();
+    // void forestUpdate();
 };
 
 #endif
