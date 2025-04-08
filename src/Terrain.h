@@ -3,6 +3,7 @@
 #include "Case.h"
 #include "Maison.h"
 #include "Events.h"
+#include "Personage.h"
 #include <vector>
 using namespace std;
 
@@ -48,6 +49,8 @@ public:
     void cutForest_onTerrain(unsigned int x, unsigned int y);
 
     void buildHouse_onTerrain(unsigned int x, unsigned int y);
+
+    bool radarHouse(Event e, Personage p);
 
     void destroyHouse_onTerrain(const Maison& m); //dorobiti
 

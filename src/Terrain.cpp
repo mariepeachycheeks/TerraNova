@@ -1,10 +1,11 @@
 #include <iostream>
 #include "Terrain.h"
+#include "Personage.h"
 #include "Case.h"
 #include "Maison.h"
 #include "Events.h"
 #include <vector>
-
+#include <math.h>
 // #include "winTxt.h"
 // #include "txtJeu.h"
 
@@ -15,7 +16,6 @@ using namespace std;
 
 Terrain::Terrain(unsigned int width, unsigned int height)
 {
-
     wood = 0;
     dx = width;
     dy = height;
@@ -30,31 +30,46 @@ Terrain::Terrain(unsigned int width, unsigned int height)
             grid[i].push_back(Case(i, j, Case::Ocean));
         }
     }
-
     srand(static_cast<unsigned int>(std::time(0)));
 
-    int terreWidth = dx * 0.8;
-    int terreHeight = dy * 0.8;
+    int centerX = dx / 2;
+    int centerY = dy / 2;
 
-    int startX = (dx - terreWidth) / 2;
-    int startY = (dy - terreHeight) / 2;
+    double radiusX = dx / 1.5;
+    double radiusY = dy / 2.0;
 
-    for (int i = startX; i < startX + terreWidth; i++)
+    for (int i = 0; i < dx; i++)
     {
-        for (int j = startY; j < startY + terreHeight; j++)
+        for (int j = 0; j < dy; j++)
         {
-            grid[i][j].initializeCase_Terre();
+            double distX = (i - centerX) / radiusX;
+            double distY = (j - centerY) / radiusY;
+            double distance = sqrt(distX * distX + distY * distY);
+
+            if (distance < (0.85 + 0.15 * ((rand() % 100) / 100.0)))
+            {
+                grid[i][j].initializeCase_Terre();
+            }
         }
     }
 
-    int totalTerreCells = terreWidth * terreHeight;
-    int numForests = totalTerreCells * 0.3;
+    int totalTerreCells = 0;
+    for (int i = 0; i < dx; i++)
+    {
+        for (int j = 0; j < dy; j++)
+        {
+            if (grid[i][j].getType() == Case::Terre)
+                totalTerreCells++;
+        }
+    }
 
+    int numForests = totalTerreCells * 0.3;
     int forestCount = 0;
+
     while (forestCount < numForests)
     {
-        int x = startX + (rand() % terreWidth);
-        int y = startY + (rand() % terreHeight);
+        int x = rand() % dx;
+        int y = rand() % dy;
 
         if (grid[x][y].getType() == Case::Terre)
         {
@@ -183,6 +198,41 @@ void Terrain::cutForest_onTerrain_newVersion(Event e)
     }
 }
 
+bool Terrain::radarHouse(Event e, Personage p)
+{
+    int pX = p.getX();
+    int pY = p.getY();
+
+    if (e.homeInConstruction)
+    {
+        if (wood >= 15)
+        {
+            if (isValidCase(pX, pY) && isValidCase(pX + 1, pY) &&
+                isValidCase(pX, pY + 1) && isValidCase(pX + 1, pY + 1))
+            {
+                if (not(grid[pX][pY].isOccupied()) &&
+                    not(grid[pX + 1][pY].isOccupied()) &&
+                    not(grid[pX][pY + 1].isOccupied()) &&
+                    not(grid[pX + 1][pY + 1].isOccupied()))
+                {
+                    if (grid[pX][pY].getType() == Case::Terre &&
+                        grid[pX + 1][pY].getType() == Case::Terre &&
+                        grid[pX][pY + 1].getType() == Case::Terre &&
+                        grid[pX + 1][pY + 1].getType() == Case::Terre)
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+
+    else
+        return false;
+
+    cout << "There are not enough wood or case is not valid" << endl;
+}
+
 void Terrain::cutForest_onTerrain(unsigned int x, unsigned int y)
 {
     if (isValidCase(x, y))
@@ -236,15 +286,8 @@ void Terrain::buildHouse_onTerrain(unsigned int x, unsigned int y)
             // return nullptr;
         }
     }
-    else
-    {
-        cout << "case is not valid" << endl;
-        // return nullptr;
-    }
-    /*else
-     {
-         cout << "case is not valid" << endl; // return nullptr;
-     }*/
+
+    cout << "case is not valid" << endl;
 }
 
 void Terrain::destroyHouse_onTerrain(const Maison &m)
