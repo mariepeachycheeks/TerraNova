@@ -7,7 +7,7 @@
 class Chronolog
 {
 private:
-    std::chrono::milliseconds interval{0}; // Initialize interval to 0
+    std::chrono::milliseconds interval = std::chrono::milliseconds(0);
     std::chrono::time_point<std::chrono::steady_clock> timeStart;
 
 public:
@@ -21,14 +21,13 @@ public:
 
     bool hasElapsed()
     {
-        std::cout << "hasElapsed() appelé !" << std::endl;
+        std::cout << "I have elapced" << std::endl;
         auto now = std::chrono::steady_clock::now();
         auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - timeStart);
 
-        std::cout << "Temps écoulé : " << elapsed.count() << " ms, Intervalle : " << interval.count() << " ms" << std::endl;
-
         if (elapsed >= interval)
         {
+            std::cout << "J'ai fini" << std::endl;
             timeStart = now;
             return true;
         }
