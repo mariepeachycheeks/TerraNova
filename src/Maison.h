@@ -14,9 +14,10 @@ private:
     unsigned int score;
     unsigned int max_people;
     unsigned int current_people;
-vector<unsigned int> Person;
+    vector<unsigned int> Person;
 
-    public : Maison(int x, int y);
+public:
+    Maison(int x, int y);
 
     int getMX() const;
 
@@ -30,9 +31,11 @@ vector<unsigned int> Person;
 
     void personageExit(unsigned int people);
 
-    bool isInside(Personage p);
+    bool isInside(int posX_personage, int posY_personage) const;
 
     unsigned int damage(unsigned int damage);
+
+    void addPersonage(unsigned int i);
 
     // void destroy();
 };
