@@ -6,6 +6,7 @@
 
 #include <SDL2/SDL.h>
 #include "Chronolog.h"
+class Maison;
 using namespace std;
 typedef pair<int, int> Pair;
 
@@ -21,7 +22,7 @@ public:
     Chronolog chron;
     bool chosen;
     bool movePersonnage;
-    vector<Pair> pathPersonage ;
+    vector<Pair> pathPersonage;
     int indexPathPersonage = 0;
     Personage();
     Personage(int x, int y);
@@ -29,7 +30,7 @@ public:
     int getY() const;
     // void move(int posX, int posY, vector<Pair> path, Chronolog chron); // Method to move the personage
     void moveOneSquare(int posX, int posY);
-    void updatePersonage(Event e);
+    void updatePersonage(Event e, const vector<Maison> *maisons);
     void getPersonage(int x, int y);
     bool getcacheDansMaison() const;
     void setcacheDansMaison(bool val);

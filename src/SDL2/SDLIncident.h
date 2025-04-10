@@ -33,7 +33,7 @@ public:
     ~SDLIncident();
 
     /*procedure sdlAffTsunami [lien sur renderer] - affiche le tsunami dans le fenetre*/
-    void sdlAffTsunami(SDL_Renderer * renderer);
+    void sdlAffTsunami(SDL_Renderer * renderer, int pointAffichageX);
 
 };
 

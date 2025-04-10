@@ -2,6 +2,7 @@
 #include <time.h>
 #include <stdlib.h>
 #include <iostream>
+#include <unistd.h>
 
 #include "SDLJeu.h"
 #include "../Terrain.h"
@@ -149,12 +150,6 @@ SDLJeu::~SDLJeu()
 
 void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
 {
-    /*if(e.incident == true)
-    {
-        incidant->sdlAffTsunami(renderer);
-        cout << "srfsrfsrefserf";
-        e.incident = false;
-    }*/
     // METR ECTAN EN BLANC
     SDL_SetRenderDrawColor(renderer, 15, 170, 255, 255);
     SDL_RenderClear(renderer);
@@ -230,6 +225,16 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
 }
 
 
+void SDLJeu::Afftsunami(Terrain * ter, Game game, Event e)
+{
+    for( int x = longeur -1; x >=0;x--)
+    {
+        sdlAff(ter, game, e);
+        incidant->sdlAffTsunami(renderer,x);
+    }
+
+}
+
 
 void SDLJeu::boucle(Game game)
 {
@@ -272,6 +277,12 @@ void SDLJeu::boucle(Game game)
 
         // UPDADE DE JEU
         game.update(ev);
+        if(ev.incident == true)
+        {
+            Afftsunami(game.getTerrain(),game,ev);
+            ev.incident = false;
+        }
+        
         // AFFICAHGE DE JEU
         sdlAff(game.getTerrain(), game, ev);
 

@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Maison.h"
+#include "Personage.h"
 
 using namespace std;
 
@@ -7,6 +8,7 @@ Maison::Maison(int x, int y)
 {
     mx = x;
     my = y;
+    cout << "Position " << x << " " << y;
     score = 100;
     max_people = 5;
     current_people = 0;
@@ -56,29 +58,18 @@ void Maison::personageExit(unsigned int people)
     }
     cout << "there are " << current_people << " people in the house" << endl;
 }
-
-bool Maison::isInside(Personage p)
+bool Maison::isInside(int posX_personage, int posY_personage) const
 {
-
-    int posX_personage = p.getX();
-    int posY_personage = p.getY();
-
-    if ((getMX() == posX_personage && getMY() == posX_personage) ||
-        (getMX() + 1 == posX_personage && getMY() == posX_personage) ||
-        (getMX() == posX_personage && getMY() + 1 == posX_personage) ||
-        (getMX() + 1 == posX_personage && getMY() + 1 == posX_personage)
-
-    )
+    if ((mx == posX_personage && my == posY_personage) ||
+        (mx + 1 == posX_personage && my == posY_personage) ||
+        (mx == posX_personage && my - 1 == posY_personage) ||
+        (mx + 1 == posX_personage && my - 1 == posY_personage))
     {
-        cout << "personage is inside" << endl;
+        cout << "Personage at (" << posX_personage << "," << posY_personage
+             << ") is inside house at (" << mx << "," << my << ")" << endl;
         return true;
     }
-
-    else
-    {
-        cout << "personage is not at home" << endl;
-        return false;
-    }
+    return false;
 }
 
 unsigned int Maison::damage(unsigned int damage)
@@ -95,4 +86,9 @@ unsigned int Maison::damage(unsigned int damage)
 unsigned int Maison::getScore() const
 {
     return this->score;
+}
+
+void Maison::addPersonage(unsigned int i)
+{
+    Person.push_back(i);
 }

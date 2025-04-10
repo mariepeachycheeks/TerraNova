@@ -43,7 +43,9 @@ void Event::destructionEventPourBoucle()
     derniereTouche = NULL;
     clavierClique = false;
     sourisClique = false;
+    incident = false;
     sourisY = NULL;
     sourisY = NULL;
+
 }
 
