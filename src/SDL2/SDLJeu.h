@@ -9,7 +9,10 @@
 #include "../Personage.h"
 #include "../Game.h"
 #include "SDLSprite.h"
+#include "SDLMenu.h"
+#include "SDLIncident.h"
 #include "../Case.h"
+
 
 #define HOUTEUR_TERRAIN 20
 #define LONGEUR_TERRAIN 40
@@ -38,20 +41,15 @@ private:
     SDLSprite im_personage;
     SDLSprite im_maison;
 
-    SDLSprite im_menu;
-    SDLSprite im_home_bottom;
+    SDLMenu* menu;
 
-    bool souris;
-    bool touche;
+    SDLIncident* incidant;
 
 public:
     SDLJeu(unsigned int x, unsigned int y, unsigned int tS);
     ~SDLJeu();
     // bool sdlFermeture();
     void sdlAff(Terrain * ter, Game game, Event e);
-    void sdlAffPersonage(Personage per);
-    void sdlAffMenu();
-    void sdlAffMenuMaison();
     SDL_Renderer *getRenderer() const;
     void boucle(Game game);
 };

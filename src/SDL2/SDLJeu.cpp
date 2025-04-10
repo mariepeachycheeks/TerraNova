@@ -2,7 +2,6 @@
 #include <time.h>
 #include <stdlib.h>
 #include <iostream>
-#include <string>
 
 #include "SDLJeu.h"
 #include "../Terrain.h"
@@ -10,6 +9,7 @@
 #include "../Case.h"
 #include "../Events.h"
 #include "../Game.h"
+#include "SDLMenu.h"
 
 using namespace std;
 
@@ -30,7 +30,7 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
     longeur = x;
     hauteur = y;
 
-    // Initialisation de la SDL
+    // INITIALISATION DE LA SDL
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_EVENTS) < 0)
     {
         cout << "Erreur lors de l'initialisation de la SDL : " << SDL_GetError() << endl;
@@ -52,12 +52,24 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
         exit(1);
     }
 
+    //INITIALISATION SDL AUDIO
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) 
+    {
+        cout << "SDL_mixer could not initialize! Error: " << Mix_GetError() << std::endl;
+        SDL_Quit();
+        exit(1);
+    }
+    else
+    {
+        withSound = true;
+    }
+    //INITIALISATION DE TAILLE DE LA FENETRE
     withSound = true;
     int dimx, dimy;
     dimx = longeur * tailleSprite;
     dimy = hauteur * tailleSprite;
 
-    // Creation de la fenetre
+    // CREATION DE LA FENETRE 
     window = SDL_CreateWindow("Terra", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, dimx, dimy, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
     if (window == nullptr)
     {
@@ -65,6 +77,8 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
         SDL_Quit();
         exit(1);
     }
+
+    // CREATION DE LA RENDERER 
     renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
     if (renderer == nullptr)
     {
@@ -72,17 +86,15 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
         SDL_Quit();
         exit(1);
     }
-    // IMAGES FOR TERRAIN
+
+    // INITIALISATION DES IMAGES POUR LE TERRAIN
     im_personage.loadFromFile("data/images/Personage.png", renderer);
     im_ocean.loadFromFile("data/images/ocean.png", renderer);
     im_forret.loadFromFile("data/images/arbre.png", renderer);
     im_grass.loadFromFile("data/images/grass.png", renderer);
     im_maison.loadFromFile("data/images/maison.png", renderer);
-
-    // IMAGES MENU
-    im_menu.loadFromFile("data/images/menu.png", renderer);
-    im_home_bottom.loadFromFile("data/images/home_bottom.png", renderer);
-    // FONTS
+    
+    // INITIALISATION DES FONTS
     font = TTF_OpenFont("data/Text_font.ttf", 50);
     if (font == nullptr)
         font = TTF_OpenFont("../data/Text_font.ttf", 50);
@@ -93,25 +105,39 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
         exit(1);
     }
 
-    // SONS
-    // if (withSound)
-    //{
-    //   sound = Mix_LoadWAV("data/son.wav");
-    //  if (sound == nullptr)
-    //      sound = Mix_LoadWAV("../data/son.wav");
-    //  if (sound == nullptr)
-    //  {
-    //      cout << "Failed to load son.mp3! SDL_mixer Error: " << Mix_GetError() << endl;
-    //      SDL_Quit();
-    //     exit(1);
-    //  }
-    // }
+
+    //INITIALISATION MENU
+    menu = new SDLMenu(renderer, font, tailleSprite, longeur, hauteur);
+
+    //INITIALISATION DES INCIDENTES
+    incidant = new SDLIncident(renderer,font, tailleSprite, longeur, hauteur);
+
+    // INITIALISATION DES SONS
+     if (withSound)
+    {
+        sound = Mix_LoadWAV("data/son.wav");
+        if (sound == nullptr)
+            sound = Mix_LoadWAV("../data/son.wav");
+        if (sound == nullptr)
+        {
+            cout << "Failed to load son.mp3! SDL_mixer Error: " << Mix_GetError() << endl;
+            SDL_Quit();
+            exit(1);
+        }
+        Mix_VolumeChunk(sound, 5);
+        Mix_PlayChannel(-1, sound, 0);
+        
+     }
 }
 
 SDLJeu::~SDLJeu()
 {
+    delete menu;
+    menu = nullptr;
     if (withSound)
     {
+        Mix_FreeChunk(sound);
+        Mix_CloseAudio();
         Mix_Quit();
     }
     TTF_CloseFont(font);
@@ -123,15 +149,21 @@ SDLJeu::~SDLJeu()
 
 void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
 {
-    // Remplir l'écran de blanc
+    /*if(e.incident == true)
+    {
+        incidant->sdlAffTsunami(renderer);
+        cout << "srfsrfsrefserf";
+        e.incident = false;
+    }*/
+    // METR ECTAN EN BLANC
     SDL_SetRenderDrawColor(renderer, 15, 170, 255, 255);
     SDL_RenderClear(renderer);
     unsigned int x, y;
 
     // Afficher les sprites des murs et des pastilles
-    for (x = 0; x < ter->getDimX(); ++x)
+    for (x = 0; x < longeur; ++x)
     {
-        for (y = 0; y < ter->getDimY(); ++y)
+        for (y = 0; y < hauteur; ++y)
         {
             // definer - copy  de case de terrain sur les coordonnais x y
             Case definer = ter->getCase_FromTerrain(x, y);
@@ -176,118 +208,28 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
         im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
     }
 
-    // Afficher des enemis en future
-    //
-    //
-    //
-    //
-    // im_enemis.draw(renderer, fan.getX() * TAILLE_SPRITE, fan.getY() * TAILLE_SPRITE, TAILLE_SPRITE, TAILLE_SPRITE);
-
-    // Ecrire un titre par dessus
-    font_color.r = 137;
-    font_color.g = 27;
-    font_color.b = 27;
-    string text = "Tree score: " + to_string(ter->getWood());
-    font_im.setSurface(TTF_RenderText_Solid(font, text.c_str(), font_color));
-    font_im.loadFromCurrentSurface(renderer);
-
-    SDL_Rect positionTitre;
-    positionTitre.x = (longeur - 4) * tailleSprite;
-    positionTitre.y = 0;
-    positionTitre.w = 100;
-    positionTitre.h = 30;
-    SDL_RenderCopy(renderer, font_im.getTexture(), nullptr, &positionTitre);
+    
+    // AFFICHER LE SCORE
+    menu->sdlAffScore(renderer,ter->getWood());
 
     // MENU AFFICHAGE
     if (e.menuOpen)
     {
-        sdlAffMenu();
+        menu->sdlAffMenu(renderer);
     }
 
     // MAISON MENU AFFICHAGE
     if (e.homeMenuIsOpen)
     {
-        sdlAffMenuMaison();
+        menu->sdlAffMenuMaison(renderer);
     }
 
-    SDL_RenderPresent(renderer);
-}
-/*
-bool SDLJeu::sdlFermeture()
-{
-    SDL_Event event;
-    while (SDL_PollEvent(&event))
-    {
-        if (event.type == SDL_QUIT)
-        {
-            return true; // Вийти з циклу, якщо користувач закрив вікно
-        }
-    }
-    return false;
-}*/
 
-void SDLJeu::sdlAffPersonage(Personage per)
-{
-    im_personage.draw(renderer, per.getX() * tailleSprite, per.getY() * tailleSprite, tailleSprite, tailleSprite);
+
     SDL_RenderPresent(renderer);
 }
 
 
-void SDLJeu::sdlAffMenu()
-{
-    SDL_Rect positionTitre;
-    im_menu.draw(renderer, longeur * 4 / 5 * tailleSprite, 0, longeur / 5 * tailleSprite, hauteur * tailleSprite);
-    im_home_bottom.draw(renderer, longeur * 4 / 5 * tailleSprite, tailleSprite, tailleSprite, tailleSprite);
-    font_color.r = 0;
-    font_color.g = 0;
-    font_color.b = 0;
-
-    font_im_menu1.setSurface(TTF_RenderText_Solid(font, "Menu", font_color));
-    font_im_menu1.loadFromCurrentSurface(renderer);
-
-    positionTitre.x = longeur * 4 / 5 * tailleSprite + 2 * tailleSprite + 20;
-    positionTitre.y = 0;
-    positionTitre.w = 70;
-    positionTitre.h = 30;
-    SDL_RenderCopy(renderer, font_im_menu1.getTexture(), nullptr, &positionTitre);
-
-    font_im_menu2.setSurface(TTF_RenderText_Solid(font, "Construir maison", font_color));
-    font_im_menu2.loadFromCurrentSurface(renderer);
-
-    positionTitre.x = longeur * 4 / 5 * tailleSprite + tailleSprite;
-    positionTitre.y = tailleSprite + 20;
-    positionTitre.w = 120;
-    positionTitre.h = 30;
-    SDL_RenderCopy(renderer, font_im_menu2.getTexture(), nullptr, &positionTitre);
-}
-
-void SDLJeu::sdlAffMenuMaison()
-{
-    SDL_Rect positionTitre;
-    im_menu.draw(renderer, longeur * 4 / 5 * tailleSprite, 0, longeur / 5 * tailleSprite, hauteur * tailleSprite);
-    im_home_bottom.draw(renderer, longeur * 4 / 5 * tailleSprite, tailleSprite, tailleSprite, tailleSprite);
-    font_color.r = 0;
-    font_color.g = 0;
-    font_color.b = 0;
-
-    font_im_menu1.setSurface(TTF_RenderText_Solid(font, "Menu maison", font_color));
-    font_im_menu1.loadFromCurrentSurface(renderer);
-
-    positionTitre.x = longeur * 4 / 5 * tailleSprite + 2 * tailleSprite;
-    positionTitre.y = 0;
-    positionTitre.w = 110;
-    positionTitre.h = 40;
-    SDL_RenderCopy(renderer, font_im_menu1.getTexture(), nullptr, &positionTitre);
-
-    font_im_menu2.setSurface(TTF_RenderText_Solid(font, "Cree personage", font_color));
-    font_im_menu2.loadFromCurrentSurface(renderer);
-
-    positionTitre.x = longeur * 4 / 5 * tailleSprite + tailleSprite;
-    positionTitre.y = tailleSprite + 20;
-    positionTitre.w = 120;
-    positionTitre.h = 30;
-    SDL_RenderCopy(renderer, font_im_menu2.getTexture(), nullptr, &positionTitre);
-}
 
 void SDLJeu::boucle(Game game)
 {
@@ -333,13 +275,7 @@ void SDLJeu::boucle(Game game)
         // AFFICAHGE DE JEU
         sdlAff(game.getTerrain(), game, ev);
 
-        // destruction d`events
-        ev.derniereTouche = NULL;
-        ev.clavierClique = false;
-        ev.sourisClique = false;
-        ev.derniereTouche = NULL;
-        ev.clavierClique = false;
-        ev.sourisY = NULL;
-        ev.sourisY = NULL;
+        // DESTRUCTION CERTAIN EVENEMENTS
+        ev.destructionEventPourBoucle();
     }
 }

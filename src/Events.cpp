@@ -12,6 +12,7 @@ Event::Event()
     homeInConstruction = false;
     homeMenuIsOpen = false;
     personageInCreation = false;
+    incident = false;
     derniereTouche = 0;
     sourisX = 0;
     sourisY = 0;
@@ -28,10 +29,21 @@ void Event::renouveller()
     homeInConstruction = false;
     homeMenuIsOpen = false;
     personageInCreation = false;
+
     derniereTouche = 0;
     sourisX = 0;
     sourisY = 0;
     propreX = 0;
     propreY = 0;  
+
+}
+
+void Event::destructionEventPourBoucle()
+{
+    derniereTouche = NULL;
+    clavierClique = false;
+    sourisClique = false;
+    sourisY = NULL;
+    sourisY = NULL;
 }
 

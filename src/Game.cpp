@@ -8,6 +8,7 @@
 #include <map>
 #include <set>
 #include "Events.h"
+#include <time.h>
 
 using namespace std;
 typedef pair<int, int> Pair;
@@ -22,6 +23,8 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     personages = vector<Personage>();
     Personage p = Personage();
     personages.push_back(p);
+
+    clocks = clock();
 }
 
 void Game::addPersonage(const Personage &p)
@@ -174,7 +177,15 @@ void Game::update(Event& e)
         e.sourisClique = false;
         e.sourisX = NULL;
         e.sourisY = NULL;
-    }   
+    }  
+    cout << (int)((clock() - clocks)/1000) << endl;
+    //TIMER DE INCIDENT
+    if((int)((clock() - clocks)/1000) == 5)
+    {
+        cout << "shhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"<< endl;
+        clocks = clock();
+        e.incident = true; 
+    } 
     
 }
 

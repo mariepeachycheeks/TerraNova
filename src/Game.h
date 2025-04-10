@@ -6,6 +6,7 @@
 #include "Events.h"
 #include "Maison.h"
 #include <vector>
+#include <time.h>
 
 using namespace std;
 typedef pair<int, int> Pair;
@@ -19,6 +20,7 @@ private:
     unsigned int tailleSprite;
     unsigned int tailleX;
     unsigned int tailleY;
+    clock_t clocks;
 public:
 
     void gameAfficherTerrain() const;
