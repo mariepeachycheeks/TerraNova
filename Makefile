@@ -46,6 +46,9 @@ obj/Events.o: src/Events.cpp src/Events.h
 obj/Maison.o: src/Maison.cpp src/Maison.h
 	g++ -ggdb -c src/Maison.cpp -o obj/Maison.o $(CXXFLAGS)
 
+obj/Tsunami.o: src/Tsunami.cpp src/Tsunami.h src/Game.h src/Personage.h
+	g++ -ggdb -c src/MaTsunamiison.cpp -o obj/Tsunami.o $(CXXFLAGS)
+
 obj/SDLMenu.o: src/SDL2/SDLMenu.cpp src/SDL2/SDLMenu.h
 	g++ -ggdb -c src/SDL2/SDLMenu.cpp -o obj/SDLMenu.o $(CXXFLAGS)
 
