@@ -82,6 +82,7 @@ bool Game::retrouverMaison(int x, int y)
 void Game::update(Event &e)
 {
     // cout << "Game update" << endl;
+    terrain.updateForest();
     terrain.updateTerrain(e, getPersonages());
     Tsunami ts=Tsunami(0, 10);
 
@@ -91,7 +92,8 @@ void Game::update(Event &e)
         int posX, posY;
         posX = personages[i].getX();
         posY = personages[i].getY();
-        personages[i].updatePersonage(e, getMaison());
+        cout << "hui";
+        personages[i].updatePersonage(e);
     }
 
     // ACTION DES TOUCHES
@@ -119,6 +121,7 @@ void Game::update(Event &e)
         {
             e.homeMenuIsOpen = retrouverMaison(e.sourisX, e.sourisY);
         }
+
     }
 
     // CREE PERSONAGE
@@ -188,11 +191,9 @@ void Game::update(Event &e)
     if ((int)((clock() - clocks) / 1000) == 600)
     {
         clocks = clock();
-<<<<<<< HEAD
-        e.incident = true; 
-    } 
-    
-    vector<int> died=ts.checkCollision(&personages);
+        e.incident = true;
+    }
+     vector<int> died=ts.checkCollision(&personages);
 
         for (int i = died.size() - 1; i >= 0; --i)
     {
@@ -200,10 +201,8 @@ void Game::update(Event &e)
          if (index >= 0 && index < personages.size()) {
             personages.erase(personages.begin() + index);  // Safely remove personage at index
         }
-=======
-        e.incident = true;
->>>>>>> 1776e22b11a777656be4a2b52ebaa55534471105
     }
+   
 }
 
 unsigned int Game::getXTerrain()
