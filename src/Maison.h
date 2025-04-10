@@ -14,7 +14,7 @@ private:
     unsigned int score;
     unsigned int max_people;
     unsigned int current_people;
-vector<unsigned int> Person
+vector<unsigned int> Person;
 
     public : Maison(int x, int y);
 
