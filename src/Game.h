@@ -15,14 +15,14 @@ class Game
 
 private:
     vector<Personage> personages;
-    vector<Maison> maisons;
     Terrain terrain;
     unsigned int tailleSprite;
     unsigned int tailleX;
     unsigned int tailleY;
     clock_t clocks;
-public:
+    vector<Maison> maisons;
 
+public:
     void gameAfficherTerrain() const;
     Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int tS);
     // void moveOnePersonage(unsigned int positionPersonnage, int xFin, int yFin);
@@ -32,7 +32,7 @@ public:
     Personage *getPersonage(unsigned int posPersonage);
     Personage *getPersonage(int xPos, int yPos);
     Terrain *getTerrain();
-    void update(Event& e);
+    void update(Event &e);
     // void updateTerrain(Event ev, const Personage p);
     unsigned int getXTerrain();
     unsigned int getYTerrain();
@@ -43,6 +43,8 @@ public:
         return &personages;
     }
     void addMaison(const Maison &m);
+    const vector<Maison> *getMaison() const;
+
     //  void startGame();
 };
 

@@ -1,5 +1,7 @@
 #include <iostream>
 #include "Personage.h"
+#include "Maison.h"
+
 #include "Chronolog.h"
 #include <unistd.h>
 #include <SDL2/SDL.h>
@@ -14,7 +16,7 @@ Personage::Personage()
     cout << "Position personnage " << m_x << " " << m_y << endl;
     chosen = false;
     movePersonnage = false;
-    pathPersonage = {};
+    // pathPersonage = {};
 }
 
 Personage::Personage(int x, int y)
@@ -25,7 +27,7 @@ Personage::Personage(int x, int y)
     cout << "Personnage positionné " << m_x << "  " << m_y << endl;
     chosen = false;
     movePersonnage = false;
-    pathPersonage = {};
+    // pathPersonage = {};
 }
 
 bool Personage::getcacheDansMaison() const
@@ -126,12 +128,25 @@ void Personage::moveOneSquare(int posX, int posY)
     //  SDL_Delay(150);
 }
 
-void Personage::updatePersonage(Event e)
+void Personage::updatePersonage(Event e, const vector<Maison> *maisons)
 
 {
     // cout << "updatePersonnage";
     // int indexPath;
 
+    if (!(cacheDansMaison))
+    {
+        for (const Maison maison : *maisons)
+        {
+
+            if (maison.isInside(m_x, m_y))
+            {
+                cacheDansMaison = true;
+                cout << "Personage " << m_x << " " << m_y << " caché";
+                break;
+            }
+        }
+    }
     if (e.sourisClique)
     {
 
@@ -153,6 +168,11 @@ void Personage::updatePersonage(Event e)
     }
     if (movePersonnage)
     {
+        if (cacheDansMaison)
+        {
+            cacheDansMaison = false;
+            cout << "I dont hide anymore" << endl;
+        }
         // cout << "vasy" << endl;
         if (indexPathPersonage == pathPersonage.size())
 
@@ -173,6 +193,7 @@ void Personage::updatePersonage(Event e)
         }
     }
 }
+
 /*
 struct Node
 {

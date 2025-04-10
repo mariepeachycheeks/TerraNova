@@ -34,9 +34,13 @@ void Game::addPersonage(const Personage &p)
 
 void Game::addMaison(const Maison &m)
 {
+    cout << "maison added" << endl;
     maisons.push_back(m);
 }
-
+const vector<Maison> *Game::getMaison() const
+{
+    return &maisons;
+}
 Personage *Game::getPersonage(unsigned int posPersonage)
 {
     return &personages.at(posPersonage);
@@ -74,22 +78,20 @@ bool Game::retrouverMaison(int x, int y)
     return false;
 }
 
-void Game::update(Event& e)
+void Game::update(Event &e)
 {
     // cout << "Game update" << endl;
-    terrain.updateForest();
     terrain.updateTerrain(e, getPersonages());
 
-    //BOUGER PERSONAGE
+    // BOUGER PERSONAGE
     for (unsigned int i = 0; i < personages.size(); ++i)
     {
         int posX, posY;
         posX = personages[i].getX();
         posY = personages[i].getY();
-        cout << "hui";
-        personages[i].updatePersonage(e);
+        personages[i].updatePersonage(e, getMaison());
     }
-    
+
     // ACTION DES TOUCHES
     if (e.clavierClique)
     {
@@ -115,10 +117,9 @@ void Game::update(Event& e)
         {
             e.homeMenuIsOpen = retrouverMaison(e.sourisX, e.sourisY);
         }
-
     }
 
-    //CREE PERSONAGE
+    // CREE PERSONAGE
     if (e.personageInCreation)
     {
         if (e.sourisClique)
@@ -133,14 +134,16 @@ void Game::update(Event& e)
             cout << "pers cr";
         }
     }
-    
-    //CONSTRUIR MAISON
+
+    // CONSTRUIR MAISON
     if (e.homeInConstruction)
     {
         if (e.sourisClique)
         {
             // Terrain *t = getTerrain();
             terrain.buildHouse_onTerrain(e.sourisX, e.sourisY);
+            Maison m(e.sourisX, e.sourisY);
+            addMaison(m);
             e.homeInConstruction = false;
             e.sourisClique = false;
             e.sourisX = NULL;
@@ -148,7 +151,7 @@ void Game::update(Event& e)
             // t = nullptr;
         }
     }
-        
+
     // ACTION POUR LE MENU
     if (e.menuOpen)
     {
@@ -162,9 +165,9 @@ void Game::update(Event& e)
         e.sourisClique = false;
         e.sourisX = NULL;
         e.sourisY = NULL;
-    } 
+    }
 
-    //ACTION POUR LE MENU MAISON
+    // ACTION POUR LE MENU MAISON
     if (e.homeMenuIsOpen)
     {
         e.menuOpen = false;
@@ -177,16 +180,15 @@ void Game::update(Event& e)
         e.sourisClique = false;
         e.sourisX = NULL;
         e.sourisY = NULL;
-    }  
-    cout << (int)((clock() - clocks)/1000) << endl;
-    //TIMER DE INCIDENT
-    if((int)((clock() - clocks)/1000) == 5)
+    }
+    // cout << (int)((clock() - clocks) / 1000) << endl;
+    //  TIMER DE INCIDENT
+    if ((int)((clock() - clocks) / 1000) == 5)
     {
-        cout << "shhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"<< endl;
+        cout << "shhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh" << endl;
         clocks = clock();
-        e.incident = true; 
-    } 
-    
+        e.incident = true;
+    }
 }
 
 unsigned int Game::getXTerrain()

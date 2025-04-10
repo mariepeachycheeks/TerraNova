@@ -52,6 +52,8 @@ public:
     void sdlAff(Terrain * ter, Game game, Event e);
     SDL_Renderer *getRenderer() const;
     void boucle(Game game);
+    void Afftsunami(Terrain * ter, Game game, Event e);
+
 };
 
 #endif

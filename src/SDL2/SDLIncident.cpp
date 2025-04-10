@@ -1,5 +1,4 @@
 #include <iostream>
-#include <unistd.h>
 
 #include "SDLIncident.h"
 #include <SDL2/SDL.h>
@@ -32,7 +31,7 @@ SDLIncident::~SDLIncident()
 
 }
 
-void SDLIncident::sdlAffTsunami(SDL_Renderer * renderer)
+void SDLIncident::sdlAffTsunami(SDL_Renderer * renderer, int pointAffichageX)
 {
     SDL_Rect positionTitre;
     //INITIALISATION COULEUR DU TEXT
@@ -48,18 +47,11 @@ void SDLIncident::sdlAffTsunami(SDL_Renderer * renderer)
     positionTitre.w = 250;
     positionTitre.h = 50;
 
+
+
+    //AFFICHAGE DE TSUNAMI DANS LE FENETRE
+    im_vague.draw(renderer,  pointAffichageX * tailleSprite ,  0 , tailleSprite*2, hauteur*tailleSprite);  
     //AFFICER DU TEXT DE MENU DANS LA FENETRE
     SDL_RenderCopy(renderer, font_text_incident.getTexture(), nullptr, &positionTitre);
-
-    for(int i = longeur - 2 ; i>=0;i--)
-    {
-        for(int j = i ; j < longeur ;j++)
-        {
-            for(int k = 0 ; k < hauteur; k++)
-            {
-                im_vague.draw(renderer,  j* tailleSprite,  k* tailleSprite, tailleSprite, tailleSprite);
-            }
-        }
-        SDL_RenderPresent(renderer);
-    }
+    SDL_RenderPresent(renderer);
 }

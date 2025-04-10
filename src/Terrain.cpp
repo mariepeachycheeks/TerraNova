@@ -390,13 +390,15 @@ unsigned int Terrain::getWood()
 
 void Terrain::updateTerrain(Event e, const vector<Personage> *personages)
 {
+    updateForest();
+
     for (unsigned int i = 0; i < (*personages).size(); ++i)
     {
 
         int posX, posY;
         posX = (*personages)[i].getX();
         posY = (*personages)[i].getY();
-        cout << "Personnage positionneé " << posX << " " << posY << endl;
+        // cout << "Personnage positionneé " << posX << " " << posY << endl;
 
         if ((grid[posX][posY].getType() == Case::Foret) && ((*personages)[i].movePersonnage == false))
         {
@@ -406,7 +408,7 @@ void Terrain::updateTerrain(Event e, const vector<Personage> *personages)
 
         if ((grid[posX][posY].getOccupationType() == Case::Maison) && ((*personages)[i].movePersonnage == false) && ((*personages)[i].getcacheDansMaison() == false))
         {
-            cout << "I hide" << endl;
+            // cout << "I hide" << endl;
             //(*personages)[i].setcacheDansMaison(true);
         }
     }
