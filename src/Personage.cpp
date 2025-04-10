@@ -14,7 +14,7 @@ Personage::Personage()
     cout << "Position personnage " << m_x << " " << m_y << endl;
     chosen = false;
     movePersonnage = false;
-    pathPersonage = {};
+    //pathPersonage = {};
 }
 
 Personage::Personage(int x, int y)
@@ -25,7 +25,7 @@ Personage::Personage(int x, int y)
     cout << "Personnage positionné " << m_x << "  " << m_y << endl;
     chosen = false;
     movePersonnage = false;
-    pathPersonage = {};
+    //pathPersonage = {};
 }
 
 bool Personage::getcacheDansMaison() const

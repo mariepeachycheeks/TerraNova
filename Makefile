@@ -1,5 +1,6 @@
-CXXFLAGS = -I ./src/SDL2/include
-LDFLAGS = -L ./src/SDL2/lib -lmingw32 -lSDL2main -lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer -lstdc++ 
+CXXFLAGS = -arch arm64 $(shell pkg-config --cflags sdl2 SDL2_image SDL2_ttf SDL2_mixer) -std=c++11
+LDFLAGS = $(shell pkg-config --libs sdl2 SDL2_image SDL2_ttf SDL2_mixer)
+
 
 all: bin/game bin/SDL2jeu
 

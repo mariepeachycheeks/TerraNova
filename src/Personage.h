@@ -21,7 +21,7 @@ public:
     Chronolog chron;
     bool chosen;
     bool movePersonnage;
-    vector<Pair> pathPersonage = {};
+    vector<Pair> pathPersonage ;
     int indexPathPersonage = 0;
     Personage();
     Personage(int x, int y);
