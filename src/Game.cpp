@@ -8,6 +8,7 @@
 #include <map>
 #include <set>
 #include "Events.h"
+#include "Tsunami.h"
 #include <time.h>
 
 using namespace std;
@@ -79,6 +80,7 @@ void Game::update(Event& e)
     // cout << "Game update" << endl;
     terrain.updateForest();
     terrain.updateTerrain(e, getPersonages());
+    Tsunami ts=Tsunami(0, 10);
 
     //BOUGER PERSONAGE
     for (unsigned int i = 0; i < personages.size(); ++i)
@@ -187,6 +189,15 @@ void Game::update(Event& e)
         e.incident = true; 
     } 
     
+    vector<int> died=ts.checkCollision(&personages);
+
+        for (int i = died.size() - 1; i >= 0; --i)
+    {
+           int index = died[i];
+         if (index >= 0 && index < personages.size()) {
+            personages.erase(personages.begin() + index);  // Safely remove personage at index
+        }
+    }
 }
 
 unsigned int Game::getXTerrain()
