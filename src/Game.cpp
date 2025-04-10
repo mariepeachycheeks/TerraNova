@@ -183,9 +183,8 @@ void Game::update(Event &e)
     }
     // cout << (int)((clock() - clocks) / 1000) << endl;
     //  TIMER DE INCIDENT
-    if ((int)((clock() - clocks) / 1000) == 5)
+    if ((int)((clock() - clocks) / 1000) == 600)
     {
-        cout << "shhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh" << endl;
         clocks = clock();
         e.incident = true;
     }
