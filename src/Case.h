@@ -14,7 +14,8 @@ class Case
          
         Terre = 0,  
         Ocean = 1, 
-        Foret = 2,  
+        Foret = 2, 
+        Mais=3 
         
     };
 
@@ -42,6 +43,7 @@ class Case
     void initializeCase_Terre();
     void initializeCase_Ocean();
     void initializeCase_Foret();
+    void initializeCase_Mais();
 
     
     Type_Case getType() const;
@@ -49,7 +51,9 @@ class Case
     Type_Occup getOccupationType() const;
 
 
-    bool cutForest();  
+    bool cutForest(); 
+    bool raiseMais();
+    bool cutMais(); 
     bool buildHouse();
     bool destroyHouse();
 

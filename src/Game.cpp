@@ -82,9 +82,8 @@ bool Game::retrouverMaison(int x, int y)
 void Game::update(Event &e)
 {
     // cout << "Game update" << endl;
-    terrain.updateForest();
+    terrain.updateForest_Mais();
     terrain.updateTerrain(e, getPersonages());
-    Tsunami ts=Tsunami(0, 10);
 
     // BOUGER PERSONAGE
     for (unsigned int i = 0; i < personages.size(); ++i)
@@ -92,8 +91,8 @@ void Game::update(Event &e)
         int posX, posY;
         posX = personages[i].getX();
         posY = personages[i].getY();
-        cout << "hui";
-        personages[i].updatePersonage(e);
+        //cout << "hui";
+        personages[i].updatePersonage(e, getMaison());
     }
 
     // ACTION DES TOUCHES
@@ -147,6 +146,7 @@ void Game::update(Event &e)
         {
             // Terrain *t = getTerrain();
             terrain.buildHouse_onTerrain(e.sourisX, e.sourisY);
+          //  terrain.raiseMais_onTerrain(e.sourisX, e.sourisY); ya vstavila ce tut bo poki nema okremoho menu dlya raiseMais
             Maison m(e.sourisX, e.sourisY);
             addMaison(m);
             e.homeInConstruction = false;
@@ -193,16 +193,30 @@ void Game::update(Event &e)
         clocks = clock();
         e.incident = true;
     }
-     vector<int> died=ts.checkCollision(&personages);
+    
+    // Check if tsunami pointer is valid
+/*if (tsunami == nullptr) {
+    cout << "Tsunami is null!" << endl;
+    return; // or just skip the tsunami logic
+}
 
-        for (int i = died.size() - 1; i >= 0; --i)
+// Now safe to use tsunami
+
+
+   vector<int> died;
+   died=tsunami->checkCollision(getPersonages());
+
+
+    for (int i = died.size() - 1; i >= 0; --i)
     {
            int index = died[i];
          if (index >= 0 && index < personages.size()) {
             personages.erase(personages.begin() + index);  // Safely remove personage at index
         }
-    }
+    }*/
    
+
+
 }
 
 unsigned int Game::getXTerrain()

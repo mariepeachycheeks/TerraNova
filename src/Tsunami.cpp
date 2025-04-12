@@ -3,6 +3,7 @@
 #include "Personage.h"
 #include "Case.h"
 #include "Maison.h"
+#include "Tsunami.h"
 #include "Events.h"
 #include <vector>
 #include <math.h>
@@ -11,6 +12,14 @@
 
 
 using namespace std;
+
+    Tsunami::Tsunami(){
+    x = 0;
+    y = 0;
+    height = 10;
+    active = true;
+
+    }
 
 
 Tsunami::Tsunami(unsigned int startX, unsigned int givedHeight) {
@@ -42,11 +51,12 @@ bool Tsunami::isActive() const {
 
 
 
-vector<int> Tsunami::checkCollision(const vector<Personage> * personages) const {
+vector<int> Tsunami::checkCollision(const vector<Personage>* personages) {
   
+  cout<<"i'am here"<<endl;
     vector<int> died; 
 
-    if (!personages) return false;
+    
 
     for (size_t i = 0; i < personages->size(); ++i) {
         int xPos = personages->at(i).getX();

@@ -50,6 +50,13 @@ void Case::initializeCase_Foret()
 
 }
 
+void Case::initializeCase_Mais()
+{
+    
+    caseType=Mais;
+    occupationType=Aucun;
+
+}
 
 
 Case:: Type_Case Case:: getType() const 
@@ -70,6 +77,26 @@ bool Case::cutForest() {
         return true;
     }
     cout<<"there is no tree"<<endl;
+    return false; 
+}
+
+bool Case::cutMais() {
+    if (caseType == Mais) {
+       
+        caseType = Terre; 
+        return true;
+    }
+    cout<<"there is no corn"<<endl;
+    return false; 
+}
+
+bool Case::raiseMais(){
+if (caseType == Terre) {
+
+    caseType = Mais; 
+        return true;
+    }
+     cout<<"there is no  terre"<<endl;
     return false; 
 }
 

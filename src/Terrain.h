@@ -13,9 +13,11 @@ class Terrain
 
 private:
     unsigned int wood;
+    unsigned int mais;
     unsigned int dx, dy;
 
     unsigned int initialNB_Forest;
+    unsigned int initialNB_Mais;
 
     vector<vector<Case>> grid; // grid is our 2D vector
     vector<Maison> houses;
@@ -48,17 +50,26 @@ public:
 
     void buildHouse_onTerrain(unsigned int x, unsigned int y);
 
+    //void raiseMais_onTerrain(unsigned int x, unsigned int y);
+
+    void cutMais_onTerrain(unsigned int x, unsigned int y);
+
     bool radarHouse(Event e, Personage p);
 
     void destroyHouse_onTerrain(const Maison &m); // dorobiti
 
     unsigned int countForet() const;
 
-    void updateForest();
+    unsigned int countMais() const;
+
+    void updateForest_Mais();
 
     void updateTerrain(Event e, const vector<Personage> *personages);
 
-    unsigned int getWood();
+    const unsigned int getWood();
+
+    const unsigned int getMais();
+
 
     // void forestUpdate();
 };
