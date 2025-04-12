@@ -64,7 +64,7 @@ Terrain::Terrain(unsigned int width, unsigned int height)
         }
     }
 
-    int numForests = totalTerreCells * 0.15;
+    int numForests = totalTerreCells * 0.3;
     int forestCount = 0;
 
     while (forestCount < numForests)
@@ -82,7 +82,7 @@ Terrain::Terrain(unsigned int width, unsigned int height)
     initialNB_Forest = forestCount;
 
 
-int numMais = totalTerreCells * 0.3;
+int numMais = totalTerreCells * 0.1;
     int maisCount = 0;
 
     while (maisCount < numMais)
@@ -509,7 +509,7 @@ void Terrain::updateForest_Mais()
             int x = startX + (rand() % terreWidth);
             int y = startY + (rand() % terreHeight);
 
-            if (grid[x][y].getType() == Case::Terre)
+            if (grid[x][y].getType() == Case::Terre && grid[x][y].getOccupationType() == Case::Aucun)
             {
                 grid[x][y].initializeCase_Foret();
                 currentNB_Forest++;
@@ -526,7 +526,7 @@ void Terrain::updateForest_Mais()
             int x = startX + (rand() % terreWidth);
             int y = startY + (rand() % terreHeight);
 
-            if (grid[x][y].getType() == Case::Terre)
+            if (grid[x][y].getType() == Case::Terre && grid[x][y].getOccupationType() == Case::Aucun)
             {
                 grid[x][y].initializeCase_Mais();
                 currentNB_Mais++;
