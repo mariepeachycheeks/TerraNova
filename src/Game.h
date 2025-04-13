@@ -5,6 +5,7 @@
 #include "Personage.h"
 #include "Events.h"
 #include "Maison.h"
+#include "Tsunami.h"
 #include <vector>
 #include <time.h>
 
@@ -16,11 +17,14 @@ class Game
 private:
     vector<Personage> personages;
     Terrain terrain;
+    //Tsunami *tsunami;
     unsigned int tailleSprite;
     unsigned int tailleX;
     unsigned int tailleY;
     clock_t clocks;
     vector<Maison> maisons;
+   
+
 
 public:
     void gameAfficherTerrain() const;
