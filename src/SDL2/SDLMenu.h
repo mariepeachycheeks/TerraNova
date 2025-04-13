@@ -1,11 +1,13 @@
 #ifndef _SDLMENU_H
 #define _SDLMENU_H
 
+#include <time.h>
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 #include "SDLSprite.h"
+
 
 #define HOUTEUR_TERRAIN 20
 #define LONGEUR_TERRAIN 40
@@ -17,15 +19,29 @@ private:
 
     TTF_Font *font;
 
-    SDLSprite font_im_score;
+    SDLSprite font_im_score_bois;
+    SDLSprite font_im_score_ble;
     SDLSprite font_im_menu1;
     SDLSprite font_im_menu2;
+    SDLSprite font_im_temp;
 
     SDL_Color font_color;
+    SDL_Color font_color_bois;
+    SDL_Color font_color_ble;
+    SDL_Color font_color_remp_critique;
 
     SDLSprite im_menu;
     SDLSprite im_home_bottom;
     SDLSprite im_home_bottom1;
+    SDLSprite im_score_bois;
+    SDLSprite im_score_ble;
+
+    SDL_Rect positionTitre_menu;
+    SDL_Rect positionTitre_touch;
+    SDL_Rect positionTitre_menu_maison;
+    SDL_Rect positionTitre_bois;
+    SDL_Rect positionTitre_ble;
+    SDL_Rect positionTitre_temp;
 
 public:
     /*Construcreur par defaut*/
@@ -44,8 +60,8 @@ public:
     /*procedure sdlAffMenuMaison [lien sur renderer] - affiche le menu de la maison dans la fenetre*/
     void sdlAffMenuMaison(SDL_Renderer* renderer);
 
-    /*procedure sdlAffScore  [lien sur renderer , entier positive] - affiche le score de bois dans le fenetre*/
-    void sdlAffScore(SDL_Renderer* renderer, unsigned int score);
+    /*procedure sdlAffScore  [lien sur renderer , entier positive , entier positive] - affiche le score de bois et de nuris dans le fenetre*/
+    void sdlAffScore(SDL_Renderer* renderer, unsigned int score, unsigned int score2, int t);
 };
 
 #endif

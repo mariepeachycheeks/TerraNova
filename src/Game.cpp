@@ -186,12 +186,12 @@ void Game::update(Event &e)
         e.sourisX = NULL;
         e.sourisY = NULL;
     }
-    // cout << (int)((clock() - clocks) / 1000) << endl;
     //  TIMER DE INCIDENT
-    if ((int)((clock() - clocks) / 1000) == 600)
+    if ((int)((clock() - clocks) / 1000) == 300)
     {
         clocks = clock();
         e.incident = true;
+        cout << "sfsefseffffffffffffffffffffffffffffffffffffff"<<endl;
     }
     
     // Check if tsunami pointer is valid
@@ -232,4 +232,9 @@ unsigned int Game::getYTerrain()
 unsigned int Game::quantitePersonages()
 {
     return personages.size();
+}
+
+int Game::getTime()
+{
+    return (int)(clock() - clocks);
 }

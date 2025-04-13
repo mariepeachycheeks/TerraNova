@@ -15,6 +15,8 @@ class SDLIncident
 private:
     unsigned int tailleSprite, longeur, hauteur;
     SDLSprite im_vague;
+    SDLSprite im_vague1;
+    SDLSprite im_vague2;
     SDLSprite font_text_incident;
 
     TTF_Font *font;

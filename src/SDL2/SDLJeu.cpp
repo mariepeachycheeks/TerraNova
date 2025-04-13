@@ -192,6 +192,11 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
             case Case::Ocean:
                 im_ocean.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
                 break;
+            // case s'il y a Ble
+            case Case::Mais:
+                im_ble.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
+            break;
+            // case de cas extrait
             default:
                 std::cerr << "Case inconue : " << definer.getType() << std::endl;
                 break;
@@ -215,7 +220,7 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
 
     
     // AFFICHER LE SCORE
-    menu->sdlAffScore(renderer,ter->getWood());
+    menu->sdlAffScore(renderer,ter->getWood(), ter->getMais(), game.getTime());
 
     // MENU AFFICHAGE
     if (e.menuOpen)
@@ -229,18 +234,18 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
         menu->sdlAffMenuMaison(renderer);
     }
 
-
-
+    //AFFICHAGE DE RENDERER DANS LA FENETRE
     SDL_RenderPresent(renderer);
 }
 
 
 void SDLJeu::Afftsunami(Terrain * ter, Game game, Event e)
 {
-    for( int x = longeur -1; x >=0;x--)
+    for( int x = longeur -1; x >=-2;x--)
     {
         sdlAff(ter, game, e);
         incidant->sdlAffTsunami(renderer,x);
+        SDL_Delay(200);
     }
 
 }

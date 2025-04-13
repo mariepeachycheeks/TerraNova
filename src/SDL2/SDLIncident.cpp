@@ -23,6 +23,8 @@ SDLIncident::SDLIncident(SDL_Renderer * renderer,TTF_Font *f, unsigned int tS, u
 
     // INREGISTRER LES IMAGES POUR LE MENU
     im_vague.loadFromFile("data/images/vague.png", renderer);
+    im_vague1.loadFromFile("data/images/vague_1.png", renderer);
+    im_vague2.loadFromFile("data/images/vague_2.png", renderer);
 
     font = f;
 }
@@ -50,7 +52,16 @@ void SDLIncident::sdlAffTsunami(SDL_Renderer * renderer, int pointAffichageX)
 
 
     //AFFICHAGE DE TSUNAMI DANS LE FENETRE
-    im_vague.draw(renderer,  pointAffichageX * tailleSprite ,  0 , tailleSprite*2, hauteur*tailleSprite);  
+    if(pointAffichageX >=-1)
+    {
+        im_vague.draw(renderer,  pointAffichageX * tailleSprite ,  0 , tailleSprite*2, hauteur*tailleSprite);  
+    }
+    if(pointAffichageX >=-2)
+    {
+        im_vague1.draw(renderer,  pointAffichageX * tailleSprite + 2*tailleSprite, tailleSprite*2 , tailleSprite*2, hauteur*tailleSprite - tailleSprite*4);  
+    }
+    im_vague2.draw(renderer,  pointAffichageX * tailleSprite + 4*tailleSprite ,  4*tailleSprite , tailleSprite*2, hauteur*tailleSprite - 8*tailleSprite);  
+
     //AFFICER DU TEXT DE MENU DANS LA FENETRE
     SDL_RenderCopy(renderer, font_text_incident.getTexture(), nullptr, &positionTitre);
     SDL_RenderPresent(renderer);

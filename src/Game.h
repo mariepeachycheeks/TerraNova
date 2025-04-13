@@ -49,6 +49,7 @@ public:
     void addMaison(const Maison &m);
     const vector<Maison> *getMaison() const;
 
+    int getTime();
     //  void startGame();
 };
 
