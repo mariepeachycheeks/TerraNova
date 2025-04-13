@@ -94,7 +94,9 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
     im_forret.loadFromFile("data/images/arbre.png", renderer);
     im_grass.loadFromFile("data/images/grass.png", renderer);
     im_maison.loadFromFile("data/images/maison.png", renderer);
-    
+    im_ble.loadFromFile("data/images/Ble.png", renderer);
+    im_personage_caher.loadFromFile("data/images/Personage_proteger.png", renderer);
+
     // INITIALISATION DES FONTS
     font = TTF_OpenFont("data/Text_font.ttf", 50);
     if (font == nullptr)
@@ -196,11 +198,19 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
             }
         }
     }
-    // affichage de personnage
+    // AFFICHAGE PERSONAGE
     for (unsigned int i = 0; i < game.quantitePersonages(); i++)
     {
         Personage *p = game.getPersonage(i);
-        im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+        Case definer2 = ter->getCase_FromTerrain(p->getX(), p->getY());
+        if(definer2.getType() == Case::Terre && definer2.getOccupationType() == Case::Maison)
+        {
+            im_personage_caher.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+        }
+        else 
+        {
+            im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+        }
     }
 
     

@@ -39,7 +39,9 @@ private:
     SDLSprite im_ocean;
     SDLSprite im_forret;
     SDLSprite im_personage;
+    SDLSprite im_personage_caher;
     SDLSprite im_maison;
+    SDLSprite im_ble;
 
     SDLMenu* menu;
 
