@@ -3,13 +3,14 @@
 #include "Maison.h"
 
 #include "Chronolog.h"
+#include "Case.h"
 #include <unistd.h>
 #include <SDL2/SDL.h>
 #include "Events.h"
-
+#include "Terrain.h"
 using namespace std;
 typedef pair<int, int> Pair;
-
+typedef vector<Case> TabCase;
 Personage::Personage()
 {
     m_x = m_y = 1; // Default starting position (1, 1)
@@ -37,6 +38,11 @@ bool Personage::getcacheDansMaison() const
 void Personage::setcacheDansMaison(bool val)
 {
     cacheDansMaison = val;
+}
+
+void Personage::setBusyCuting(bool val)
+{
+    busyCuting = val;
 }
 
 vector<Pair> Personage::findWay(int xFin, int yFin)
@@ -128,12 +134,28 @@ void Personage::moveOneSquare(int posX, int posY)
     //  SDL_Delay(150);
 }
 
-void Personage::updatePersonage(Event e, const vector<Maison> *maisons)
+void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain *terre)
 
 {
+    const vector<TabCase> &grid = terre->getGrid();
+    int type = grid[moveToX][moveToY].getType();
+    if ((type == 2) || (type == 3) && m_x == moveToX && m_y == moveToY && !(movePersonnage))
+    {
+        busyCuting = false;
+        // cout << "Je coupe " << busyCuting << endl;
+    }
+    if (chronCut.hasElapsed())
+    {
+        busyCuting = false;
+        // cout << "Je coupe plus " << busyCuting << endl;
+    }
     // cout << "updatePersonnage";
     // int indexPath;
 
+    if (busyCuting)
+    {
+        return;
+    }
     if (!(cacheDansMaison))
     {
         for (const Maison maison : *maisons)
@@ -150,7 +172,8 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons)
     if (e.sourisClique)
     {
 
-        chron.defineInterval(10);
+        chron.defineInterval(20);
+        chronCut.defineInterval(50);
 
         if ((e.sourisX == m_x) && (e.sourisY == m_y))
         {
@@ -159,6 +182,8 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons)
         }
         if ((chosen == true) && ((e.sourisX != m_x) || (e.sourisY != m_y)))
         {
+            moveToX = e.sourisX;
+            moveToY = e.sourisY;
             pathPersonage = findWay(e.sourisX, e.sourisY);
             movePersonnage = true;
             // move(e.sourisX, e.sourisY, path, chron);
@@ -186,6 +211,7 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons)
             // cout << indexPathPersonage << " index" << endl;
 
             Pair pair = pathPersonage[indexPathPersonage];
+            // if (!(busyCuting))
             moveOneSquare(pair.first, pair.second);
             indexPathPersonage++;
             cout << indexPathPersonage << endl;

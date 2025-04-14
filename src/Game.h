@@ -6,6 +6,8 @@
 #include "Events.h"
 #include "Maison.h"
 #include "Tsunami.h"
+#include "Chronolog.h"
+
 #include <vector>
 #include <time.h>
 
@@ -16,15 +18,16 @@ class Game
 
 private:
     vector<Personage> personages;
+    vector<Personage> enemies;
     Terrain terrain;
-    //Tsunami *tsunami;
+    // Tsunami *tsunami;
     unsigned int tailleSprite;
     unsigned int tailleX;
     unsigned int tailleY;
     clock_t clocks;
     vector<Maison> maisons;
-   
-
+    Chronolog chronTsunami, chronDureeTsunami, chronAttackEnemies, chronDureeAttack;
+    void createEnemies(int numEnemies);
 
 public:
     void gameAfficherTerrain() const;
@@ -48,6 +51,7 @@ public:
     }
     void addMaison(const Maison &m);
     const vector<Maison> *getMaison() const;
+    void attackEnemies();
 
     int getTime();
     //  void startGame();

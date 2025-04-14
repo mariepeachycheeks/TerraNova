@@ -4,8 +4,11 @@
 #include "Maison.h"
 #include "Events.h"
 #include "Personage.h"
+#include "Chronolog.h"
 #include <vector>
 using namespace std;
+
+typedef vector<Case> TabCase;
 
 class Terrain
 
@@ -19,8 +22,10 @@ private:
     unsigned int initialNB_Forest;
     unsigned int initialNB_Mais;
 
-    vector<vector<Case>> grid; // grid is our 2D vector
+    vector<TabCase> grid; // grid is our 2D vector
     vector<Maison> houses;
+
+    Chronolog chronCut;
 
 public:
     Terrain(unsigned int width, unsigned int height);
@@ -31,8 +36,8 @@ public:
 
     Case &getCase_FromTerrain(unsigned int x, unsigned int y);
 
-    const std::vector<std::vector<Case>> &getGrid() const;
-    const std::vector<Maison> &getHouses() const;
+    const vector<TabCase> &getGrid() const;
+    const vector<Maison> &getHouses() const;
 
     void afficherTerrain() const;
 
@@ -50,7 +55,7 @@ public:
 
     void buildHouse_onTerrain(unsigned int x, unsigned int y);
 
-    //void raiseMais_onTerrain(unsigned int x, unsigned int y);
+    // void raiseMais_onTerrain(unsigned int x, unsigned int y);
 
     void cutMais_onTerrain(unsigned int x, unsigned int y);
 
@@ -69,7 +74,6 @@ public:
     const unsigned int getWood();
 
     const unsigned int getMais();
-
 
     // void forestUpdate();
 };

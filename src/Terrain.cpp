@@ -4,6 +4,7 @@
 #include "Case.h"
 #include "Maison.h"
 #include "Events.h"
+#include "Chronolog.h"
 #include <vector>
 #include <math.h>
 // #include "winTxt.h"
@@ -12,12 +13,15 @@
 #include <cassert> //for assert
 #include <cstdlib> // For rand()
 #include <ctime>   // For time()
+
+typedef vector<Case> TabCase;
+
 using namespace std;
 
 Terrain::Terrain(unsigned int width, unsigned int height)
 {
     wood = 100;
-    mais=0;
+    mais = 0;
     dx = width;
     dy = height;
 
@@ -81,8 +85,7 @@ Terrain::Terrain(unsigned int width, unsigned int height)
 
     initialNB_Forest = forestCount;
 
-
-int numMais = totalTerreCells * 0.1;
+    int numMais = totalTerreCells * 0.1;
     int maisCount = 0;
 
     while (maisCount < numMais)
@@ -176,7 +179,7 @@ size_t Terrain::getMaisonCount() const
     return houses.size();
 }
 
-const vector<vector<Case>> &Terrain::getGrid() const
+const vector<TabCase> &Terrain::getGrid() const
 {
     return grid;
 }
@@ -256,7 +259,8 @@ void Terrain::cutForest_onTerrain(unsigned int x, unsigned int y)
 {
     if (isValidCase(x, y))
     {
-        if (grid[x][y].cutForest()){
+        if (grid[x][y].cutForest())
+        {
             wood += 5;
         }
     }
@@ -267,12 +271,13 @@ void Terrain::cutMais_onTerrain(unsigned int x, unsigned int y)
 {
     if (isValidCase(x, y))
     {
-        if (grid[x][y].cutMais()){
+        if (grid[x][y].cutMais())
+        {
             mais += 5;
         }
     }
     cout << "mais after cut " << mais << endl;
-    
+
     /*
     if (!isValidCase(x, y)) return;
 
@@ -288,7 +293,7 @@ void Terrain::cutMais_onTerrain(unsigned int x, unsigned int y)
         }
     }
 
-    
+
     if (x >= 1 && isValidCase(x - 1, y) && isValidCase(x, y + 1) && isValidCase(x - 1, y + 1)) {
         if (grid[x][y].cutMais() &&
             grid[x - 1][y].cutMais() &&
@@ -351,9 +356,9 @@ void Terrain::buildHouse_onTerrain(unsigned int x, unsigned int y)
                 wood -= 15;
                 cout << "wood after building " << wood << endl;
 
-                //Maison *newMaison = new Maison(x, y);
-                //houses.push_back(*newMaison);
-                // return newMaison;
+                // Maison *newMaison = new Maison(x, y);
+                // houses.push_back(*newMaison);
+                //  return newMaison;
             }
             else
             {
@@ -412,46 +417,46 @@ void  Terrain::raiseMais_onTerrain(unsigned int x, unsigned int y){
 
 void Terrain::destroyHouse_onTerrain(const Maison &m)
 {
-   /* int x = m.getMX();
-    int y = m.getMY();
+    /* int x = m.getMX();
+     int y = m.getMY();
 
-    cout << "Trying to remove house at (" << x << ", " << y << ")" << endl;*/
+     cout << "Trying to remove house at (" << x << ", " << y << ")" << endl;*/
     /* if (isValidCase(x, y) && isValidCase(x + 1, y) &&
         isValidCase(x, y + 1) && isValidCase(x + 1, y + 1) && m.getScore()==0) */
 
-   /* if (grid[x][y].getOccupationType() == Case::Maison &&
-        grid[x + 1][y].getOccupationType() == Case::Maison &&
-        grid[x][y + 1].getOccupationType() == Case::Maison &&
-        grid[x + 1][y + 1].getOccupationType() == Case::Maison)
-    {
+    /* if (grid[x][y].getOccupationType() == Case::Maison &&
+         grid[x + 1][y].getOccupationType() == Case::Maison &&
+         grid[x][y + 1].getOccupationType() == Case::Maison &&
+         grid[x + 1][y + 1].getOccupationType() == Case::Maison)
+     {
 
-        grid[x][y].destroyHouse();
-        grid[x + 1][y].destroyHouse();
-        grid[x][y + 1].destroyHouse();
-        grid[x + 1][y + 1].destroyHouse();
+         grid[x][y].destroyHouse();
+         grid[x + 1][y].destroyHouse();
+         grid[x][y + 1].destroyHouse();
+         grid[x + 1][y + 1].destroyHouse();
 
-        for (auto check = houses.begin(); check != houses.end();)
-        {
-            cout << "Checking house at (" << check->getMX() << ", " << check->getMY() << ")" << endl;
-            if (check->getMX() == x && check->getMY() == y)
-            {
+         for (auto check = houses.begin(); check != houses.end();)
+         {
+             cout << "Checking house at (" << check->getMX() << ", " << check->getMY() << ")" << endl;
+             if (check->getMX() == x && check->getMY() == y)
+             {
 
-                check = houses.erase(check); // Update iterator after deletion
-                cout << "Maison at (" << x << ", " << y << ") destroyed and removed from the vector." << endl;
-                return; // Exit the function after removal
-            }
-            else
-            {
-                ++check; // Increment if not removed
-            }
-        }
+                 check = houses.erase(check); // Update iterator after deletion
+                 cout << "Maison at (" << x << ", " << y << ") destroyed and removed from the vector." << endl;
+                 return; // Exit the function after removal
+             }
+             else
+             {
+                 ++check; // Increment if not removed
+             }
+         }
 
-        cout << "house is not found in the tableau." << endl;
-    }
-    else
-        cout << "its not a house" << endl;
+         cout << "house is not found in the tableau." << endl;
+     }
+     else
+         cout << "its not a house" << endl;
 
-    cout << "Taille actuelle de houses: " << houses.size() << endl;*/
+     cout << "Taille actuelle de houses: " << houses.size() << endl;*/
 }
 
 Case &Terrain::getCase_FromTerrain(unsigned int x, unsigned int y)
@@ -536,7 +541,6 @@ void Terrain::updateForest_Mais()
     }
 }
 
-
 const unsigned int Terrain::getWood()
 {
     return wood;
@@ -550,23 +554,30 @@ const unsigned int Terrain::getMais()
 void Terrain::updateTerrain(Event e, const vector<Personage> *personages)
 {
 
+    updateForest_Mais();
     for (unsigned int i = 0; i < (*personages).size(); ++i)
     {
 
         int posX, posY;
+        Chronolog chron;
         posX = (*personages)[i].getX();
         posY = (*personages)[i].getY();
-        cout << "Personnage positionneé " << posX << " " << posY << endl;
+        // cout << "Personnage positionneé " << posX << " " << posY << endl;
 
         if ((grid[posX][posY].getType() == Case::Foret) && ((*personages)[i].movePersonnage == false))
         {
+            // chron.defineInterval(20);
             cout << "I cut the tree" << endl;
+
+            // if (chron.hasElapsed())
             cutForest_onTerrain(posX, posY);
         }
 
         if ((grid[posX][posY].getType() == Case::Mais) && ((*personages)[i].movePersonnage == false))
         {
+            // chron.defineInterval(20);
             cout << "I cut the mais" << endl;
+            // if (chron.hasElapsed())
             cutMais_onTerrain(posX, posY);
         }
 
