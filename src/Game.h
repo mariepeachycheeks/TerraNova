@@ -28,6 +28,7 @@ private:
     vector<Maison> maisons;
     Chronolog chronTsunami, chronDureeTsunami, chronAttackEnemies, chronDureeAttack;
     void createEnemies(int numEnemies);
+    bool victory = false;
 
 public:
     void gameAfficherTerrain() const;
@@ -55,10 +56,9 @@ public:
     void addMaison(const Maison &m);
     const vector<Maison> *getMaison() const;
     void attackEnemies();
-
+    vector<Personage> *getEnemies();
     int getTime();
     //  void startGame();
-
 };
 
 #endif

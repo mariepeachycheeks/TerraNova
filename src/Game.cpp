@@ -72,6 +72,11 @@ Personage *Game::getEnemies(unsigned int posEnemies)
     return &enemies.at(posEnemies);
 }
 
+vector<Personage> *Game::getEnemies()
+{
+    return &enemies;
+}
+
 Personage *Game::getEnemi(int xPos, int yPos)
 {
     Personage p;
@@ -110,6 +115,8 @@ bool Game::retrouverMaison(int x, int y)
 
 void Game::update(Event &e)
 {
+    if (personages.size() >= 15)
+        victory = true;
 
     terrain.updateTerrain(e, getPersonages());
 
@@ -120,7 +127,7 @@ void Game::update(Event &e)
         posX = personages[i].getX();
         posY = personages[i].getY();
         // cout << "hui";
-        personages[i].updatePersonage(e, getMaison(), getTerrain());
+        personages[i].updatePersonage(e, getMaison(), getTerrain(), getEnemies());
     }
 
     // ACTION DES TOUCHES
@@ -351,38 +358,7 @@ void Game::attackEnemies()
         }
         else if (closestPersonage)
         {
-
-            int dx = closestPersonage->getX() - enemy.getX();
-            int dy = closestPersonage->getY() - enemy.getY();
-
-            if (abs(dx) > abs(dy))
-            {
-                int newX;
-                if (dx > 0)
-                {
-                    newX = enemy.getX() + 1; // Move right
-                }
-                else
-                {
-                    newX = enemy.getX() - 1; // Move left
-                }
-                if (enemy.chron.hasElapsed())
-                    enemy.moveOneSquare(newX, enemy.getY());
-            }
-            else
-            {
-                int newY;
-                if (dy > 0)
-                {
-                    newY = enemy.getY() + 1; // Move right
-                }
-                else
-                {
-                    newY = enemy.getY() - 1; // Move left
-                }
-                if (enemy.chron.hasElapsed())
-                    enemy.moveOneSquare(enemy.getY(), newY);
-            }
+            enemy.killPersonage(closestPersonage);
         }
     }
 }
