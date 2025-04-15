@@ -27,8 +27,8 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     personages.push_back(p);
     clocks = clock();
     chronTsunami.defineInterval(300000);
-    chronAttackEnemies.defineInterval(2000);
-    chronDureeAttack.defineInterval(22000);
+    chronAttackEnemies.defineInterval(10000);
+    chronDureeAttack.defineInterval(40000);
     chronDureeTsunami.defineInterval(302000);
 }
 
@@ -84,12 +84,12 @@ Personage *Game::getEnemi(int xPos, int yPos)
         {
             return &enemies.at(i);
         }
-    } 
+    }
 }
 
 unsigned int Game::quantiteEnemis()
 {
-    return enemies.size(); 
+    return enemies.size();
 }
 
 Terrain *Game::getTerrain()
@@ -305,6 +305,10 @@ void Game::createEnemies(int numEnemies)
         perso.enemy = true;
         enemies.push_back(perso);
     }
+    for (auto &enemy : enemies)
+    {
+        enemy.chron.defineInterval(20);
+    }
 }
 
 void Game::attackEnemies()
@@ -329,12 +333,12 @@ void Game::attackEnemies()
             }
         }
 
-        if (closestPersonage && minDistance <= 1 && !(closestPersonage->getcacheDansMaison()))
+        if (closestPersonage && minDistance <= 1)
         {
             for (size_t i = 0; i < personages.size();)
             {
                 if (personages[i].getX() == closestPersonage->getX() &&
-                    personages[i].getY() == closestPersonage->getY())
+                    personages[i].getY() == closestPersonage->getY() && !(personages[i].getcacheDansMaison()))
                 {
                     personages.erase(personages.begin() + i);
                     break;
@@ -353,11 +357,31 @@ void Game::attackEnemies()
 
             if (abs(dx) > abs(dy))
             {
-                enemy.moveOneSquare(enemy.getX() + (dx > 0 ? 1 : -1), enemy.getY());
+                int newX;
+                if (dx > 0)
+                {
+                    newX = enemy.getX() + 1; // Move right
+                }
+                else
+                {
+                    newX = enemy.getX() - 1; // Move left
+                }
+                if (enemy.chron.hasElapsed())
+                    enemy.moveOneSquare(newX, enemy.getY());
             }
             else
             {
-                enemy.moveOneSquare(enemy.getX(), enemy.getY() + (dy > 0 ? 1 : -1));
+                int newY;
+                if (dy > 0)
+                {
+                    newY = enemy.getY() + 1; // Move right
+                }
+                else
+                {
+                    newY = enemy.getY() - 1; // Move left
+                }
+                if (enemy.chron.hasElapsed())
+                    enemy.moveOneSquare(enemy.getY(), newY);
             }
         }
     }
