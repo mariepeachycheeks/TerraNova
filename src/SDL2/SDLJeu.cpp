@@ -211,12 +211,14 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
     {
         Personage *p = game.getPersonage(i);
         Case definer2 = ter->getCase_FromTerrain(p->getX(), p->getY());
+        //cout << "sdasdasdasd" <<p->getX()<<endl<< p->getX()<<endl;
         if(p->getBusyCuting())
         {
-            if(definer2 == Case::Foret)
-            {
-                anim->affAnimationCouper();
-            }
+            anim->affAnimationCouper(renderer,p->getX(),p->getY());    
+        }
+        if(p->getBusyCuting())
+        {
+            anim->affAnimationBle(renderer,p->getX(),p->getY());    
         }
         else
         {
@@ -234,9 +236,9 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
     // AFFICHAGE DES ENEMIES
     for (unsigned int i = 0; i < game.quantiteEnemis(); i++)
     {
-        Personage *p = game.getEnemies(i);
-        Case definer2 = ter->getCase_FromTerrain(p->getX(), p->getY());
-        im_enemie.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+        Personage *p1 = game.getEnemies(i);
+        Case definer2 = ter->getCase_FromTerrain(p1->getX(), p1->getY());
+        im_enemie.draw(renderer, p1->getX() * tailleSprite, p1->getY() * tailleSprite, tailleSprite, tailleSprite);
     }
 
     // AFFICHER LE SCORE
@@ -260,7 +262,7 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
 
 void SDLJeu::Afftsunami(Terrain *ter, Game game, Event e)
 {
-    for (int x = longeur - 1; x >= -2; x--)
+    for (int x = longeur - 1; x >= -4; x--)
     {
         sdlAff(ter, game, e);
         incidant->sdlAffTsunami(renderer, x);
@@ -313,7 +315,6 @@ void SDLJeu::boucle(Game game)
         if (ev.incident == true)
         {
             Afftsunami(game.getTerrain(), game, ev);
-            ev.incident = false;
         }
 
         // AFFICAHGE DE JEU

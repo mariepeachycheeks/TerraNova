@@ -75,6 +75,8 @@ public:
 
     const unsigned int getMais();
 
+    void minusMais();
+
     // void forestUpdate();
 };
 

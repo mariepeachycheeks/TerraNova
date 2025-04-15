@@ -12,6 +12,7 @@
 #include "SDLMenu.h"
 #include "SDLIncident.h"
 #include "../Case.h"
+#include "SDLAnimation.h"
 
 
 #define HOUTEUR_TERRAIN 20
@@ -47,6 +48,8 @@ private:
     SDLMenu* menu;
 
     SDLIncident* incidant;
+
+    SDLAnimation* anim;
 
 public:
     SDLJeu(unsigned int x, unsigned int y, unsigned int tS);

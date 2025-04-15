@@ -7,6 +7,7 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 #include "SDLSprite.h"
+#include "time.h"
 
 class SDLAnimation
 {
@@ -18,9 +19,19 @@ private:
     SDLSprite im_animcouper4;
     SDLSprite im_animcouper5;
 
+    SDLSprite im_animble1;
+    SDLSprite im_animble2;
+    SDLSprite im_animble3;
+    SDLSprite im_animble4;
+    SDLSprite im_animble5;
+    
+    clock_t t;
+
 public:
     SDLAnimation(SDL_Renderer * renderer, unsigned int ts);
     void affAnimationCouper(SDL_Renderer *renderer, unsigned int x, unsigned int y);
+    void affAnimationBle(SDL_Renderer *renderer, unsigned int x, unsigned int y);
+
 };
 
 
