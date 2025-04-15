@@ -96,6 +96,7 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
     im_maison.loadFromFile("data/images/maison.png", renderer);
     im_ble.loadFromFile("data/images/Ble.png", renderer);
     im_personage_caher.loadFromFile("data/images/Personage_proteger.png", renderer);
+    im_enemie.loadFromFile("data/images/enemi.png", renderer);
 
     // INITIALISATION DES FONTS
     font = TTF_OpenFont("data/Text_font.ttf", 50);
@@ -214,6 +215,14 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
         {
             im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
         }
+    }
+
+    // AFFICHAGE DES ENEMIES
+    for (unsigned int i = 0; i < game.quantiteEnemis(); i++)
+    {
+        Personage *p = game.getEnemies(i);
+        Case definer2 = ter->getCase_FromTerrain(p->getX(), p->getY());
+        im_enemie.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
     }
 
     // AFFICHER LE SCORE
