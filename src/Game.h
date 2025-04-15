@@ -38,12 +38,15 @@ public:
     void addPersonage(const Personage &p);
     Personage *getPersonage(unsigned int posPersonage);
     Personage *getPersonage(int xPos, int yPos);
+    Personage *getEnemi(int xPos, int yPos);
     Terrain *getTerrain();
     void update(Event &e);
     // void updateTerrain(Event ev, const Personage p);
     unsigned int getXTerrain();
     unsigned int getYTerrain();
     unsigned int quantitePersonages();
+    unsigned int quantiteEnemis();
+    Personage *getEnemies(unsigned int posEnemies);
     bool retrouverMaison(int x, int y);
     const vector<Personage> *getPersonages() const
     {
@@ -55,6 +58,7 @@ public:
 
     int getTime();
     //  void startGame();
+
 };
 
 #endif

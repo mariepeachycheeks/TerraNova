@@ -66,6 +66,32 @@ Personage *Game::getPersonage(int xPos, int yPos)
         }
     }
 }
+
+Personage *Game::getEnemies(unsigned int posEnemies)
+{
+    return &enemies.at(posEnemies);
+}
+
+Personage *Game::getEnemi(int xPos, int yPos)
+{
+    Personage p;
+    int x, y;
+    for (unsigned int i = 0; i < enemies.size(); ++i)
+    {
+        x = enemies[i].getX();
+        y = enemies[i].getY();
+        if (x == xPos && y == yPos)
+        {
+            return &enemies.at(i);
+        }
+    } 
+}
+
+unsigned int Game::quantiteEnemis()
+{
+    return enemies.size(); 
+}
+
 Terrain *Game::getTerrain()
 {
     return &terrain;
@@ -193,7 +219,7 @@ void Game::update(Event &e)
 
         if (chronTsunami.hasElapsed())
         {
-            // clocks = clock();
+            clocks = clock();
             e.incident = true;
             // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
         }

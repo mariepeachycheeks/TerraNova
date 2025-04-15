@@ -42,6 +42,7 @@ private:
     SDLSprite im_personage_caher;
     SDLSprite im_maison;
     SDLSprite im_ble;
+    SDLSprite im_enemie;
 
     SDLMenu* menu;
 
