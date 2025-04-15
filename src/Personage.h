@@ -17,12 +17,17 @@ private:
     int m_x, m_y;
     int moveToX = 0;
     int moveToY = 0;
+    int indexEnemyToKill;
     vector<Pair> findWay(int xFin, int yFin); // Function declaration
     bool cacheDansMaison;
-    bool busyCuting = false;
+    bool busyCutingTree = false;
+    bool busyCutingMais = false;
+
+    bool killingEnemy = false;
     Chronolog chronCut;
 
 public:
+    bool enemyAlive;
     Chronolog chron;
     bool chosen;
     bool movePersonnage;
@@ -39,7 +44,12 @@ public:
     void getPersonage(int x, int y);
     bool getcacheDansMaison() const;
     void setcacheDansMaison(bool val);
-    void setBusyCuting(bool val);
+    void setBusyCutingMais(bool val);
+    void setBusyCutingTree(bool val);
+    bool getBusyCutingMais();
+    bool getBusyCutingTree();
+
+    void killPersonage(Personage *closestPersonage);
 
     bool getBusyCuting();
     // void moveNew(const Game *t);

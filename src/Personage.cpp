@@ -40,10 +40,18 @@ void Personage::setcacheDansMaison(bool val)
     cacheDansMaison = val;
 }
 
-void Personage::setBusyCuting(bool val)
+void Personage::setBusyCutingMais(bool val)
 {
-    busyCuting = val;
+    busyCutingMais = val;
 }
+void Personage::setBusyCutingTree(bool val)
+{
+    busyCutingTree = val;
+}
+
+bool Personage::getBusyCutingTree() { return busyCutingTree; }
+
+bool Personage::getBusyCutingMais() { return busyCutingMais; }
 
 vector<Pair> Personage::findWay(int xFin, int yFin)
 {
@@ -143,17 +151,19 @@ void Personage::moveOneSquare(int posX, int posY)
 void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain *terre)
 
 {
+
     const vector<TabCase> &grid = terre->getGrid();
 
     // cout << "updatePersonnage";
     // int indexPath;
 
-    if (busyCuting)
+    if (busyCutingMais || busyCutingTree)
     {
         if (chronCut.hasElapsed())
         {
-            busyCuting = false;
-            cout << "Je coupe plus " << busyCuting << endl;
+            busyCutingMais = false;
+            busyCutingTree = false;
+            // cout << "Je coupe plus " << busyCuting << endl;
         }
         else
             return;
@@ -183,6 +193,19 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
         }
         if ((chosen == true) && ((e.sourisX != m_x) || (e.sourisY != m_y)))
         {
+            /*for (int i = 0; i < enemies->size(); i++)
+            {
+                int x = (*enemies)[i].getX();
+                int y = (*enemies)[i].getY();
+                if (x == e.sourisX && y == e.sourisY)
+                {
+                    killingEnemy = true;
+                    indexEnemyToKill = i;
+                    break;
+                }
+            }*/
+            // if (!killingEnemy)
+            //{
             moveToX = e.sourisX;
             moveToY = e.sourisY;
             pathPersonage = findWay(e.sourisX, e.sourisY);
@@ -192,6 +215,11 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
             chosen = false;
         }
     }
+
+    /*if (killingEnemy)
+    {
+        killPersonage(&(*enemies)[indexEnemyToKill]);
+    }*/
     if (movePersonnage)
     {
         if (cacheDansMaison)
@@ -208,11 +236,18 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
             indexPathPersonage = 0;
             int type = grid[m_x][m_y].getType();
 
-            if (((type == 2) || (type == 3)) && !(busyCuting))
+            if ((type == 2) && !(busyCutingTree))
             {
-                busyCuting = true;
+                busyCutingTree = true;
                 chronCut.defineInterval(3000);
-                cout << "Je coupe " << busyCuting << endl;
+                // cout << "Je coupe " << busyCuting << endl;
+            }
+
+            else if ((type == 3) && !(busyCutingMais))
+            {
+                busyCutingMais = true;
+                chronCut.defineInterval(3000);
+                // cout << "Je coupe " << busyCuting << endl;
             }
         }
         if (chron.hasElapsed())
@@ -229,136 +264,42 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
     }
 }
 
-/*
-struct Node
+void Personage::killPersonage(Personage *closestPersonage)
 {
-    int x, y;
-    int g, h, f; // g - from start to current node, h - estiated cost to goal, f = g+h
-    Node *parent;
-    Node(int x, int y, int g, int h, Node *parent = nullptr)
-        : x(x), y(y), g(g), h(h), f(g + h), parent(parent) {}
-};
+    int dx = closestPersonage->getX() - m_x;
+    int dy = closestPersonage->getY() - m_y;
 
-struct CompareNodes
-{
-    bool operator()(const Node *a, const Node *b)
+    if (abs(dx) < 1 && abs(dy) < 1)
     {
-        return a->f > b->f; // Lower f value has higher priority
+        closestPersonage->enemyAlive = false;
     }
-};
 
-double heuristic(int x1, int y1, int x2, int y2)
-{
-    return sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
-}*/
-/*
-void Game::moveOnePersonage(unsigned int positionPersonnage, int xFin, int yFin)
-{
-    personages[positionPersonnage].move(xFin, yFin);
-}
-
-vector<Pair> Game::findWayA(int xStart, int yStart, int xFin, int yFin)
-{
-    vector<Pair> path;
-    int currX = xStart, currY = yStart;
-    vector<Pair> directions;
-    directions.push_back(make_pair(0, 1));
-    directions.push_back(make_pair(0, -1));
-    directions.push_back(make_pair(1, 0));
-    directions.push_back(make_pair(-1, 0));
-    directions.push_back(make_pair(1, 1));
-    directions.push_back(make_pair(1, -1));
-    directions.push_back(make_pair(-1, 1));
-    directions.push_back(make_pair(-1, -1));
-
-    // open list nodes a exploresr
-    // closed list nodes deja explore
-    priority_queue<Node *, vector<Node *>, CompareNodes> openList;
-    map<Pair, Node *> allNodes;
-    set<Pair> closedList;
-
-    Node *startNode = new Node(currX, currY, 0, heuristic(currX, currY, xFin, yFin));
-    openList.push(startNode);
-    allNodes[make_pair(xStart, yStart)] = startNode;
-
-    while (!openList.empty())
+    else if (abs(dx) > abs(dy))
     {
-        Node *current = openList.top(); // Get the node with the lowest f value from openList
-        openList.pop();                 // Remove that node from the openList
-
-        // If we reached the goal, reconstruct the path
-        if (current->x == xFin && current->y == yFin)
+        int newX;
+        if (dx > 0)
         {
-            while (current != nullptr)
-            {
-                path.push_back(make_pair(current->x, current->y)); // Add current node to path
-                current = current->parent;                         // Move to the parent node
-            }
-            reverse(path.begin(), path.end()); // Reverse the path (since we built it backwards)
-            return path;                       // Return the path to the goal
+            newX = m_x + 1; // Move right
         }
-
-        closedList.insert({current->x, current->y}); // Add the current node to closedList
-
-        for (auto &dir : directions)
+        else
         {
-            int newX = current->x + dir.first;
-            int newY = current->y + dir.second;
-
-            // Check boundaries and if occupied A FINIR8!!!!!!!!!!!
-            // if (newX < 0 || newY < 0 || newX >= terrain.dx || newY >= terrain.dy || terrain.grid[newX][newY].isOccupied() || !terrain.isTerre(newX, newY))
-            // continue;
-
-            // Skip nodes already evaluated
-            if (closedList.find({newX, newY}) != closedList.end())
-                continue;
-
-            int newG = current->g;
-
-            if (dir.first == 0 || dir.second == 0)
-            {
-                newG += 10;
-            }
-            else
-            {
-                newG += 14;
-            }
-
-            int newH = heuristic(newX, newY, xFin, yFin);
-
-            // If the node is already in openList with a lower g, ignore it
-            if (allNodes.count({newX, newY}) && allNodes[{newX, newY}]->g <= newG)
-                continue;
-
-            // Create new node
-            Node *neighbor = new Node(newX, newY, newG, newH, current);
-            openList.push(neighbor);
-            allNodes[{newX, newY}] = neighbor;
+            newX = m_x - 1; // Move left
         }
+        if (chron.hasElapsed())
+            moveOneSquare(newX, m_y);
     }
-
-    // No path found
-    return {};
+    else
+    {
+        int newY;
+        if (dy > 0)
+        {
+            newY = m_y + 1; // Move right
+        }
+        else
+        {
+            newY = m_y - 1; // Move left
+        }
+        if (chron.hasElapsed())
+            moveOneSquare(m_x, newY);
+    }
 }
-
-void Game::move(unsigned int positionPersonnage, int xFin, int yFin)
-{
-    // vector<pair<int, int>> path = findWay(xFin, yFin);
-    vector<Pair> path = Game::findWayA(personages[positionPersonnage].getX(), personages[positionPersonnage].getY(), xFin, yFin);
-    // cout pour debugger
-    cout << "Path: ";
-    for (int i = 0; i < path.size(); i++)
-    {
-        cout << "(" << path[i].first << ", " << path[i].second << ") ";
-    }
-
-    cout << endl;
-    while (!path.empty())
-    {
-        Pair currentPair = path.front();
-        personages[positionPersonnage].moveOneSquare(currentPair.first, currentPair.second);
-        // cout pour debbuger
-        cout << "(" << currentPair.first << ", " << currentPair.second << ") ";
-        path.erase(path.begin());
-    }
-}*/

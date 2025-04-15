@@ -16,14 +16,14 @@ using namespace std;
 typedef pair<int, int> Pair;
 
 Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int tS)
-    : terrain(terrainWidth, terrainHeight) , tsunami(terrainWidth-1, terrainHeight-1)
+    : terrain(terrainWidth, terrainHeight), tsunami(terrainWidth - 1, terrainHeight - 1)
 {
     cout << "Game initialized with terrain size: " << terrainWidth << "x" << terrainHeight << endl;
     tailleSprite = tS;
     tailleX = terrainWidth;
     tailleY = terrainHeight;
     personages = vector<Personage>();
-    Personage p = Personage();
+    Personage p = Personage(10, 13);
     personages.push_back(p);
     clocks = clock();
     chronTsunami.defineInterval(300000);
@@ -73,6 +73,11 @@ Personage *Game::getEnemies(unsigned int posEnemies)
     return &enemies.at(posEnemies);
 }
 
+vector<Personage> *Game::getEnemies()
+{
+    return &enemies;
+}
+
 Personage *Game::getEnemi(int xPos, int yPos)
 {
     Personage p;
@@ -116,8 +121,11 @@ bool Game::retrouverMaison(int x, int y)
 
 void Game::update(Event &e)
 {
+    if (personages.size() >= 15)
+        victory = true;
 
     terrain.updateTerrain(e, getPersonages());
+    tsunami.update();
 
     // BOUGER PERSONAGE
     for (unsigned int i = 0; i < personages.size(); ++i)
@@ -125,7 +133,8 @@ void Game::update(Event &e)
         int posX, posY;
         posX = personages[i].getX();
         posY = personages[i].getY();
-        // cout << "hui";
+        if (posX == tsunami.getX())
+            personages.erase(personages.begin() + i);
         personages[i].updatePersonage(e, getMaison(), getTerrain());
     }
 
@@ -163,9 +172,9 @@ void Game::update(Event &e)
         {
             e.homeMenuIsOpen = false;
             Personage p1(e.sourisX, e.sourisY);
-            if(terrain.getMais()>=30)
-            addPersonage(p1);
-           // terrain.minusMais();
+            if (terrain.getMais() >= 30)
+                addPersonage(p1);
+            // terrain.minusMais();
             e.personageInCreation = false;
             e.sourisClique = false;
             e.sourisX = NULL;
@@ -236,24 +245,36 @@ void Game::update(Event &e)
         return; 
     }*/
 
-       vector<int> died;
-       died=tsunami.checkCollision(getPersonages());
+    // if (chronTsunami.hasElapsed())
+    {
+        clocks = clock();
+        e.incident = true;
+        tsunami.activate();
 
+        vector<int> died = tsunami.checkCollision(getPersonages());
 
         for (int i = died.size() - 1; i >= 0; --i)
         {
-               int index = died[i];
-             if (index >= 0 && index < personages.size()) {
-                personages.erase(personages.begin() + index);  // Safely remove personage at index
-            } 
+            cout << "Perso " << died[i] << endl;
+            int index = died[i];
+            if (index >= 0 && index < personages.size())
+            {
+                personages.erase(personages.begin() + index); // Safely remove personage at index
+            }
         }
             // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
         //}
    // if (chronDureeTsunami.hasElapsed())
+        // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
+    }
+    // if (chronDureeTsunami.hasElapsed())
     //{
         //e.incident = false;
     //}
     }
+
+    // e.incident = false;
+    // tsunami.disactivate();
 
     if (chronAttackEnemies.hasElapsed())
     {
@@ -265,8 +286,6 @@ void Game::update(Event &e)
             enemies.clear();
         }
     }
-        
-   
 }
 
 unsigned int Game::getXTerrain()
@@ -361,38 +380,7 @@ void Game::attackEnemies()
         }
         else if (closestPersonage)
         {
-
-            int dx = closestPersonage->getX() - enemy.getX();
-            int dy = closestPersonage->getY() - enemy.getY();
-
-            if (abs(dx) > abs(dy))
-            {
-                int newX;
-                if (dx > 0)
-                {
-                    newX = enemy.getX() + 1; // Move right
-                }
-                else
-                {
-                    newX = enemy.getX() - 1; // Move left
-                }
-                if (enemy.chron.hasElapsed())
-                    enemy.moveOneSquare(newX, enemy.getY());
-            }
-            else
-            {
-                int newY;
-                if (dy > 0)
-                {
-                    newY = enemy.getY() + 1; // Move right
-                }
-                else
-                {
-                    newY = enemy.getY() - 1; // Move left
-                }
-                if (enemy.chron.hasElapsed())
-                    enemy.moveOneSquare(enemy.getY(), newY);
-            }
+            enemy.killPersonage(closestPersonage);
         }
     }
 }

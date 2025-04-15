@@ -17,7 +17,7 @@ using namespace std;
     x = 0;
     y = 0;
    // height = 10;
-    active = true;
+    active = false;
 
     }
 
@@ -26,7 +26,7 @@ Tsunami::Tsunami(unsigned int startX, unsigned int startY) {
     x = startX;
     y = startY;
    // height = givedHeight;
-    active = true;
+    active = false;
 }
 
 int Tsunami::getX() const {
@@ -36,14 +36,17 @@ int Tsunami::getX() const {
 int Tsunami::getY() const {
     return y;
 }
-/*
+
 void Tsunami::update() {
-    if (y < height) {
-        y++;
-    } else {
-        active = false;
+    if (active) {
+        x--;
+        cout<<"Tsunami "<<x<<endl;  // Move left
+        if (x < -6) { // assuming the tsunami image spans up to 6 sprite widths
+            active = false; // it's off screen now
+        }
     }
-}*/
+}
+
 
 bool Tsunami::isActive() const {
         return active;
