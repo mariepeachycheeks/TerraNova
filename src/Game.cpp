@@ -27,8 +27,8 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     personages.push_back(p);
     clocks = clock();
     chronTsunami.defineInterval(300000);
-    chronAttackEnemies.defineInterval(200000);
-    chronDureeAttack.defineInterval(202000);
+    chronAttackEnemies.defineInterval(2000);
+    chronDureeAttack.defineInterval(22000);
     chronDureeTsunami.defineInterval(302000);
 }
 
@@ -303,31 +303,28 @@ void Game::attackEnemies()
             }
         }
 
-        if (closestPersonage && minDistance <= 1)
+        if (closestPersonage && minDistance <= 1 && !(closestPersonage->getcacheDansMaison()))
         {
-            // Simple loop version
             for (size_t i = 0; i < personages.size();)
             {
                 if (personages[i].getX() == closestPersonage->getX() &&
                     personages[i].getY() == closestPersonage->getY())
                 {
                     personages.erase(personages.begin() + i);
-                    break; // Found and removed, exit loop
+                    break;
                 }
                 else
                 {
-                    i++; // Only increment if we didn't erase
+                    i++;
                 }
             }
         }
         else if (closestPersonage)
         {
-            // Move toward the closest personage if not adjacent
-            // This is simplified - you might want to use your pathfinding
+
             int dx = closestPersonage->getX() - enemy.getX();
             int dy = closestPersonage->getY() - enemy.getY();
 
-            // Normalize movement to 1 square at a time
             if (abs(dx) > abs(dy))
             {
                 enemy.moveOneSquare(enemy.getX() + (dx > 0 ? 1 : -1), enemy.getY());
