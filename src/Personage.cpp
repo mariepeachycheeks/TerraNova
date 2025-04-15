@@ -40,10 +40,18 @@ void Personage::setcacheDansMaison(bool val)
     cacheDansMaison = val;
 }
 
-void Personage::setBusyCuting(bool val)
+void Personage::setBusyCutingMais(bool val)
 {
-    busyCuting = val;
+    busyCutingMais = val;
 }
+void Personage::setBusyCutingTree(bool val)
+{
+    busyCutingTree = val;
+}
+
+bool Personage::getBusyCutingTree() { return busyCutingTree; }
+
+bool Personage::getBusyCutingMais() { return busyCutingMais; }
 
 vector<Pair> Personage::findWay(int xFin, int yFin)
 {
@@ -134,7 +142,7 @@ void Personage::moveOneSquare(int posX, int posY)
     //  SDL_Delay(150);
 }
 
-void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain *terre, vector<Personage> *enemies)
+void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain *terre)
 
 {
 
@@ -143,12 +151,13 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
     // cout << "updatePersonnage";
     // int indexPath;
 
-    if (busyCuting)
+    if (busyCutingMais || busyCutingTree)
     {
         if (chronCut.hasElapsed())
         {
-            busyCuting = false;
-            cout << "Je coupe plus " << busyCuting << endl;
+            busyCutingMais = false;
+            busyCutingTree = false;
+            // cout << "Je coupe plus " << busyCuting << endl;
         }
         else
             return;
@@ -221,11 +230,18 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
             indexPathPersonage = 0;
             int type = grid[m_x][m_y].getType();
 
-            if (((type == 2) || (type == 3)) && !(busyCuting))
+            if ((type == 2) && !(busyCutingTree))
             {
-                busyCuting = true;
+                busyCutingTree = true;
                 chronCut.defineInterval(3000);
-                cout << "Je coupe " << busyCuting << endl;
+                // cout << "Je coupe " << busyCuting << endl;
+            }
+
+            else if ((type == 3) && !(busyCutingMais))
+            {
+                busyCutingMais = true;
+                chronCut.defineInterval(3000);
+                // cout << "Je coupe " << busyCuting << endl;
             }
         }
         if (chron.hasElapsed())

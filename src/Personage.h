@@ -20,7 +20,9 @@ private:
     int indexEnemyToKill;
     vector<Pair> findWay(int xFin, int yFin); // Function declaration
     bool cacheDansMaison;
-    bool busyCuting = false;
+    bool busyCutingTree = false;
+    bool busyCutingMais = false;
+
     bool killingEnemy = false;
     Chronolog chronCut;
 
@@ -38,11 +40,15 @@ public:
     int getY() const;
     // void move(int posX, int posY, vector<Pair> path, Chronolog chron); // Method to move the personage
     void moveOneSquare(int posX, int posY);
-    void updatePersonage(Event e, const vector<Maison> *maisons, Terrain *terre, vector<Personage> *enemies);
+    void updatePersonage(Event e, const vector<Maison> *maisons, Terrain *terre);
     void getPersonage(int x, int y);
     bool getcacheDansMaison() const;
     void setcacheDansMaison(bool val);
-    void setBusyCuting(bool val);
+    void setBusyCutingMais(bool val);
+    void setBusyCutingTree(bool val);
+    bool getBusyCutingMais();
+    bool getBusyCutingTree();
+
     void killPersonage(Personage *closestPersonage);
 
     // void moveNew(const Game *t);
