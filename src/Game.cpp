@@ -23,7 +23,7 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     tailleX = terrainWidth;
     tailleY = terrainHeight;
     personages = vector<Personage>();
-    Personage p = Personage();
+    Personage p = Personage(10, 13);
     personages.push_back(p);
     clocks = clock();
     chronTsunami.defineInterval(300000);
@@ -118,14 +118,16 @@ void Game::update(Event &e)
 {
 
     terrain.updateTerrain(e, getPersonages());
-
+    tsunami.update();
+    
     // BOUGER PERSONAGE
     for (unsigned int i = 0; i < personages.size(); ++i)
     {
         int posX, posY;
         posX = personages[i].getX();
         posY = personages[i].getY();
-        // cout << "hui";
+        if (posX == tsunami.getX())
+            personages.erase(personages.begin()+i); 
         personages[i].updatePersonage(e, getMaison(), getTerrain());
     }
 
@@ -230,18 +232,14 @@ void Game::update(Event &e)
             clocks = clock();
             e.incident = true;
             tsunami.activate();
-/*
-    if (tsunami == nullptr) {
-        cout << "Tsunami is null" << endl;
-        return; 
-    }*/
-
-       vector<int> died;
-       died=tsunami.checkCollision(getPersonages());
-
+            
+        
+       vector<int> died = tsunami.checkCollision(getPersonages());
+        
 
         for (int i = died.size() - 1; i >= 0; --i)
         {
+            cout<<"Perso "<< died[i]<<endl;
                int index = died[i];
              if (index >= 0 && index < personages.size()) {
                 personages.erase(personages.begin() + index);  // Safely remove personage at index

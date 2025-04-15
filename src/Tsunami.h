@@ -22,7 +22,7 @@ public:
 
     int getY() const;
 
-   // void update();
+    void update();
 
     bool isActive() const;
 
