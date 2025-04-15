@@ -212,23 +212,25 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
         Personage *p = game.getPersonage(i);
         Case definer2 = ter->getCase_FromTerrain(p->getX(), p->getY());
         //cout << "sdasdasdasd" <<p->getX()<<endl<< p->getX()<<endl;
-        if(p->getBusyCuting())
+        if(p->getBusyCutingTree())
         {
             anim->affAnimationCouper(renderer,p->getX(),p->getY());    
-        }
-        if(p->getBusyCuting())
+        }else
         {
-            anim->affAnimationBle(renderer,p->getX(),p->getY());    
-        }
-        else
-        {
-            if(definer2.getType() == Case::Terre && definer2.getOccupationType() == Case::Maison)
+            if(p->getBusyCutingMais())
             {
-                im_personage_caher.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+                anim->affAnimationBle(renderer,p->getX(),p->getY());    
             }
-            else 
+            else
             {
-                im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+                if(definer2.getType() == Case::Terre && definer2.getOccupationType() == Case::Maison)
+                {
+                    im_personage_caher.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+                }
+                else 
+                {
+                    im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+                }
             }
         }
     }
@@ -316,11 +318,12 @@ void SDLJeu::boucle(Game game)
         {
             Afftsunami(game.getTerrain(), game, ev);
         }
-
+        
         // AFFICAHGE DE JEU
         sdlAff(game.getTerrain(), game, ev);
 
         // DESTRUCTION CERTAIN EVENEMENTS
         ev.destructionEventPourBoucle();
+        SDL_Delay(10); 
     }
 }
