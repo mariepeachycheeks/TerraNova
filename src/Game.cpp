@@ -28,7 +28,7 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     clocks = clock();
     chronTsunami.defineInterval(300000);
     chronAttackEnemies.defineInterval(200000);
-    chronDureeAttack.defineInterval(202000);
+    chronDureeAttack.defineInterval(220000);
     chronDureeTsunami.defineInterval(302000);
 }
 
@@ -216,16 +216,17 @@ void Game::update(Event &e)
 
     //  TIMER DE INCIDENT
     if ((int)((clock() - clocks) / 1000) == 300)
-
-        if (chronTsunami.hasElapsed())
-        {
+    {
+       // if (chronTsunami.hasElapsed())
+        //{
             clocks = clock();
             e.incident = true;
             // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
-        }
-    if (chronDureeTsunami.hasElapsed())
-    {
-        e.incident = false;
+        //}
+   // if (chronDureeTsunami.hasElapsed())
+    //{
+        //e.incident = false;
+    //}
     }
 
     if (chronAttackEnemies.hasElapsed())
@@ -278,8 +279,10 @@ unsigned int Game::quantitePersonages()
 
 int Game::getTime()
 {
-    return (int)(clock() - clocks);
+    return (int)((clock() - clocks) / 1000);
 }
+
+
 
 void Game::createEnemies(int numEnemies)
 {

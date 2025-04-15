@@ -112,6 +112,12 @@ SDLMenu::SDLMenu(SDL_Renderer* renderer, TTF_Font *f, unsigned int tS, unsigned 
     positionTitre_temp.w =300;
     positionTitre_temp.h = 20;
 
+    /*//INITIALISATION DE LA POSITION DE TAIMER DES ATAQUES
+    positionTitre_temp.x = positionTitre_temp.x + positionTitre_temp.w + 5;
+    positionTitre_temp.y =0;
+    positionTitre_temp.w =300;
+    positionTitre_temp.h = 20;*/
+
     // INREGISTRER LES IMAGES POUR LE MENU
     im_menu.loadFromFile("data/images/menu.png", renderer);
     im_home_bottom.loadFromFile("data/images/home_touche.png", renderer);
@@ -186,10 +192,15 @@ void SDLMenu::sdlAffScore(SDL_Renderer* renderer, unsigned int score1, unsigned 
     font_im_score_ble.setSurface(TTF_RenderText_Solid(font, ble_score.c_str(), font_color_ble));
     font_im_score_ble.loadFromCurrentSurface(renderer);
 
-    int min = (int)(t/60000);
-    int sec = (int)(t/1000-min*60);
+    int min = (int)(t/60);
+    int sec = t;
     string temp = "Tsunami taimer: " + to_string(min) + ":" + to_string(sec) + "/5:00";
-    if(min >=9)
+    /*
+    int min_ataque = (int)(t/60000);
+    int sec_ataque = (int)(t/1000-min*60);
+    string temp_ataque = "Tsunami taimer: " + to_string(min) + ":" + to_string(sec) + "/5:00";
+    */
+    if(min >=4)
     {
         font_im_temp.setSurface(TTF_RenderText_Solid(font, temp.c_str(), font_color_remp_critique));
     }
@@ -197,6 +208,14 @@ void SDLMenu::sdlAffScore(SDL_Renderer* renderer, unsigned int score1, unsigned 
     {
         font_im_temp.setSurface(TTF_RenderText_Solid(font, temp.c_str(), font_color));
     }
+
+    /*if(min_ataque >=3)
+    {
+        font_im_temp_ataque.setSurface(TTF_RenderText_Solid(font, temp_ataque.c_str(), font_color_remp_critique));
+    }else
+    {
+        font_im_temp_ataque.setSurface(TTF_RenderText_Solid(font, temp_ataque.c_str(), font_color));
+    }*/
     font_im_temp.loadFromCurrentSurface(renderer);
 
     //AFFICER LA SCORE DANS LA FENETRE

@@ -125,6 +125,12 @@ cout << "(" << currentPair.first << ", " << currentPair.second << ") ";
 path.erase(path.begin());
 }*/
 
+
+bool Personage::getBusyCuting()
+{
+    return busyCuting;
+}
+
 void Personage::moveOneSquare(int posX, int posY)
 {
 

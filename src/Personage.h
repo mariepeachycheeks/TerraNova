@@ -41,6 +41,7 @@ public:
     void setcacheDansMaison(bool val);
     void setBusyCuting(bool val);
 
+    bool getBusyCuting();
     // void moveNew(const Game *t);
 };
 

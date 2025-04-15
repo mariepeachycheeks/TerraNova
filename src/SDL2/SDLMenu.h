@@ -24,6 +24,7 @@ private:
     SDLSprite font_im_menu1;
     SDLSprite font_im_menu2;
     SDLSprite font_im_temp;
+    //SDLSprite font_im_temp_ataque;
 
     SDL_Color font_color;
     SDL_Color font_color_bois;
@@ -42,6 +43,7 @@ private:
     SDL_Rect positionTitre_bois;
     SDL_Rect positionTitre_ble;
     SDL_Rect positionTitre_temp;
+    //SDL_Rect positionTitre_temp_eneemies;
 
 public:
     /*Construcreur par defaut*/
