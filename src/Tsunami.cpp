@@ -16,16 +16,16 @@ using namespace std;
     Tsunami::Tsunami(){
     x = 0;
     y = 0;
-    height = 10;
+   // height = 10;
     active = true;
 
     }
 
 
-Tsunami::Tsunami(unsigned int startX, unsigned int givedHeight) {
+Tsunami::Tsunami(unsigned int startX, unsigned int startY) {
     x = startX;
-    y = 0;
-    height = givedHeight;
+    y = startY;
+   // height = givedHeight;
     active = true;
 }
 
@@ -36,35 +36,44 @@ int Tsunami::getX() const {
 int Tsunami::getY() const {
     return y;
 }
-
+/*
 void Tsunami::update() {
     if (y < height) {
         y++;
     } else {
         active = false;
     }
-}
+}*/
 
 bool Tsunami::isActive() const {
         return active;
     }
 
+    void Tsunami:: activate()
+    {
 
+        this->active = true;
+
+
+    }
+
+    void Tsunami:: disactivate()
+    {
+
+
+        this->active = false;
+
+    }
 
 vector<int> Tsunami::checkCollision(const vector<Personage>* personages) {
-  
-  cout<<"i'am here"<<endl;
-    vector<int> died; 
+    vector<int> died;
+    int tsunamiX = this->x; 
 
-    
-
-    for (size_t i = 0; i < personages->size(); ++i) {
-        int xPos = personages->at(i).getX();
-        int yPos = personages->at(i).getY();
-
-        // Collision logic: tsunami hits current vertical line (x) and height (y)
-        if (xPos == x && yPos == y  && !personages->at(i).getcacheDansMaison() ) {
-             died.push_back(i);
+    for (int i = 0; i < personages->size(); i++) {
+        int px = personages->at(i).getX();
+        
+        if (px == tsunamiX) {
+            died.push_back(i);
         }
     }
 

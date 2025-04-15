@@ -16,7 +16,7 @@ using namespace std;
 typedef pair<int, int> Pair;
 
 Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int tS)
-    : terrain(terrainWidth, terrainHeight)
+    : terrain(terrainWidth, terrainHeight) , tsunami(terrainWidth-1, terrainHeight-1)
 {
     cout << "Game initialized with terrain size: " << terrainWidth << "x" << terrainHeight << endl;
     tailleSprite = tS;
@@ -26,15 +26,16 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     Personage p = Personage();
     personages.push_back(p);
     clocks = clock();
-    chronTsunami.defineInterval(300000);
+    chronTsunami.defineInterval(20000);
     chronAttackEnemies.defineInterval(200000);
     chronDureeAttack.defineInterval(202000);
-    chronDureeTsunami.defineInterval(302000);
+    chronDureeTsunami.defineInterval(15000);
 }
 
 void Game::addPersonage(const Personage &p)
 {
     personages.push_back(p);
+    terrain.minusMais();
 }
 
 void Game::addMaison(const Maison &m)
@@ -97,6 +98,11 @@ Terrain *Game::getTerrain()
     return &terrain;
 }
 
+Tsunami *Game::getTsunami()
+{
+    return &tsunami;
+}
+
 bool Game::retrouverMaison(int x, int y)
 {
     Terrain *t = getTerrain();
@@ -157,7 +163,9 @@ void Game::update(Event &e)
         {
             e.homeMenuIsOpen = false;
             Personage p1(e.sourisX, e.sourisY);
+            if(terrain.getMais()>=30)
             addPersonage(p1);
+           // terrain.minusMais();
             e.personageInCreation = false;
             e.sourisClique = false;
             e.sourisX = NULL;
@@ -217,17 +225,36 @@ void Game::update(Event &e)
     //  TIMER DE INCIDENT
     if ((int)((clock() - clocks) / 1000) == 300)
 
-        if (chronTsunami.hasElapsed())
+       // if (chronTsunami.hasElapsed())
         {
             clocks = clock();
             e.incident = true;
+            tsunami.activate();
+/*
+    if (tsunami == nullptr) {
+        cout << "Tsunami is null" << endl;
+        return; 
+    }*/
+
+       vector<int> died;
+       died=tsunami.checkCollision(getPersonages());
+
+
+        for (int i = died.size() - 1; i >= 0; --i)
+        {
+               int index = died[i];
+             if (index >= 0 && index < personages.size()) {
+                personages.erase(personages.begin() + index);  // Safely remove personage at index
+            } 
+        }
             // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
         }
-    if (chronDureeTsunami.hasElapsed())
-    {
-        e.incident = false;
-    }
-
+   // if (chronDureeTsunami.hasElapsed())
+    //{
+       // e.incident = false;
+       //tsunami.disactivate();
+    
+        
     if (chronAttackEnemies.hasElapsed())
     {
         if (enemies.empty())
@@ -238,27 +265,8 @@ void Game::update(Event &e)
             enemies.clear();
         }
     }
-
-    // Check if tsunami pointer is valid
-    /*if (tsunami == nullptr) {
-        cout << "Tsunami is null!" << endl;
-        return; // or just skip the tsunami logic
-    }
-
-    // Now safe to use tsunami
-
-
-       vector<int> died;
-       died=tsunami->checkCollision(getPersonages());
-
-
-        for (int i = died.size() - 1; i >= 0; --i)
-        {
-               int index = died[i];
-             if (index >= 0 && index < personages.size()) {
-                personages.erase(personages.begin() + index);  // Safely remove personage at index
-            }
-        }*/
+        
+   
 }
 
 unsigned int Game::getXTerrain()
