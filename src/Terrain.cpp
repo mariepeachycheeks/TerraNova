@@ -273,7 +273,7 @@ void Terrain::cutMais_onTerrain(unsigned int x, unsigned int y)
     {
         if (grid[x][y].cutMais())
         {
-            mais += 5;
+            mais += 15;
         }
     }
     cout << "mais after cut " << mais << endl;
@@ -589,6 +589,13 @@ void Terrain::updateTerrain(Event e, const vector<Personage> *personages)
     }
 }
 
+
+void Terrain::minusMais()
+{
+
+    mais-=30;
+
+}
 /*switch (grid[y][x]) {
     case Ocean:
         // Handle Ocean case (e.g., leave as it is)

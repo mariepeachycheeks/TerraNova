@@ -11,12 +11,12 @@ class Tsunami {
 private:
     int x; // горизонтальна позиція (залишається незмінною)
     int y; // поточна вертикальна позиція
-    int height; // висота поля
+   // int height; // висота поля
     bool active;
 
 public:
     Tsunami();
-    Tsunami(unsigned int startX, unsigned int givedHeight);
+    Tsunami(unsigned int startX, unsigned int startY);
 
     int getX() const;
 
@@ -26,6 +26,9 @@ public:
 
     bool isActive() const;
 
+    void activate();
+
+    void disactivate();
 
  vector<int> checkCollision(const vector<Personage>* personages);
 };

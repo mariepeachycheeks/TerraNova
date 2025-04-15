@@ -20,7 +20,7 @@ private:
     vector<Personage> personages;
     vector<Personage> enemies;
     Terrain terrain;
-    // Tsunami *tsunami;
+   Tsunami tsunami; //nulyovii constructor
     unsigned int tailleSprite;
     unsigned int tailleX;
     unsigned int tailleY;
@@ -41,6 +41,7 @@ public:
     Personage *getPersonage(int xPos, int yPos);
     Personage *getEnemi(int xPos, int yPos);
     Terrain *getTerrain();
+    Tsunami *getTsunami();
     void update(Event &e);
     // void updateTerrain(Event ev, const Personage p);
     unsigned int getXTerrain();

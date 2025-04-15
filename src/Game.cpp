@@ -16,25 +16,26 @@ using namespace std;
 typedef pair<int, int> Pair;
 
 Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int tS)
-    : terrain(terrainWidth, terrainHeight)
+    : terrain(terrainWidth, terrainHeight), tsunami(terrainWidth - 1, terrainHeight - 1)
 {
     cout << "Game initialized with terrain size: " << terrainWidth << "x" << terrainHeight << endl;
     tailleSprite = tS;
     tailleX = terrainWidth;
     tailleY = terrainHeight;
     personages = vector<Personage>();
-    Personage p = Personage();
+    Personage p = Personage(10, 13);
     personages.push_back(p);
     clocks = clock();
     chronTsunami.defineInterval(300000);
-    chronAttackEnemies.defineInterval(10000);
-    chronDureeAttack.defineInterval(40000);
+    chronAttackEnemies.defineInterval(200000);
+    chronDureeAttack.defineInterval(202000);
     chronDureeTsunami.defineInterval(302000);
 }
 
 void Game::addPersonage(const Personage &p)
 {
     personages.push_back(p);
+    terrain.minusMais();
 }
 
 void Game::addMaison(const Maison &m)
@@ -102,6 +103,11 @@ Terrain *Game::getTerrain()
     return &terrain;
 }
 
+Tsunami *Game::getTsunami()
+{
+    return &tsunami;
+}
+
 bool Game::retrouverMaison(int x, int y)
 {
     Terrain *t = getTerrain();
@@ -119,6 +125,7 @@ void Game::update(Event &e)
         victory = true;
 
     terrain.updateTerrain(e, getPersonages());
+    tsunami.update();
 
     // BOUGER PERSONAGE
     for (unsigned int i = 0; i < personages.size(); ++i)
@@ -126,8 +133,9 @@ void Game::update(Event &e)
         int posX, posY;
         posX = personages[i].getX();
         posY = personages[i].getY();
-        // cout << "hui";
-        personages[i].updatePersonage(e, getMaison(), getTerrain(), getEnemies());
+        if (posX == tsunami.getX())
+            personages.erase(personages.begin() + i);
+        personages[i].updatePersonage(e, getMaison(), getTerrain());
     }
 
     // ACTION DES TOUCHES
@@ -164,7 +172,9 @@ void Game::update(Event &e)
         {
             e.homeMenuIsOpen = false;
             Personage p1(e.sourisX, e.sourisY);
-            addPersonage(p1);
+            if (terrain.getMais() >= 30)
+                addPersonage(p1);
+            // terrain.minusMais();
             e.personageInCreation = false;
             e.sourisClique = false;
             e.sourisX = NULL;
@@ -224,16 +234,29 @@ void Game::update(Event &e)
     //  TIMER DE INCIDENT
     if ((int)((clock() - clocks) / 1000) == 300)
 
-        if (chronTsunami.hasElapsed())
-        {
-            clocks = clock();
-            e.incident = true;
-            // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
-        }
-    if (chronDureeTsunami.hasElapsed())
+    // if (chronTsunami.hasElapsed())
     {
-        e.incident = false;
+        clocks = clock();
+        e.incident = true;
+        tsunami.activate();
+
+        vector<int> died = tsunami.checkCollision(getPersonages());
+
+        for (int i = died.size() - 1; i >= 0; --i)
+        {
+            cout << "Perso " << died[i] << endl;
+            int index = died[i];
+            if (index >= 0 && index < personages.size())
+            {
+                personages.erase(personages.begin() + index); // Safely remove personage at index
+            }
+        }
+        // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
     }
+    // if (chronDureeTsunami.hasElapsed())
+    //{
+    // e.incident = false;
+    // tsunami.disactivate();
 
     if (chronAttackEnemies.hasElapsed())
     {
@@ -245,27 +268,6 @@ void Game::update(Event &e)
             enemies.clear();
         }
     }
-
-    // Check if tsunami pointer is valid
-    /*if (tsunami == nullptr) {
-        cout << "Tsunami is null!" << endl;
-        return; // or just skip the tsunami logic
-    }
-
-    // Now safe to use tsunami
-
-
-       vector<int> died;
-       died=tsunami->checkCollision(getPersonages());
-
-
-        for (int i = died.size() - 1; i >= 0; --i)
-        {
-               int index = died[i];
-             if (index >= 0 && index < personages.size()) {
-                personages.erase(personages.begin() + index);  // Safely remove personage at index
-            }
-        }*/
 }
 
 unsigned int Game::getXTerrain()
