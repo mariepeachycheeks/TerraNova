@@ -11,6 +11,7 @@
 #include "../Events.h"
 #include "../Game.h"
 #include "SDLMenu.h"
+#include "SDLAnimation.h"
 
 using namespace std;
 
@@ -113,6 +114,9 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
     //INITIALISATION MENU
     menu = new SDLMenu(renderer, font, tailleSprite, longeur, hauteur);
 
+    //INITIALISATION ANIMATION
+    anim = new SDLAnimation(renderer,tailleSprite);
+
     //INITIALISATION DES INCIDENTES
     incidant = new SDLIncident(renderer,font, tailleSprite, longeur, hauteur);
 
@@ -209,13 +213,19 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
     {
         Personage *p = game.getPersonage(i);
         Case definer2 = ter->getCase_FromTerrain(p->getX(), p->getY());
-        if(definer2.getType() == Case::Terre && definer2.getOccupationType() == Case::Maison)
+        if(p->getBusyCuting())
         {
-            im_personage_caher.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+
         }
-        else 
         {
-            im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+            if(definer2.getType() == Case::Terre && definer2.getOccupationType() == Case::Maison)
+            {
+                im_personage_caher.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+            }
+            else 
+            {
+                im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+            }
         }
     }
 
@@ -226,7 +236,7 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
         Case definer2 = ter->getCase_FromTerrain(p->getX(), p->getY());
         im_enemie.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
     }
-    
+
     // AFFICHER LE SCORE
     menu->sdlAffScore(renderer,ter->getWood(), ter->getMais(), game.getTime());
 
@@ -254,6 +264,7 @@ void SDLJeu::Afftsunami(Terrain * ter, Game game, Event e)
         sdlAff(ter, game, e);
         incidant->sdlAffTsunami(renderer,x);
         SDL_Delay(200);
+        e.incident = false;
     }
 
 }
