@@ -144,23 +144,19 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
 
 {
     const vector<TabCase> &grid = terre->getGrid();
-    int type = grid[moveToX][moveToY].getType();
-    if ((type == 2) || (type == 3) && m_x == moveToX && m_y == moveToY && !(movePersonnage))
-    {
-        busyCuting = false;
-        // cout << "Je coupe " << busyCuting << endl;
-    }
-    if (chronCut.hasElapsed())
-    {
-        busyCuting = false;
-        // cout << "Je coupe plus " << busyCuting << endl;
-    }
+
     // cout << "updatePersonnage";
     // int indexPath;
 
     if (busyCuting)
     {
-        return;
+        if (chronCut.hasElapsed())
+        {
+            busyCuting = false;
+            cout << "Je coupe plus " << busyCuting << endl;
+        }
+        else
+            return;
     }
     if (!(cacheDansMaison))
     {
@@ -179,7 +175,6 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
     {
 
         chron.defineInterval(20);
-        chronCut.defineInterval(50);
 
         if ((e.sourisX == m_x) && (e.sourisY == m_y))
         {
@@ -205,12 +200,20 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
             cout << "I dont hide anymore" << endl;
         }
         // cout << "vasy" << endl;
-        if (indexPathPersonage == pathPersonage.size())
+        if (indexPathPersonage >= pathPersonage.size())
 
         {
             // cout << indexPathPersonage << " index" << endl;
             movePersonnage = false;
             indexPathPersonage = 0;
+            int type = grid[m_x][m_y].getType();
+
+            if (((type == 2) || (type == 3)) && !(busyCuting))
+            {
+                busyCuting = true;
+                chronCut.defineInterval(3000);
+                cout << "Je coupe " << busyCuting << endl;
+            }
         }
         if (chron.hasElapsed())
         {

@@ -54,8 +54,8 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
         exit(1);
     }
 
-    //INITIALISATION SDL AUDIO
-    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) 
+    // INITIALISATION SDL AUDIO
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
     {
         cout << "SDL_mixer could not initialize! Error: " << Mix_GetError() << std::endl;
         SDL_Quit();
@@ -65,13 +65,13 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
     {
         withSound = true;
     }
-    //INITIALISATION DE TAILLE DE LA FENETRE
+    // INITIALISATION DE TAILLE DE LA FENETRE
     withSound = true;
     int dimx, dimy;
     dimx = longeur * tailleSprite;
     dimy = hauteur * tailleSprite;
 
-    // CREATION DE LA FENETRE 
+    // CREATION DE LA FENETRE
     window = SDL_CreateWindow("Terra", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, dimx, dimy, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
     if (window == nullptr)
     {
@@ -80,7 +80,7 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
         exit(1);
     }
 
-    // CREATION DE LA RENDERER 
+    // CREATION DE LA RENDERER
     renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
     if (renderer == nullptr)
     {
@@ -97,7 +97,7 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
     im_maison.loadFromFile("data/images/maison.png", renderer);
     im_ble.loadFromFile("data/images/Ble.png", renderer);
     im_personage_caher.loadFromFile("data/images/Personage_proteger.png", renderer);
-    im_enemie.loadFromFile("data/images/enemi.png",renderer);
+    im_enemie.loadFromFile("data/images/enemi.png", renderer);
 
     // INITIALISATION DES FONTS
     font = TTF_OpenFont("data/Text_font.ttf", 50);
@@ -110,8 +110,7 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
         exit(1);
     }
 
-
-    //INITIALISATION MENU
+    // INITIALISATION MENU
     menu = new SDLMenu(renderer, font, tailleSprite, longeur, hauteur);
 
     //INITIALISATION ANIMATION
@@ -121,7 +120,7 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
     incidant = new SDLIncident(renderer,font, tailleSprite, longeur, hauteur);
 
     // INITIALISATION DES SONS
-     if (withSound)
+    if (withSound)
     {
         sound = Mix_LoadWAV("data/son.wav");
         if (sound == nullptr)
@@ -134,8 +133,7 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
         }
         Mix_VolumeChunk(sound, 5);
         Mix_PlayChannel(-1, sound, 0);
-        
-     }
+    }
 }
 
 SDLJeu::~SDLJeu()
@@ -200,7 +198,7 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
             // case s'il y a Ble
             case Case::Mais:
                 im_ble.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
-            break;
+                break;
             // case de cas extrait
             default:
                 std::cerr << "Case inconue : " << definer.getType() << std::endl;
@@ -215,8 +213,12 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
         Case definer2 = ter->getCase_FromTerrain(p->getX(), p->getY());
         if(p->getBusyCuting())
         {
-
+            if(definer2 == Case::Foret)
+            {
+                anim->affAnimationCouper();
+            }
         }
+        else
         {
             if(definer2.getType() == Case::Terre && definer2.getOccupationType() == Case::Maison)
             {
@@ -229,7 +231,7 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
         }
     }
 
-    //AFFICHAGE DES ENEMIES
+    // AFFICHAGE DES ENEMIES
     for (unsigned int i = 0; i < game.quantiteEnemis(); i++)
     {
         Personage *p = game.getEnemies(i);
@@ -238,7 +240,7 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
     }
 
     // AFFICHER LE SCORE
-    menu->sdlAffScore(renderer,ter->getWood(), ter->getMais(), game.getTime());
+    menu->sdlAffScore(renderer, ter->getWood(), ter->getMais(), game.getTime());
 
     // MENU AFFICHAGE
     if (e.menuOpen)
@@ -252,23 +254,20 @@ void SDLJeu::sdlAff(Terrain *ter, Game game, Event e)
         menu->sdlAffMenuMaison(renderer);
     }
 
-    //AFFICHAGE DE RENDERER DANS LA FENETRE
+    // AFFICHAGE DE RENDERER DANS LA FENETRE
     SDL_RenderPresent(renderer);
 }
 
-
-void SDLJeu::Afftsunami(Terrain * ter, Game game, Event e)
+void SDLJeu::Afftsunami(Terrain *ter, Game game, Event e)
 {
-    for( int x = longeur -1; x >=-2;x--)
+    for (int x = longeur - 1; x >= -2; x--)
     {
         sdlAff(ter, game, e);
-        incidant->sdlAffTsunami(renderer,x);
+        incidant->sdlAffTsunami(renderer, x);
         SDL_Delay(200);
         e.incident = false;
     }
-
 }
-
 
 void SDLJeu::boucle(Game game)
 {
@@ -311,12 +310,12 @@ void SDLJeu::boucle(Game game)
 
         // UPDADE DE JEU
         game.update(ev);
-        if(ev.incident == true)
+        if (ev.incident == true)
         {
-            Afftsunami(game.getTerrain(),game,ev);
+            Afftsunami(game.getTerrain(), game, ev);
             ev.incident = false;
         }
-        
+
         // AFFICAHGE DE JEU
         sdlAff(game.getTerrain(), game, ev);
 
