@@ -1,5 +1,5 @@
-CXXFLAGS = -arch arm64 $(shell pkg-config --cflags sdl2 SDL2_image SDL2_ttf SDL2_mixer) -std=c++11
-LDFLAGS = $(shell pkg-config --libs sdl2 SDL2_image SDL2_ttf SDL2_mixer)
+CXXFLAGS = -I ./src/SDL2/include
+LDFLAGS = -L ./src/SDL2/lib -lmingw32 -lSDL2main -lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer -lstdc++ 
 
 all: bin/game bin/SDL2jeu
 
@@ -12,8 +12,8 @@ obj:
 bin/game: obj/Personage.o obj/Terrain.o obj/Case.o obj/Game.o obj/main.o obj/Maison.o obj/Tsunami.o
 	g++ -ggdb -g obj/Personage.o obj/Terrain.o obj/Case.o obj/Game.o obj/Maison.o obj/main.o obj/Tsunami.o -o bin/game $(LDFLAGS)
 
-bin/SDL2jeu: obj/SDLSprite.o obj/Events.o obj/Terrain.o obj/Personage.o obj/Case.o obj/SDLJeu.o obj/JeuSDL.o obj/Maison.o obj/Game.o obj/SDLMenu.o obj/SDLIncident.o obj/Tsunami.o
-	g++ -ggdb -g obj/Terrain.o obj/Events.o obj/Personage.o obj/Case.o obj/SDLSprite.o obj/SDLJeu.o obj/SDLMenu.o obj/JeuSDL.o obj/Maison.o obj/Game.o -o bin/SDL2jeu obj/SDLIncident.o obj/Tsunami.o $(CXXFLAGS) $(LDFLAGS)
+bin/SDL2jeu: obj/SDLSprite.o obj/Events.o obj/Terrain.o obj/Personage.o obj/Case.o obj/SDLJeu.o obj/JeuSDL.o obj/Maison.o obj/Game.o obj/SDLMenu.o obj/SDLIncident.o obj/Tsunami.o obj/SDLAnimation.o obj/SDLMenuJeu.o
+	g++ -ggdb -g obj/Terrain.o obj/Events.o obj/Personage.o obj/Case.o obj/SDLSprite.o obj/SDLJeu.o obj/SDLMenu.o obj/JeuSDL.o obj/Maison.o obj/Game.o -o bin/SDL2jeu obj/SDLIncident.o obj/Tsunami.o obj/SDLAnimation.o obj/SDLMenuJeu.o $(CXXFLAGS) $(LDFLAGS)
 
 obj/main.o: src/main.cpp src/Personage.h src/Terrain.h src/Game.h
 	g++ -ggdb -g -c src/main.cpp -o obj/main.o $(CXXFLAGS)
@@ -56,6 +56,12 @@ obj/SDLMenu.o: src/SDL2/SDLMenu.cpp src/SDL2/SDLMenu.h
 
 obj/SDLIncident.o: src/SDL2/SDLIncident.cpp src/SDL2/SDLIncident.h
 	g++ -ggdb -c src/SDL2/SDLIncident.cpp -o obj/SDLIncident.o $(CXXFLAGS)
+
+obj/SDLAnimation.o: src/SDL2/SDLAnimation.cpp src/SDL2/SDLAnimation.h
+	g++ -ggdb -c src/SDL2/SDLAnimation.cpp -o obj/SDLAnimation.o $(CXXFLAGS)
+
+obj/SDLMenuJeu.o: src/SDL2/SDLMenuJeu.cpp src/SDL2/SDLMenuJeu.h
+	g++ -ggdb -c src/SDL2/SDLMenuJeu.cpp -o obj/SDLMenuJeu.o $(CXXFLAGS)
 
 clean:
 	rm -f obj/*.o bin/game bin/SDL2jeu

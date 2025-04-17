@@ -9,9 +9,6 @@
 #include "SDLSprite.h"
 
 
-#define HOUTEUR_TERRAIN 20
-#define LONGEUR_TERRAIN 40
-
 class SDLMenu
 {
 private:
@@ -23,7 +20,10 @@ private:
     SDLSprite font_im_score_ble;
     SDLSprite font_im_menu1;
     SDLSprite font_im_menu2;
+    SDLSprite font_im_menu3;
+    SDLSprite font_im_menu4;
     SDLSprite font_im_temp;
+    //SDLSprite font_im_temp_ataque;
 
     SDL_Color font_color;
     SDL_Color font_color_bois;
@@ -42,6 +42,7 @@ private:
     SDL_Rect positionTitre_bois;
     SDL_Rect positionTitre_ble;
     SDL_Rect positionTitre_temp;
+    //SDL_Rect positionTitre_temp_eneemies;
 
 public:
     /*Construcreur par defaut*/
@@ -51,7 +52,7 @@ public:
     et charge des images à partir d'un fichier dans les variables de class SDLSprite*/ 
     SDLMenu(SDL_Renderer * renderer, TTF_Font *f, unsigned int tS, unsigned int l, unsigned int h);
    
-    /*Destructeur*/
+    /*Destructeur - destruct les textures et des surphases*/
     ~SDLMenu();
 
     /*procedure sdlAffMenu [lien sur renderer] - affiche le menu dans la fenetre*/

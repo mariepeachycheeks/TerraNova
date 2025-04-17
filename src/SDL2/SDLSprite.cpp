@@ -111,3 +111,12 @@ SDL_Texture* SDLSprite::getTexture()const
 {
     return m_texture;
 }
+
+
+void SDLSprite::free()
+{
+    if (m_surface) SDL_FreeSurface(m_surface);
+    if (m_texture) SDL_DestroyTexture(m_texture);
+    m_surface = nullptr;
+    m_texture = nullptr;
+}

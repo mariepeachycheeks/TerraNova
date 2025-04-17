@@ -51,6 +51,7 @@ public:
     vector<Pair> findWayA(int xStart, int yStart, int xFin, int yFin, const Terrain *t);
     void killPersonage(Personage *closestPersonage);
 
+    bool getBusyCuting();
     // void moveNew(const Game *t);
 };
 
