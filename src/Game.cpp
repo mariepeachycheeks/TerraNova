@@ -273,22 +273,21 @@ void Game::update(Event &e)
     //{
     // e.incident = false;
     //}
+
+    if (chronAttackEnemies.hasElapsed())
+    {
+        if (enemies.empty())
+            createEnemies(10);
+        attackEnemies();
+        if (chronDureeAttack.hasElapsed())
+        {
+            enemies.clear();
+        }
+    }
 }
 
 // e.incident = false;
 // tsunami.disactivate();
-
-if (chronAttackEnemies.hasElapsed())
-{
-    if (enemies.empty())
-        createEnemies(10);
-    attackEnemies();
-    if (chronDureeAttack.hasElapsed())
-    {
-        enemies.clear();
-    }
-}
-}
 
 unsigned int Game::getXTerrain()
 {

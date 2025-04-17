@@ -113,14 +113,14 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
     // INITIALISATION MENU
     menu = new SDLMenu(renderer, font, tailleSprite, longeur, hauteur);
 
-    //INITIALISATION ANIMATION
-    anim = new SDLAnimation(renderer,tailleSprite);
+    // INITIALISATION ANIMATION
+    anim = new SDLAnimation(renderer, tailleSprite);
 
-    //INITIALISATION DES INCIDENTES
-    incidant = new SDLIncident(renderer,font, tailleSprite, longeur, hauteur);
+    // INITIALISATION DES INCIDENTES
+    incidant = new SDLIncident(renderer, font, tailleSprite, longeur, hauteur);
 
-    //INITIALISATION DE MENU PRENCIPAL
-    menu_prencipal = new SDLMenuJeu(renderer, longeur,hauteur,tailleSprite);
+    // INITIALISATION DE MENU PRENCIPAL
+    menu_prencipal = new SDLMenuJeu(renderer, longeur, hauteur, tailleSprite);
     affMenuPrencipal();
     // INITIALISATION DES SONS
     if (withSound)
@@ -141,7 +141,7 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
 
 SDLJeu::~SDLJeu()
 {
-    //DESTRUCTION DES IMAGES
+    // DESTRUCTION DES IMAGES
     im_grass.free();
     im_ocean.free();
     im_forret.free();
@@ -155,15 +155,15 @@ SDLJeu::~SDLJeu()
     font_im_menu1.free();
     font_im_menu2.free();
 
-    //VIDE DE LA MEMOIRE
+    // VIDE DE LA MEMOIRE
     delete menu;
     menu = nullptr;
     delete anim;
     anim = nullptr;
-    delete  incidant;
+    delete incidant;
     incidant = nullptr;
 
-    //FERMETURE SDL
+    // FERMETURE SDL
     if (withSound)
     {
         Mix_FreeChunk(sound);
@@ -235,23 +235,24 @@ void SDLJeu::sdlAff(Terrain *ter, Game game)
     {
         Personage *p = game.getPersonage(i);
         Case definer2 = ter->getCase_FromTerrain(p->getX(), p->getY());
-        //cout << "sdasdasdasd" <<p->getX()<<endl<< p->getX()<<endl;
-        if(p->getBusyCutingTree())
+        // cout << "sdasdasdasd" <<p->getX()<<endl<< p->getX()<<endl;
+        if (p->getBusyCutingTree())
         {
-            anim->affAnimationCouper(renderer,p->getX(),p->getY());    
-        }else
+            anim->affAnimationCouper(renderer, p->getX(), p->getY());
+        }
+        else
         {
-            if(p->getBusyCutingMais())
+            if (p->getBusyCutingMais())
             {
-                anim->affAnimationBle(renderer,p->getX(),p->getY());    
+                anim->affAnimationBle(renderer, p->getX(), p->getY());
             }
             else
             {
-                if(definer2.getType() == Case::Terre && definer2.getOccupationType() == Case::Maison)
+                if (definer2.getType() == Case::Terre && definer2.getOccupationType() == Case::Maison)
                 {
                     im_personage_caher.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
                 }
-                else 
+                else
                 {
                     im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
                 }
@@ -301,19 +302,15 @@ void SDLJeu::Afftsunami(Terrain *ter, Game game)
 
 void SDLJeu::affMenuPrencipal()
 {
-    menu_prencipal->boucleMenuPrencipal(renderer,ev.fermer);
+    menu_prencipal->boucleMenuPrencipal(renderer, ev.fermer);
     delete menu_prencipal;
     menu_prencipal = nullptr;
 }
 
 void SDLJeu::boucle(Game game)
 {
-<<<<<<< HEAD
     SDL_Delay(10);
     Event ev;
-=======
-    
->>>>>>> 17613f5c5770766d5a653ebf58e222c07d2aa14f
     Personage p(10, 10);
     while (!ev.fermer)
     {
@@ -356,12 +353,12 @@ void SDLJeu::boucle(Game game)
         {
             Afftsunami(game.getTerrain(), game);
         }
-        
+
         // AFFICAHGE DE JEU
         sdlAff(game.getTerrain(), game);
 
         // DESTRUCTION CERTAIN EVENEMENTS
         ev.destructionEventPourBoucle();
-        SDL_Delay(16); 
+        SDL_Delay(16);
     }
 }

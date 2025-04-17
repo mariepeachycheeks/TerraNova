@@ -87,11 +87,10 @@ vector<Pair> Personage::findWay(int xFin, int yFin)
     return path;
 }
 
-
-bool Personage::getBusyCuting()
+/*bool Personage::getBusyCuting()
 {
     return busyCuting;
-}
+}*/
 
 void Personage::moveOneSquare(int posX, int posY)
 {
