@@ -38,6 +38,9 @@ class SDLSprite
     void setSurface(SDL_Surface *s);
 
     SDL_Texture* getTexture()const;
+
+    //liberation de la memoir
+    void free();
 };
 
 #endif

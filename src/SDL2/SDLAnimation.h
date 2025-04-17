@@ -16,14 +16,13 @@ private:
     SDLSprite im_animcouper1;
     SDLSprite im_animcouper2;
     SDLSprite im_animcouper3;
-    SDLSprite im_animcouper4;
-    SDLSprite im_animcouper5;
+
 
     SDLSprite im_animble1;
     SDLSprite im_animble2;
     SDLSprite im_animble3;
     SDLSprite im_animble4;
-    SDLSprite im_animble5;
+
     
     clock_t t;
 

@@ -13,7 +13,7 @@
 #include "SDLIncident.h"
 #include "../Case.h"
 #include "SDLAnimation.h"
-
+#include "SDLMenuJeu.h"
 
 #define HOUTEUR_TERRAIN 20
 #define LONGEUR_TERRAIN 40
@@ -25,6 +25,7 @@ private:
     SDL_Window *window;
     SDL_Renderer *renderer;
     SDL_Event event;
+    Event ev;
 
     TTF_Font *font;
 
@@ -45,21 +46,23 @@ private:
     SDLSprite im_ble;
     SDLSprite im_enemie;
 
-    SDLMenu* menu;
+    SDLMenu *menu;
 
-    SDLIncident* incidant;
+    SDLIncident *incidant;
 
-    SDLAnimation* anim;
+    SDLAnimation *anim;
+
+    SDLMenuJeu *menu_prencipal;
 
 public:
     SDLJeu(unsigned int x, unsigned int y, unsigned int tS);
     ~SDLJeu();
     // bool sdlFermeture();
-    void sdlAff(Terrain * ter, Game game, Event e);
+    void sdlAff(Terrain * ter, Game game);
     SDL_Renderer *getRenderer() const;
     void boucle(Game game);
-    void Afftsunami(Terrain * ter, Game game, Event e);
-
+    void Afftsunami(Terrain * ter, Game game);
+    void affMenuPrencipal();
 };
 
 #endif

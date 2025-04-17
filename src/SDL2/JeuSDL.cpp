@@ -10,11 +10,13 @@ using namespace std;
 
 const unsigned int LONGEUR = 30;
 const unsigned int HAUTEUR = 15;
+const unsigned int TAILLE_SPRITE = 50;
 
 int main(int argc, char **argv)
 {
-    Game game(LONGEUR,HAUTEUR,50);
-    SDLJeu sj(LONGEUR, HAUTEUR, 50);
+    
+    SDLJeu sj(LONGEUR, HAUTEUR, TAILLE_SPRITE);
+    Game game(LONGEUR,HAUTEUR,TAILLE_SPRITE);
     sj.boucle(game);
 
     /*unsigned int sprite = 45;

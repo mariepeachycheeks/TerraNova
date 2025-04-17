@@ -18,14 +18,11 @@ SDLAnimation::SDLAnimation(SDL_Renderer *renderer, unsigned int ts)
     im_animcouper1.loadFromFile("data/animation/arbre_anim1.png",renderer);
     im_animcouper2.loadFromFile("data/animation/arbre_anim2.png",renderer);
     im_animcouper3.loadFromFile("data/animation/arbre_anim3.png",renderer);
-    im_animcouper4.loadFromFile("data/animation/arbre_anim4.png",renderer);
-    im_animcouper5.loadFromFile("data/animation/arbre_anim5.png",renderer);
 
     im_animble1.loadFromFile("data/animation/Ble_anim1.png",renderer);
     im_animble2.loadFromFile("data/animation/Ble_anim2.png",renderer);
     im_animble3.loadFromFile("data/animation/Ble_anim3.png",renderer);
     im_animble4.loadFromFile("data/animation/Ble_anim4.png",renderer);
-    im_animble5.loadFromFile("data/animation/Ble_anim5.png",renderer);
 }
 
 void SDLAnimation::affAnimationCouper(SDL_Renderer *renderer, unsigned int x, unsigned int y)
@@ -34,8 +31,6 @@ void SDLAnimation::affAnimationCouper(SDL_Renderer *renderer, unsigned int x, un
     {
         t = clock();
     }
-
-    cout << (int)((clock()-t))<< endl;
     if((int)((clock()-t)/100) <= 2)
     {
         im_animcouper1.draw(renderer,x*tailleSprite,y*tailleSprite,tailleSprite,tailleSprite); 
@@ -53,12 +48,12 @@ void SDLAnimation::affAnimationCouper(SDL_Renderer *renderer, unsigned int x, un
 
     if((int)((clock()-t)/100) <= 8 && (int)((clock()-t)/100) > 6)
     {
-        im_animcouper4.draw(renderer, x*tailleSprite,y*tailleSprite,tailleSprite,tailleSprite); 
+        im_animcouper2.draw(renderer, x*tailleSprite,y*tailleSprite,tailleSprite,tailleSprite); 
     }
 
-    if((int)((clock()-t)/100) <= 10 && (int)((clock()-t)/100) > 8)
+    if((int)((clock()-t)/100) > 8)
     {
-        im_animcouper5.draw(renderer, x*tailleSprite,y*tailleSprite,tailleSprite,tailleSprite); 
+        im_animcouper1.draw(renderer, x*tailleSprite,y*tailleSprite,tailleSprite,tailleSprite); 
         t = clock();
     }
     
@@ -71,7 +66,6 @@ void SDLAnimation::affAnimationBle(SDL_Renderer *renderer, unsigned int x, unsig
         t = clock();
     }
 
-    cout << (int)((clock()-t))<< endl;
     if((int)((clock()-t)/100) <= 2)
     {
         im_animble1.draw(renderer,x*tailleSprite,y*tailleSprite,tailleSprite,tailleSprite); 
@@ -92,9 +86,9 @@ void SDLAnimation::affAnimationBle(SDL_Renderer *renderer, unsigned int x, unsig
         im_animble4.draw(renderer, x*tailleSprite,y*tailleSprite,tailleSprite,tailleSprite); 
     }
 
-    if((int)((clock()-t)/100) <= 10 && (int)((clock()-t)/100) > 8)
+    if( (int)((clock()-t)/100) > 8)
     {
-       im_animble5.draw(renderer, x*tailleSprite,y*tailleSprite,tailleSprite,tailleSprite); 
+       im_animble1.draw(renderer, x*tailleSprite,y*tailleSprite,tailleSprite,tailleSprite); 
         t = clock();
     } 
 }

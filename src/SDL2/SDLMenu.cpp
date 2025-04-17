@@ -127,11 +127,30 @@ SDLMenu::SDLMenu(SDL_Renderer* renderer, TTF_Font *f, unsigned int tS, unsigned 
 
     //INITIALISATION DE LA STYLE DE TEXT 
     font = f;
+
+    //AJOUTER DU TEXT
+    font_im_menu2.setSurface(TTF_RenderText_Solid(font, "Cree personage", font_color));
+    font_im_menu2.loadFromCurrentSurface(renderer);
+    font_im_menu1.setSurface(TTF_RenderText_Solid(font, "Menu maison", font_color));
+    font_im_menu1.loadFromCurrentSurface(renderer);
+    font_im_menu3.setSurface(TTF_RenderText_Solid(font, "Menu", font_color));
+    font_im_menu3.loadFromCurrentSurface(renderer);
+    font_im_menu4.setSurface(TTF_RenderText_Solid(font, "Construir maison", font_color));
+    font_im_menu4.loadFromCurrentSurface(renderer);
 }
 
 SDLMenu::~SDLMenu()
 {
-
+    //LEBERATION DE LA MEMOIR
+    im_menu.free();
+    im_home_bottom.free();
+    im_home_bottom1.free();
+    im_score_bois.free();
+    im_score_ble.free();
+    font_im_menu2.free();
+    font_im_menu1.free();
+    font_im_menu3.free();
+    font_im_menu4.free();
 }
 
 
@@ -141,42 +160,27 @@ void SDLMenu::sdlAffMenu(SDL_Renderer* renderer)
     im_menu.draw(renderer, longeur * 4 / 5 * tailleSprite, 0, longeur / 5 * tailleSprite, hauteur * tailleSprite);
     im_home_bottom.draw(renderer, longeur * 4 / 5 * tailleSprite, tailleSprite, tailleSprite, tailleSprite);
 
-    font_im_menu1.setSurface(TTF_RenderText_Solid(font, "Menu", font_color));
-    font_im_menu1.loadFromCurrentSurface(renderer);
-
-
-
     //AFFICER LES IMAGES DU MENU SUR LA FENETRE
-    SDL_RenderCopy(renderer, font_im_menu1.getTexture(), nullptr, &positionTitre_menu);
-
-    //AJOUTER DU TEXT
-    font_im_menu2.setSurface(TTF_RenderText_Solid(font, "Construir maison", font_color));
-    font_im_menu2.loadFromCurrentSurface(renderer);
+    SDL_RenderCopy(renderer, font_im_menu3.getTexture(), nullptr, &positionTitre_menu);
 
     //AFFICER DU TEXT DE MENU DANS LA FENETRE
-    SDL_RenderCopy(renderer, font_im_menu2.getTexture(), nullptr, &positionTitre_touch);
+    SDL_RenderCopy(renderer, font_im_menu4.getTexture(), nullptr, &positionTitre_touch);
+    
 
 }
 
 void SDLMenu::sdlAffMenuMaison(SDL_Renderer* renderer)
 {
-
     //INITIALISATION DES IMAGES DE TOUCHES
     im_menu.draw(renderer, longeur * 4 / 5 * tailleSprite, 0, longeur / 5 * tailleSprite, hauteur * tailleSprite);
     im_home_bottom1.draw(renderer, longeur * 4 / 5 * tailleSprite, tailleSprite, tailleSprite, tailleSprite);
 
-    font_im_menu1.setSurface(TTF_RenderText_Solid(font, "Menu maison", font_color));
-    font_im_menu1.loadFromCurrentSurface(renderer);
-
     //AFFICER LES IMAGES DU MENU DANS LA FENETRE
     SDL_RenderCopy(renderer, font_im_menu1.getTexture(), nullptr, &positionTitre_menu_maison);
 
-    //AJOUTER DU TEXT
-    font_im_menu2.setSurface(TTF_RenderText_Solid(font, "Cree personage", font_color));
-    font_im_menu2.loadFromCurrentSurface(renderer);
-
     //AFFICER DU TEXT DE MENU DANS LA FENETRE
     SDL_RenderCopy(renderer, font_im_menu2.getTexture(), nullptr, &positionTitre_touch);
+    
 }
 
 void SDLMenu::sdlAffScore(SDL_Renderer* renderer, unsigned int score1, unsigned int score2, int t)
@@ -193,8 +197,8 @@ void SDLMenu::sdlAffScore(SDL_Renderer* renderer, unsigned int score1, unsigned 
     font_im_score_ble.loadFromCurrentSurface(renderer);
 
     int min = (int)(t/60);
-    int sec = t;
-    string temp = "Tsunami taimer: " + to_string(min) + ":" + to_string(sec) + "/5:00";
+    int sec = t - min*60;
+    string temp = "Tsunami taimer: " + to_string(min) + ":" + (sec < 10 ? "0" : "") + to_string(sec) + "/5:00";
     /*
     int min_ataque = (int)(t/60000);
     int sec_ataque = (int)(t/1000-min*60);
@@ -226,4 +230,8 @@ void SDLMenu::sdlAffScore(SDL_Renderer* renderer, unsigned int score1, unsigned 
     //AJOUTER LES OMAGES DE SCORE
     im_score_bois.draw(renderer,positionTitre_bois.x + positionTitre_bois.w +5, positionTitre_bois.y , positionTitre_bois.h , positionTitre_bois.h );
     im_score_ble.draw(renderer, positionTitre_ble.x + positionTitre_ble.w +5, positionTitre_ble.y , positionTitre_ble.h , positionTitre_ble.h);
+    
+    font_im_temp.free();
+    font_im_score_ble.free();
+    font_im_score_bois.free();
 }

@@ -27,10 +27,13 @@ SDLIncident::SDLIncident(SDL_Renderer * renderer,TTF_Font *f, unsigned int tS, u
     im_vague2.loadFromFile("data/images/vague_2.png", renderer);
 
     font = f;
+    //FAIR LE SURFACE D`UN TEXT
+    font_text_incident.setSurface(TTF_RenderText_Solid(font, "TSUNAMI", font_color));
+
 }
 SDLIncident::~SDLIncident()
 {
-
+    
 }
 
 void SDLIncident::sdlAffTsunami(SDL_Renderer * renderer, int pointAffichageX)
@@ -41,7 +44,6 @@ void SDLIncident::sdlAffTsunami(SDL_Renderer * renderer, int pointAffichageX)
     font_color.g = 23;
     font_color.b = 23;
     //AJOUTER DU TEXT
-    font_text_incident.setSurface(TTF_RenderText_Solid(font, "TSUNAMI", font_color));
     font_text_incident.loadFromCurrentSurface(renderer);
 
     positionTitre.x = longeur * 2 / 5 * tailleSprite;
