@@ -13,7 +13,7 @@ const unsigned int HAUTEUR = 15;
 
 int main(int argc, char **argv)
 {
-    Game game(LONGEUR,HAUTEUR,50);
+    Game game(LONGEUR, HAUTEUR, 50);
     SDLJeu sj(LONGEUR, HAUTEUR, 50);
     sj.boucle(game);
 

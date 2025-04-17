@@ -1,13 +1,17 @@
 #include <iostream>
 #include "Personage.h"
 #include "Maison.h"
-
+#include "Node.h"
 #include "Chronolog.h"
 #include "Case.h"
 #include <unistd.h>
 #include <SDL2/SDL.h>
 #include "Events.h"
 #include "Terrain.h"
+#include <map>
+#include <queue>
+#include <set>
+#include <algorithm>
 using namespace std;
 typedef pair<int, int> Pair;
 typedef vector<Case> TabCase;
@@ -82,56 +86,6 @@ vector<Pair> Personage::findWay(int xFin, int yFin)
 
     return path;
 }
-/*void Personage::move(int xFin, int yFin, vector<Pair> path, Chronolog chron)
-{
-     Set the time interval to 10 milliseconds
-    chron.defineInterval(10);
-
-    if (path.empty())
-        path = findWay(xFin, yFin);
-
-    if (!path.empty())
-    {
-        chron.defineInterval(5);
-        cout << "Personnage " << m_x << " " << m_y << endl;
-        Pair pair = path.front();
-        path.erase(path.begin());
-        cout << "(" << pair.first << ", " << pair.second << ") ";
-        // SDL_Delay(20);
-        if (chron.hasElapsed())
-            moveOneSquare(pair.first, pair.second);
-        move(xFin, yFin, path, chron);
-    }*/
-/*Pair pair = path.front();
-cout << "(" << pair.first << ", " << pair.second << ") ";
-
-if (pair.first != xFin && pair.second != yFin)
-{
-    Pair pair = path.front();
-    // if (chron.hasElapsed())
-    //{
-    SDL_Delay(150);
-    cout << "renre dans la boucle" << xFin << " " << yFin << endl;
-    moveOneSquare(pair.first, pair.second);
-    //}
-    cout << "(" << pair.first << ", " << pair.second << ") ";
-
-    path.erase(path.begin());
-}
-moveOneSquare(xFin, yFin);*/
-
-// Check if enough time has passed before moving
-// Mettre now
-/*if (chron.hasElapsed())
-{
-    moveOneSquare(currentPair.first, currentPair.second);
-}
-
-// Debugging output
-cout << "(" << currentPair.first << ", " << currentPair.second << ") ";
-
-path.erase(path.begin());
-}*/
 
 void Personage::moveOneSquare(int posX, int posY)
 {
@@ -202,7 +156,8 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
             //{
             moveToX = e.sourisX;
             moveToY = e.sourisY;
-            pathPersonage = findWay(e.sourisX, e.sourisY);
+            // pathPersonage = findWay(e.sourisX, e.sourisY);
+            pathPersonage = findWayA(m_x, m_y, e.sourisX, e.sourisY, terre);
             movePersonnage = true;
             // move(e.sourisX, e.sourisY, path, chron);
             // indexPath = 0;
@@ -296,4 +251,78 @@ void Personage::killPersonage(Personage *closestPersonage)
         if (chron.hasElapsed())
             moveOneSquare(m_x, newY);
     }
+}
+
+vector<Pair> Personage::findWayA(int xStart, int yStart, int xFin, int yFin, const Terrain *terrain)
+{
+    vector<Pair> path;
+    int currX = xStart, currY = yStart;
+    vector<Pair> directions = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+
+    // open list nodes a exploresr
+    // closed list nodes deja explore
+    priority_queue<Node *, vector<Node *>, Node::CompareNodes> noeudsAexplorer; // a explorer
+    map<Pair, Node *> allNodes;                                                 // tout les noeuds cree
+    set<Pair> noeudsDejaExplores;                                               // noeuds deja explorer
+
+    Node *startNode = new Node(currX, currY, 0, Node::calculerHeuristic(currX, currY, xFin, yFin));
+    noeudsAexplorer.push(startNode);
+    allNodes[make_pair(xStart, yStart)] = startNode;
+
+    while (!noeudsAexplorer.empty())
+    {
+        Node *current = noeudsAexplorer.top();
+        noeudsAexplorer.pop();
+
+        if (current->x == xFin && current->y == yFin)
+        {
+            while (current != nullptr)
+            {
+                path.push_back(make_pair(current->x, current->y)); // on rempli le chemin avec tout les noeuds trouvé
+                current = current->parent;
+            }
+            reverse(path.begin(), path.end()); // inverser ordre de liste
+            return path;
+        }
+
+        noeudsDejaExplores.insert({current->x, current->y});
+
+        for (auto &dir : directions)
+        {
+            int newX = current->x + dir.first;
+            int newY = current->y + dir.second;
+
+            if (newX < 0 || newY < 0 || newX >= terrain->getDimX() || newY >= terrain->getDimY() || terrain->getCase_FromTerrainConst(newX, newY)->isOccupied() || !terrain->isTerre(newX, newY))
+                continue;
+
+            // vérifier si il est pas déjà exploré
+            if (noeudsDejaExplores.find({newX, newY}) != noeudsDejaExplores.end())
+                continue;
+
+            // nouvel distanceFromStart est le distanceFromStart de mon noeud actuel
+            int newG = current->distanceFromStart;
+
+            if (dir.first == 0 || dir.second == 0)
+            {
+                newG += 10;
+            }
+
+            else
+            {
+                newG += 14;
+            }
+
+            int newH = Node::calculerHeuristic(newX, newY, xFin, yFin);
+            // allNodes.count({newX, newY}) - 1 si on a deja cree cette noeud et si la distance de le debut de chemin est plus petit
+            if (allNodes.count({newX, newY}) && allNodes[{newX, newY}]->distanceFromStart <= newG)
+                continue;
+            // voisin est noeud a cote, avec current comme parent
+            Node *neighbor = new Node(newX, newY, newG, newH, current);
+            noeudsAexplorer.push(neighbor);
+            allNodes[{newX, newY}] = neighbor;
+        }
+    }
+
+    // No path found
+    return {};
 }

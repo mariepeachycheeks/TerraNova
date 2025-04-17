@@ -35,6 +35,7 @@ public:
     unsigned int getDimY() const;
 
     Case &getCase_FromTerrain(unsigned int x, unsigned int y);
+    const Case *getCase_FromTerrainConst(unsigned int x, unsigned int y) const;
 
     const vector<TabCase> &getGrid() const;
     const vector<Maison> &getHouses() const;
@@ -45,7 +46,7 @@ public:
 
     size_t getMaisonCount() const;
 
-    bool isTerre(unsigned int x, unsigned int y);
+    const bool isTerre(unsigned int x, unsigned int y) const;
 
     bool isValidCase(unsigned int x, unsigned int y);
 

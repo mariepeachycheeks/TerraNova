@@ -189,7 +189,7 @@ const vector<Maison> &Terrain::getHouses() const
     return houses;
 }
 
-bool Terrain::isTerre(unsigned int x, unsigned int y)
+const bool Terrain::isTerre(unsigned int x, unsigned int y) const
 {
 
     if (grid[x][y].getType() == Case::Terre)
@@ -464,6 +464,11 @@ Case &Terrain::getCase_FromTerrain(unsigned int x, unsigned int y)
     return (grid[x][y].getCase());
 }
 
+const Case *Terrain::getCase_FromTerrainConst(unsigned int x, unsigned int y) const
+{
+    return (grid[x][y].getCaseConst());
+}
+
 unsigned int Terrain::countForet() const
 {
     int countF = 0;
@@ -589,12 +594,10 @@ void Terrain::updateTerrain(Event e, const vector<Personage> *personages)
     }
 }
 
-
 void Terrain::minusMais()
 {
 
-    mais-=30;
-
+    mais -= 30;
 }
 /*switch (grid[y][x]) {
     case Ocean:

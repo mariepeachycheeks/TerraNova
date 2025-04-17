@@ -256,6 +256,7 @@ void SDLJeu::Afftsunami(Terrain *ter, Game game, Event e)
 
 void SDLJeu::boucle(Game game)
 {
+    SDL_Delay(10);
     Event ev;
     Personage p(10, 10);
     while (!ev.fermer)

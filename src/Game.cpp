@@ -234,29 +234,30 @@ void Game::update(Event &e)
     //  TIMER DE INCIDENT
     if ((int)((clock() - clocks) / 1000) == 300)
 
-    // if (chronTsunami.hasElapsed())
-    {
-        clocks = clock();
-        e.incident = true;
-        tsunami.activate();
-
-        vector<int> died = tsunami.checkCollision(getPersonages());
-
-        for (int i = died.size() - 1; i >= 0; --i)
+        if (chronTsunami.hasElapsed())
         {
-            cout << "Perso " << died[i] << endl;
-            int index = died[i];
-            if (index >= 0 && index < personages.size())
+            clocks = clock();
+            e.incident = true;
+            tsunami.activate();
+
+            vector<int> died = tsunami.checkCollision(getPersonages());
+
+            for (int i = died.size() - 1; i >= 0; --i)
             {
-                personages.erase(personages.begin() + index); // Safely remove personage at index
+                cout << "Perso " << died[i] << endl;
+                int index = died[i];
+                if (index >= 0 && index < personages.size())
+                {
+                    personages.erase(personages.begin() + index); // Safely remove personage at index
+                }
             }
+            // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
         }
-        // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
+    if (chronDureeTsunami.hasElapsed())
+    {
+        e.incident = false;
+        tsunami.disactivate();
     }
-    // if (chronDureeTsunami.hasElapsed())
-    //{
-    // e.incident = false;
-    // tsunami.disactivate();
 
     if (chronAttackEnemies.hasElapsed())
     {

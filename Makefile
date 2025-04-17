@@ -48,7 +48,8 @@ obj/Events.o: src/Events.cpp src/Events.h
 obj/Maison.o: src/Maison.cpp src/Maison.h
 	g++ -ggdb -c src/Maison.cpp -o obj/Maison.o $(CXXFLAGS)
 
-
+obj/Node.o: src/Node.h
+	g++ -ggdb -c src/Node.cpp -o obj/Node.o $(CXXFLAGS)
 
 obj/SDLMenu.o: src/SDL2/SDLMenu.cpp src/SDL2/SDLMenu.h
 	g++ -ggdb -c src/SDL2/SDLMenu.cpp -o obj/SDLMenu.o $(CXXFLAGS)

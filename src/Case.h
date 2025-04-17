@@ -5,65 +5,52 @@
 
 class Case
 {
- 
 
-    public:
-    
+public:
+    enum Type_Case
+    {
 
-    enum Type_Case{
-         
-        Terre = 0,  
-        Ocean = 1, 
-        Foret = 2, 
-        Mais=3 
-        
+        Terre = 0,
+        Ocean = 1,
+        Foret = 2,
+        Mais = 3
+
     };
 
-    enum Type_Occup {
+    enum Type_Occup
+    {
         Aucun = 3,
         Maison = 4,
         Personnage = 5
     };
 
-    private:
- 
+private:
     unsigned int x, y;
     Type_Case caseType;
     Type_Occup occupationType;
 
-    public:
-
+public:
     Case();
 
     Case(unsigned int x_given, unsigned int y_given, Type_Case caseType_given);
 
+    Case &getCase();
+    const Case *getCaseConst() const;
 
-    Case& getCase();
-    
     void initializeCase_Terre();
     void initializeCase_Ocean();
     void initializeCase_Foret();
     void initializeCase_Mais();
 
-    
     Type_Case getType() const;
-    bool isOccupied() const;
+    const bool isOccupied() const;
     Type_Occup getOccupationType() const;
 
-
-    bool cutForest(); 
+    bool cutForest();
     bool raiseMais();
-    bool cutMais(); 
+    bool cutMais();
     bool buildHouse();
     bool destroyHouse();
-
 };
-
-
-
-
-
-
-
 
 #endif
