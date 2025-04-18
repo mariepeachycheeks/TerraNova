@@ -13,6 +13,12 @@ Event::Event()
     homeMenuIsOpen = false;
     personageInCreation = false;
     incident = false;
+    victoir = false;
+    perdre = false;
+    caseMaisonNonValid = false;
+    errBois = false;
+    errMais = false;
+
     derniereTouche = 0;
     sourisX = 0;
     sourisY = 0;
@@ -29,7 +35,9 @@ void Event::renouveller()
     homeInConstruction = false;
     homeMenuIsOpen = false;
     personageInCreation = false;
-
+    caseMaisonNonValid = false;
+    errBois = false;
+    errMais = false;
     derniereTouche = 0;
     sourisX = 0;
     sourisY = 0;

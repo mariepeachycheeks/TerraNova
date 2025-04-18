@@ -15,6 +15,11 @@ public:
     bool homeMenuIsOpen;
     bool personageInCreation;
     bool incident;
+    bool victoir;
+    bool perdre;
+    bool errMais;
+    bool errBois;
+    bool caseMaisonNonValid;
 
     char derniereTouche;
     int sourisX, sourisY, propreX, propreY;

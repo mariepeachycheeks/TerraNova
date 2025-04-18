@@ -310,7 +310,6 @@ void SDLJeu::affMenuPrencipal()
 void SDLJeu::boucle(Game game)
 {
     SDL_Delay(10);
-    Event ev;
     Personage p(10, 10);
     while (!ev.fermer)
     {
@@ -349,14 +348,13 @@ void SDLJeu::boucle(Game game)
 
         // UPDADE DE JEU
         game.update(ev);
+        
         if (ev.incident == true)
         {
             Afftsunami(game.getTerrain(), game);
         }
-
         // AFFICAHGE DE JEU
         sdlAff(game.getTerrain(), game);
-
         // DESTRUCTION CERTAIN EVENEMENTS
         ev.destructionEventPourBoucle();
         SDL_Delay(16);

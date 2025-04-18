@@ -220,7 +220,7 @@ void Terrain::cutForest_onTerrain_newVersion(Event e)
     }
 }
 
-bool Terrain::radarHouse(Event e, Personage p)
+bool Terrain::radarHouse(Event& e, Personage p)
 {
     int pX = p.getX();
     int pY = p.getY();
@@ -244,8 +244,14 @@ bool Terrain::radarHouse(Event e, Personage p)
                     {
                         return true;
                     }
+                }else
+                {
+                    e.caseMaisonNonValid = true;
                 }
             }
+        }else
+        {
+            e.errBois = true;
         }
     }
 
