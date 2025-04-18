@@ -60,7 +60,7 @@ public:
 
     void cutMais_onTerrain(unsigned int x, unsigned int y);
 
-    bool radarHouse(Event e, Personage p);
+    bool radarHouse(Event& e, Personage p);
 
     void destroyHouse_onTerrain(const Maison &m); // dorobiti
 
