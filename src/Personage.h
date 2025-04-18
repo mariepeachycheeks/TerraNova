@@ -48,7 +48,7 @@ public:
     void setBusyCutingTree(bool val);
     bool getBusyCutingMais();
     bool getBusyCutingTree();
-    vector<Pair> findWayA(int xStart, int yStart, int xFin, int yFin, const Terrain *t);
+    static vector<Pair> findWayA(int xStart, int yStart, int xFin, int yFin, const Terrain *t);
     void killPersonage(Personage *closestPersonage);
 
     // bool getBusyCuting();

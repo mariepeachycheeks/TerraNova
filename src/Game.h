@@ -20,7 +20,7 @@ private:
     vector<Personage> personages;
     vector<Personage> enemies;
     Terrain terrain;
-   Tsunami tsunami; //nulyovii constructor
+    Tsunami tsunami; // nulyovii constructor
     unsigned int tailleSprite;
     unsigned int tailleX;
     unsigned int tailleY;
@@ -29,6 +29,7 @@ private:
     Chronolog chronTsunami, chronDureeTsunami, chronAttackEnemies, chronDureeAttack;
     void createEnemies(int numEnemies);
     bool victory = false;
+    bool attack = false;
 
 public:
     void gameAfficherTerrain() const;

@@ -137,7 +137,8 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
     if (e.sourisClique)
     {
 
-        chron.defineInterval(20);
+        if (!enemy)
+            chron.defineInterval(50);
 
         if ((e.sourisX == m_x) && (e.sourisY == m_y))
         {
@@ -207,11 +208,13 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
         if (chron.hasElapsed())
         {
             // cout << indexPathPersonage << " index" << endl;
+            if (indexPathPersonage < pathPersonage.size())
+            {
+                Pair pair = pathPersonage[indexPathPersonage];
+                moveOneSquare(pair.first, pair.second);
+                indexPathPersonage++;
+            }
 
-            Pair pair = pathPersonage[indexPathPersonage];
-            // if (!(busyCuting))
-            moveOneSquare(pair.first, pair.second);
-            indexPathPersonage++;
             cout << indexPathPersonage << endl;
             // chron.defineInterval(5);
         }
@@ -227,7 +230,7 @@ void Personage::killPersonage(Personage *closestPersonage)
     {
         closestPersonage->enemyAlive = false;
     }
-
+    /*
     else if (abs(dx) > abs(dy))
     {
         int newX;
@@ -255,7 +258,7 @@ void Personage::killPersonage(Personage *closestPersonage)
         }
         if (chron.hasElapsed())
             moveOneSquare(m_x, newY);
-    }
+    }*/
 }
 
 vector<Pair> Personage::findWayA(int xStart, int yStart, int xFin, int yFin, const Terrain *terrain)
@@ -281,11 +284,13 @@ vector<Pair> Personage::findWayA(int xStart, int yStart, int xFin, int yFin, con
 
         if (current->x == xFin && current->y == yFin)
         {
+
             while (current != nullptr)
             {
                 path.push_back(make_pair(current->x, current->y)); // on rempli le chemin avec tout les noeuds trouvé
                 current = current->parent;
             }
+
             reverse(path.begin(), path.end()); // inverser ordre de liste
             return path;
         }
@@ -297,7 +302,18 @@ vector<Pair> Personage::findWayA(int xStart, int yStart, int xFin, int yFin, con
             int newX = current->x + dir.first;
             int newY = current->y + dir.second;
 
-            if (newX < 0 || newY < 0 || newX >= terrain->getDimX() || newY >= terrain->getDimY() || terrain->getCase_FromTerrainConst(newX, newY)->isOccupied() || !terrain->isTerre(newX, newY))
+            if (newX < 0 || newY < 0 || newX >= terrain->getDimX() || newY >= terrain->getDimY())
+                continue;
+
+            bool isGoal = (newX == xFin && newY == yFin);
+
+            if (!isGoal && terrain->getCase_FromTerrainConst(newX, newY)->isOccupied())
+                continue;
+
+            if (terrain->getCase_FromTerrainConst(newX, newY)->isOcean())
+                continue;
+
+            if (!isGoal && !terrain->isTerre(newX, newY))
                 continue;
 
             // vérifier si il est pas déjà exploré

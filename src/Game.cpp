@@ -27,8 +27,8 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     personages.push_back(p);
     clocks = clock();
     chronTsunami.defineInterval(300000);
-    chronAttackEnemies.defineInterval(200000);
-    chronDureeAttack.defineInterval(220000);
+    chronAttackEnemies.defineInterval(10000);
+    chronDureeAttack.defineInterval(25000);
     chronDureeTsunami.defineInterval(302000);
 }
 
@@ -278,10 +278,24 @@ void Game::update(Event &e)
     {
         if (enemies.empty())
             createEnemies(10);
-        attackEnemies();
-        if (chronDureeAttack.hasElapsed())
+        for (auto &enemy : enemies)
         {
-            enemies.clear();
+            enemy.chron.defineInterval(1000);
+        }
+
+        attack = true;
+    }
+    if (chronDureeAttack.hasElapsed())
+    {
+        enemies.clear();
+        attack = false;
+    }
+    if (attack)
+    {
+        attackEnemies();
+        for (auto &enemy : enemies)
+        {
+            enemy.updatePersonage(e, getMaison(), getTerrain());
         }
     }
 }
@@ -335,7 +349,7 @@ void Game::createEnemies(int numEnemies)
     }
     for (auto &enemy : enemies)
     {
-        enemy.chron.defineInterval(20);
+        enemy.chron.defineInterval(1000);
     }
 }
 
@@ -379,7 +393,12 @@ void Game::attackEnemies()
         }
         else if (closestPersonage)
         {
-            enemy.killPersonage(closestPersonage);
+            cout << closestPersonage->getX() << " " << closestPersonage->getY() << "est chassé " << endl;
+            enemy.pathPersonage = Personage::findWayA(enemy.getX(), enemy.getY(), closestPersonage->getX(), closestPersonage->getY(), getTerrain());
+            enemy.movePersonnage = true;
+
+            // enemy.movePersonnage(closestPersonage->getX(), closestPersonage->getY());
+            //  enemy.killPersonage(closestPersonage);
         }
     }
 }

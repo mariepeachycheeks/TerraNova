@@ -44,6 +44,7 @@ public:
 
     Type_Case getType() const;
     const bool isOccupied() const;
+    const bool isOcean() const;
     Type_Occup getOccupationType() const;
 
     bool cutForest();

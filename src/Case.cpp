@@ -134,3 +134,8 @@ bool Case::destroyHouse()
     cout << "it's not a house" << endl;
     return false;
 }
+
+const bool Case::isOcean() const
+{
+    return (caseType == 1);
+}
