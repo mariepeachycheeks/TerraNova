@@ -212,6 +212,7 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
             {
                 Pair pair = pathPersonage[indexPathPersonage];
                 moveOneSquare(pair.first, pair.second);
+                terre->occupyPersonnage(pair.first, pair.second);
                 indexPathPersonage++;
             }
 

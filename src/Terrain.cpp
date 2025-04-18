@@ -614,3 +614,7 @@ void Terrain::minusMais()
         break;
 }
 */
+void Terrain::occupyPersonnage(unsigned int x, unsigned int y)
+{
+    grid[x][y].occupyPersonnage();
+}

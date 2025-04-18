@@ -21,7 +21,9 @@ public:
     {
         Aucun = 3,
         Maison = 4,
-        Personnage = 5
+        Personnage = 5,
+        Autre = 6
+
     };
 
 private:
@@ -46,7 +48,7 @@ public:
     const bool isOccupied() const;
     const bool isOcean() const;
     Type_Occup getOccupationType() const;
-
+    void occupyPersonnage();
     bool cutForest();
     bool raiseMais();
     bool cutMais();

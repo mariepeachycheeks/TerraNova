@@ -78,6 +78,8 @@ public:
 
     void minusMais();
 
+    void occupyPersonnage(unsigned int x, unsigned int y);
+
     // void forestUpdate();
 };
 
