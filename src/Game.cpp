@@ -26,10 +26,11 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     Personage p = Personage(10, 13);
     personages.push_back(p);
     clocks = clock();
-    chronTsunami.defineInterval(300000);
-    chronAttackEnemies.defineInterval(100000);
-    chronDureeAttack.defineInterval(250000);
-    chronDureeTsunami.defineInterval(302000);
+    chronTsunami.defineInterval(15000);
+    chronTsunami.defineInterval(23000);
+    chronAttackEnemies.defineInterval(1000000);
+    chronDureeAttack.defineInterval(1500000);
+
 }
 
 void Game::addPersonage(const Personage &p)
@@ -147,7 +148,6 @@ void Game::update(Event &e)
         {
         case 'm':
             // OPEN MENU
-            cout << "skldfkseofjsef";
             e.homeInConstruction = false;
             e.menuOpen = !e.menuOpen;
             e.homeInConstruction = !e.homeInConstruction;
@@ -240,7 +240,7 @@ void Game::update(Event &e)
     }
 
     //  TIMER DE INCIDENT
-    if ((int)((clock() - clocks) / 1000) == 300)
+    if ((int)((clock() - clocks) / 1000) == 15)
     {
         // if (chronTsunami.hasElapsed())
         //{
@@ -253,6 +253,11 @@ void Game::update(Event &e)
                 return;
             }*/
 
+        for(int i =0; i < maisons.size();i++)
+        {
+            maisons[i].damage(50);
+        }
+
         if (chronTsunami.hasElapsed())
         {
             clocks = clock();
@@ -260,7 +265,6 @@ void Game::update(Event &e)
             tsunami.activate();
 
             vector<int> died = tsunami.checkCollision(getPersonages());
-
             for (int i = died.size() - 1; i >= 0; --i)
             {
                 cout << "Perso " << died[i] << endl;
@@ -409,4 +413,17 @@ void Game::attackEnemies()
             //  enemy.killPersonage(closestPersonage);
         }
     }
+}
+
+bool Game::getMaisonDistructed(unsigned int x , unsigned int y)
+{
+    for(int i = 0; i < maisons.size();i++)
+    {
+        cout <<"maisons scores"<< maisons[i].getDistroyed()<<endl;
+        if(maisons[i].getMX() == x && maisons[i].getMY() == y)
+        {
+            return maisons[i].getDistroyed();
+        }
+    }
+    return false;
 }

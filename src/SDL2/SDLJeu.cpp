@@ -98,7 +98,8 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
     im_ble.loadFromFile("data/images/Ble.png", renderer);
     im_personage_caher.loadFromFile("data/images/Personage_proteger.png", renderer);
     im_enemie.loadFromFile("data/images/enemi.png", renderer);
-
+    im_maison_distructed.loadFromFile("data/images/maison_detruit.png",renderer);
+    im_personage_in_distructed_maison.loadFromFile("data/images/Personnage_in_det_maison.png",renderer);
     // INITIALISATION DES FONTS
     font = TTF_OpenFont("data/text_styles/Text_font.ttf", 50);
     if (font == nullptr)
@@ -150,6 +151,7 @@ SDLJeu::~SDLJeu()
     im_maison.free();
     im_ble.free();
     im_enemie.free();
+    im_maison_distructed.free();
 
     font_im.free();
     font_im_menu1.free();
@@ -205,7 +207,13 @@ void SDLJeu::sdlAff(Terrain *ter, Game game)
                     break;
                 // si terrain est occuper par une maison
                 case Case::Maison:
-                    im_maison.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
+                    if(game.getMaisonDistructed(x,y))
+                    {
+                        im_maison_distructed.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
+                    }else
+                    {
+                        im_maison.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
+                    }
                     break;
                     // si terrain est occuper par un personnage
                 }
@@ -250,7 +258,14 @@ void SDLJeu::sdlAff(Terrain *ter, Game game)
             {
                 if (definer2.getType() == Case::Terre && definer2.getOccupationType() == Case::Maison)
                 {
-                    im_personage_caher.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+                    if(game.getMaisonDistructed(x,y))
+                    {
+                        im_personage_in_distructed_maison.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
+                    }else
+                    {
+                        im_personage_caher.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
+                    }
+                    break;
                 }
                 else
                 {
@@ -309,8 +324,6 @@ void SDLJeu::affMenuPrencipal()
 
 void SDLJeu::boucle(Game game)
 {
-    SDL_Delay(10);
-    Personage p(10, 10);
     while (!ev.fermer)
     {
         // DECLARATUON DES EVENTS

@@ -10,8 +10,9 @@ Maison::Maison(int x, int y)
     my = y;
     cout << "Position " << x << " " << y;
     score = 100;
-    max_people = 5;
+    max_people = 1;
     current_people = 0;
+    destroyed = false;
 }
 
 Maison &Maison::getMaison()
@@ -80,6 +81,10 @@ unsigned int Maison::damage(unsigned int damage)
         score -= damage;
 
     cout << "score of the house " << score << endl;
+    if(score<=0)
+    {
+        destroyed = true;
+    }
     return score;
 }
 
@@ -91,4 +96,9 @@ unsigned int Maison::getScore() const
 void Maison::addPersonage(unsigned int i)
 {
     Person.push_back(i);
+}
+
+bool Maison::getDistroyed()
+{
+    return destroyed;
 }

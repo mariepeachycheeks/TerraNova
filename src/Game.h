@@ -60,6 +60,8 @@ public:
     void attackEnemies();
     vector<Personage> *getEnemies();
     int getTime();
+
+    bool getMaisonDistructed(unsigned int x , unsigned int y);
     //  void startGame();
 };
 

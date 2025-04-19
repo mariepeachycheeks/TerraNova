@@ -45,6 +45,8 @@ private:
     SDLSprite im_maison;
     SDLSprite im_ble;
     SDLSprite im_enemie;
+    SDLSprite im_maison_distructed;
+    SDLSprite im_personage_in_distructed_maison;
 
     SDLMenu *menu;
 

@@ -15,6 +15,7 @@ private:
     unsigned int max_people;
     unsigned int current_people;
     vector<unsigned int> Person;
+    bool destroyed ;
 
 public:
     Maison(int x, int y);
@@ -37,6 +38,7 @@ public:
 
     void addPersonage(unsigned int i);
 
+    bool getDistroyed();
     // void destroy();
 };
 
