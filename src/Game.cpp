@@ -26,18 +26,10 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     Personage p = Personage(10, 13);
     personages.push_back(p);
     clocks = clock();
-<<<<<<< HEAD
-    chronTsunami.defineInterval(15000);
-    chronTsunami.defineInterval(23000);
-    chronAttackEnemies.defineInterval(1000000);
-    chronDureeAttack.defineInterval(1500000);
-
-=======
-    chronTsunami.defineInterval(10000);
-    chronAttackEnemies.defineInterval(10000);
-    chronDureeAttack.defineInterval(25000);
-    chronDureeTsunami.defineInterval(25000);
->>>>>>> 533a13b2d35580e403a6ca87357748fc50229b22
+    chronTsunami.defineInterval(300000);
+    chronAttackEnemies.defineInterval(309000);
+    chronDureeAttack.defineInterval(100000);
+    chronDureeTsunami.defineInterval(110000);
 }
 
 void Game::addPersonage(const Personage &p)
@@ -252,9 +244,6 @@ void Game::update(Event &e)
     }
 
     //  TIMER DE INCIDENT
-<<<<<<< HEAD
-    if ((int)((clock() - clocks) / 1000) == 15)
-=======
     //
 
     // if (chronTsunami.hasElapsed())
@@ -270,28 +259,12 @@ void Game::update(Event &e)
 
     if (chronTsunami.hasElapsed())
     // if ((int)((clock() - clocks) / 1000) == 10)
->>>>>>> 533a13b2d35580e403a6ca87357748fc50229b22
     {
         cout << "tsunami!!!!" << endl;
         clocks = clock();
         e.incident = true;
         tsunami.activate();
 
-<<<<<<< HEAD
-        for(int i =0; i < maisons.size();i++)
-        {
-            maisons[i].damage(50);
-        }
-
-        if (chronTsunami.hasElapsed())
-        {
-            clocks = clock();
-            e.incident = true;
-            tsunami.activate();
-
-            vector<int> died = tsunami.checkCollision(getPersonages());
-            for (int i = died.size() - 1; i >= 0; --i)
-=======
         vector<int> died = tsunami.checkCollision(getPersonages());
 
         for (int i = died.size() - 1; i >= 0; --i)
@@ -299,7 +272,6 @@ void Game::update(Event &e)
             cout << "Perso " << died[i] << endl;
             int index = died[i];
             if (index >= 0 && index < personages.size())
->>>>>>> 533a13b2d35580e403a6ca87357748fc50229b22
             {
                 personages.erase(personages.begin() + index); // Safely remove personage at index
             }
