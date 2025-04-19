@@ -141,5 +141,20 @@ const bool Case::isOcean() const
 }
 void Case::occupyPersonnage()
 {
-    occupationType = Personnage;
+    occupationPersonage = true;
+}
+
+void Case::clearOccupyByPersonage()
+{
+    occupationPersonage = false;
+}
+
+void Case::clearOccupation()
+{
+    occupationType = Aucun;
+}
+
+bool Case::occupiedByPersonage() const
+{
+    return occupationPersonage;
 }

@@ -30,6 +30,7 @@ private:
     unsigned int x, y;
     Type_Case caseType;
     Type_Occup occupationType;
+    bool occupationPersonage = false;
 
 public:
     Case();
@@ -54,6 +55,10 @@ public:
     bool cutMais();
     bool buildHouse();
     bool destroyHouse();
+    void clearOccupation();
+    void clearOccupyByPersonage();
+    bool occupiedByPersonage() const;
+    ;
 };
 
 #endif
