@@ -21,13 +21,16 @@ public:
     {
         Aucun = 3,
         Maison = 4,
-        Personnage = 5
+        Personnage = 5,
+        Autre = 6
+
     };
 
 private:
     unsigned int x, y;
     Type_Case caseType;
     Type_Occup occupationType;
+    bool occupationPersonage = false;
 
 public:
     Case();
@@ -46,12 +49,16 @@ public:
     const bool isOccupied() const;
     const bool isOcean() const;
     Type_Occup getOccupationType() const;
-
+    void occupyPersonnage();
     bool cutForest();
     bool raiseMais();
     bool cutMais();
     bool buildHouse();
     bool destroyHouse();
+    void clearOccupation();
+    void clearOccupyByPersonage();
+    bool occupiedByPersonage() const;
+    ;
 };
 
 #endif

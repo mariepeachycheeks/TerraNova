@@ -163,7 +163,7 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
             moveToX = e.sourisX;
             moveToY = e.sourisY;
             // pathPersonage = findWay(e.sourisX, e.sourisY);
-            pathPersonage = findWayA(m_x, m_y, e.sourisX, e.sourisY, terre);
+            pathPersonage = findWayA(m_x, m_y, e.sourisX, e.sourisY, terre, false);
             movePersonnage = true;
             // move(e.sourisX, e.sourisY, path, chron);
             // indexPath = 0;
@@ -171,10 +171,6 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
         }
     }
 
-    /*if (killingEnemy)
-    {
-        killPersonage(&(*enemies)[indexEnemyToKill]);
-    }*/
     if (movePersonnage)
     {
         if (cacheDansMaison)
@@ -187,7 +183,8 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
 
         {
             // cout << indexPathPersonage << " index" << endl;
-            movePersonnage = false;
+            if (!enemy)
+                movePersonnage = false;
             indexPathPersonage = 0;
             int type = grid[m_x][m_y].getType();
 
@@ -211,12 +208,21 @@ void Personage::updatePersonage(Event e, const vector<Maison> *maisons, Terrain 
             if (indexPathPersonage < pathPersonage.size())
             {
                 Pair pair = pathPersonage[indexPathPersonage];
+
+                // if (!enemy)
+                // terre->clearOccupyByPersonage(m_x, m_y);
+
                 moveOneSquare(pair.first, pair.second);
+                if (enemy)
+                    cout << pair.first << " " << pair.second << " enemy moved" << endl;
+                // if (!enemy)
+                // terre->occupyPersonnage(pair.first, pair.second);
+
                 indexPathPersonage++;
             }
 
-            cout << indexPathPersonage << endl;
-            // chron.defineInterval(5);
+            // cout << indexPathPersonage << endl;
+            //  chron.defineInterval(5);
         }
     }
 }
@@ -261,7 +267,7 @@ void Personage::killPersonage(Personage *closestPersonage)
     }*/
 }
 
-vector<Pair> Personage::findWayA(int xStart, int yStart, int xFin, int yFin, const Terrain *terrain)
+vector<Pair> Personage::findWayA(int xStart, int yStart, int xFin, int yFin, const Terrain *terrain, bool enemy)
 {
     vector<Pair> path;
     int currX = xStart, currY = yStart;
@@ -308,6 +314,12 @@ vector<Pair> Personage::findWayA(int xStart, int yStart, int xFin, int yFin, con
             bool isGoal = (newX == xFin && newY == yFin);
 
             if (!isGoal && terrain->getCase_FromTerrainConst(newX, newY)->isOccupied())
+                continue;
+
+            if (isGoal && enemy && terrain->getCase_FromTerrainConst(newX, newY)->isOccupied())
+                continue;
+
+            if (terrain->getCase_FromTerrainConst(newX, newY)->occupiedByPersonage())
                 continue;
 
             if (terrain->getCase_FromTerrainConst(newX, newY)->isOcean())

@@ -26,11 +26,18 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     Personage p = Personage(10, 13);
     personages.push_back(p);
     clocks = clock();
+<<<<<<< HEAD
     chronTsunami.defineInterval(15000);
     chronTsunami.defineInterval(23000);
     chronAttackEnemies.defineInterval(1000000);
     chronDureeAttack.defineInterval(1500000);
 
+=======
+    chronTsunami.defineInterval(10000);
+    chronAttackEnemies.defineInterval(10000);
+    chronDureeAttack.defineInterval(25000);
+    chronDureeTsunami.defineInterval(25000);
+>>>>>>> 533a13b2d35580e403a6ca87357748fc50229b22
 }
 
 void Game::addPersonage(const Personage &p)
@@ -171,14 +178,19 @@ void Game::update(Event &e)
     // CREE PERSONAGE
     if (e.personageInCreation)
     {
+        cout << "personage is in creation" << endl;
         if (e.sourisClique)
         {
+
             e.homeMenuIsOpen = false;
             Personage p1(e.sourisX, e.sourisY);
+
             if (terrain.getMais() >= 30)
             {
                 addPersonage(p1);
-            }else
+                terrain.occupyPersonnage(e.sourisX, e.sourisY);
+            }
+            else
             {
                 e.errMais = true;
             }
@@ -240,19 +252,32 @@ void Game::update(Event &e)
     }
 
     //  TIMER DE INCIDENT
+<<<<<<< HEAD
     if ((int)((clock() - clocks) / 1000) == 15)
+=======
+    //
+
+    // if (chronTsunami.hasElapsed())
+    //{
+    // clocks = clock();
+    // e.incident = true;
+    // tsunami.activate();
+    /*
+        if (tsunami == nullptr) {
+            cout << "Tsunami is null" << endl;
+            return;
+        }*/
+
+    if (chronTsunami.hasElapsed())
+    // if ((int)((clock() - clocks) / 1000) == 10)
+>>>>>>> 533a13b2d35580e403a6ca87357748fc50229b22
     {
-        // if (chronTsunami.hasElapsed())
-        //{
+        cout << "tsunami!!!!" << endl;
         clocks = clock();
         e.incident = true;
         tsunami.activate();
-        /*
-            if (tsunami == nullptr) {
-                cout << "Tsunami is null" << endl;
-                return;
-            }*/
 
+<<<<<<< HEAD
         for(int i =0; i < maisons.size();i++)
         {
             maisons[i].damage(50);
@@ -266,36 +291,44 @@ void Game::update(Event &e)
 
             vector<int> died = tsunami.checkCollision(getPersonages());
             for (int i = died.size() - 1; i >= 0; --i)
+=======
+        vector<int> died = tsunami.checkCollision(getPersonages());
+
+        for (int i = died.size() - 1; i >= 0; --i)
+        {
+            cout << "Perso " << died[i] << endl;
+            int index = died[i];
+            if (index >= 0 && index < personages.size())
+>>>>>>> 533a13b2d35580e403a6ca87357748fc50229b22
             {
-                cout << "Perso " << died[i] << endl;
-                int index = died[i];
-                if (index >= 0 && index < personages.size())
-                {
-                    personages.erase(personages.begin() + index); // Safely remove personage at index
-                }
+                personages.erase(personages.begin() + index); // Safely remove personage at index
             }
-            // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
         }
         // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
-        //}
-        // if (chronDureeTsunami.hasElapsed())
-        // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
     }
-    // if (chronDureeTsunami.hasElapsed())
-    //{
-    // e.incident = false;
+    // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
     //}
+    // if (chronDureeTsunami.hasElapsed())
+    // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
+
+    if (chronDureeTsunami.hasElapsed())
+    // if ((int)((clock() - clocks) / 1000) == 30)
+    {
+        e.incident = false;
+    }
 
     if (chronAttackEnemies.hasElapsed())
     {
         if (enemies.empty())
-            createEnemies(10);
-        for (auto &enemy : enemies)
         {
-            enemy.chron.defineInterval(1000);
-        }
+            createEnemies(10);
+            for (auto &enemy : enemies)
+            {
+                enemy.chron.defineInterval(1000);
+            }
 
-        attack = true;
+            attack = true;
+        }
     }
     if (chronDureeAttack.hasElapsed())
     {
@@ -307,7 +340,9 @@ void Game::update(Event &e)
         attackEnemies();
         for (auto &enemy : enemies)
         {
+            // cout << "enemy is updating";
             enemy.updatePersonage(e, getMaison(), getTerrain());
+            // cout << enemy.movePersonnage << "he is moving" << endl;
         }
     }
 }
@@ -358,6 +393,7 @@ void Game::createEnemies(int numEnemies)
         Personage perso(p.first, p.second);
         perso.enemy = true;
         enemies.push_back(perso);
+        terrain.occupyPersonnage(p.first, p.second);
     }
     for (auto &enemy : enemies)
     {
@@ -405,8 +441,8 @@ void Game::attackEnemies()
         }
         else if (closestPersonage)
         {
-            cout << closestPersonage->getX() << " " << closestPersonage->getY() << "est chassé " << endl;
-            enemy.pathPersonage = Personage::findWayA(enemy.getX(), enemy.getY(), closestPersonage->getX(), closestPersonage->getY(), getTerrain());
+            // cout << closestPersonage->getX() << " " << closestPersonage->getY() << "est chassé " << endl;
+            enemy.pathPersonage = Personage::findWayA(enemy.getX(), enemy.getY(), closestPersonage->getX(), closestPersonage->getY(), getTerrain(), true);
             enemy.movePersonnage = true;
 
             // enemy.movePersonnage(closestPersonage->getX(), closestPersonage->getY());

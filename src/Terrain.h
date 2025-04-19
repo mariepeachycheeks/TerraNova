@@ -60,7 +60,7 @@ public:
 
     void cutMais_onTerrain(unsigned int x, unsigned int y);
 
-    bool radarHouse(Event& e, Personage p);
+    bool radarHouse(Event &e, Personage p);
 
     void destroyHouse_onTerrain(const Maison &m); // dorobiti
 
@@ -77,6 +77,10 @@ public:
     const unsigned int getMais();
 
     void minusMais();
+
+    void occupyPersonnage(unsigned int x, unsigned int y);
+    void clearOccupation(int x, int y);
+    void clearOccupyByPersonage(int x, int y);
 
     // void forestUpdate();
 };

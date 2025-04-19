@@ -220,7 +220,7 @@ void Terrain::cutForest_onTerrain_newVersion(Event e)
     }
 }
 
-bool Terrain::radarHouse(Event& e, Personage p)
+bool Terrain::radarHouse(Event &e, Personage p)
 {
     int pX = p.getX();
     int pY = p.getY();
@@ -244,12 +244,14 @@ bool Terrain::radarHouse(Event& e, Personage p)
                     {
                         return true;
                     }
-                }else
+                }
+                else
                 {
                     e.caseMaisonNonValid = true;
                 }
             }
-        }else
+        }
+        else
         {
             e.errBois = true;
         }
@@ -592,11 +594,11 @@ void Terrain::updateTerrain(Event e, const vector<Personage> *personages)
             cutMais_onTerrain(posX, posY);
         }
 
-        if ((grid[posX][posY].getOccupationType() == Case::Maison) && ((*personages)[i].movePersonnage == false) && ((*personages)[i].getcacheDansMaison() == false))
+        /*if ((grid[posX][posY].getOccupationType() == Case::Maison) && ((*personages)[i].movePersonnage == false) && ((*personages)[i].getcacheDansMaison() == false))
         {
             cout << "I hide" << endl;
             //(*personages)[i].setcacheDansMaison(true);
-        }
+        }*/
     }
 }
 
@@ -620,3 +622,17 @@ void Terrain::minusMais()
         break;
 }
 */
+void Terrain::occupyPersonnage(unsigned int x, unsigned int y)
+{
+    grid[x][y].occupyPersonnage();
+}
+
+void Terrain::clearOccupation(int x, int y)
+{
+    grid[x][y].clearOccupation();
+}
+
+void Terrain::clearOccupyByPersonage(int x, int y)
+{
+    grid[x][y].clearOccupyByPersonage();
+}
