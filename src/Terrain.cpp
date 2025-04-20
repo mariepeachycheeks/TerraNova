@@ -339,10 +339,10 @@ void Terrain::cutMais_onTerrain(unsigned int x, unsigned int y)
 }
 
 // ja tut pominiala
-void Terrain::buildHouse_onTerrain(unsigned int x, unsigned int y)
+void Terrain::buildHouse_onTerrain(unsigned int x, unsigned int y, Event& ev)
 {
     if (isValidCase(x, y) && isValidCase(x + 1, y) &&
-        isValidCase(x, y + 1) && isValidCase(x + 1, y + 1) && wood >= 15)
+        isValidCase(x, y + 1) && isValidCase(x + 1, y + 1))
     {
         if (not(grid[x][y].isOccupied()) &&
             not(grid[x + 1][y].isOccupied()) &&
@@ -355,32 +355,41 @@ void Terrain::buildHouse_onTerrain(unsigned int x, unsigned int y)
                 grid[x][y + 1].getType() == Case::Terre &&
                 grid[x + 1][y + 1].getType() == Case::Terre)
             {
+                if(wood >= 15)
+                {
+                    grid[x][y].buildHouse();
+                    grid[x + 1][y].buildHouse();
+                    grid[x][y + 1].buildHouse();
+                    grid[x + 1][y + 1].buildHouse();
 
-                grid[x][y].buildHouse();
-                grid[x + 1][y].buildHouse();
-                grid[x][y + 1].buildHouse();
-                grid[x + 1][y + 1].buildHouse();
+                    wood -= 15;
+                    cout << "wood after building " << wood << endl;
+                    ev.errBois = false;
+                    ev.caseMaisonNonValid = false;
+                }else
+                {
+                    ev.errBois = true;
+                }
 
-                wood -= 15;
-                cout << "wood after building " << wood << endl;
-
+                ev.caseMaisonNonValid = false;
                 // Maison *newMaison = new Maison(x, y);
                 // houses.push_back(*newMaison);
                 //  return newMaison;
             }
             else
             {
+                ev.caseMaisonNonValid = true;
                 cout << "it is not a terre" << endl;
                 // return nullptr;
             }
         }
         else
         {
+            ev.caseMaisonNonValid = true;
             cout << "this case is already occupied" << endl;
             // return nullptr;
         }
     }
-
     cout << "case is not valid" << endl;
 }
 /*

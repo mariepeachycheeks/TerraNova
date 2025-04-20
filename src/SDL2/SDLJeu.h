@@ -14,6 +14,7 @@
 #include "../Case.h"
 #include "SDLAnimation.h"
 #include "SDLMenuJeu.h"
+#include "SDLMessage.h"
 
 #define HOUTEUR_TERRAIN 20
 #define LONGEUR_TERRAIN 40
@@ -55,6 +56,8 @@ private:
     SDLAnimation *anim;
 
     SDLMenuJeu *menu_prencipal;
+
+    SDLMessage *message;
 
 public:
     SDLJeu(unsigned int x, unsigned int y, unsigned int tS);

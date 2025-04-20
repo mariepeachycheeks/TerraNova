@@ -55,7 +55,7 @@ public:
     {
         return &personages;
     }
-    void addMaison(const Maison &m);
+    void addMaison(Maison m);
     const vector<Maison> *getMaison() const;
     void attackEnemies();
     vector<Personage> *getEnemies();

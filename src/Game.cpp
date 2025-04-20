@@ -26,8 +26,8 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     Personage p = Personage(10, 13);
     personages.push_back(p);
     clocks = clock();
-    chronTsunami.defineInterval(300000);
-    chronAttackEnemies.defineInterval(309000);
+    chronTsunami.defineInterval(150000);
+    chronAttackEnemies.defineInterval(160000);
     chronDureeAttack.defineInterval(100000);
     chronDureeTsunami.defineInterval(110000);
 }
@@ -38,10 +38,11 @@ void Game::addPersonage(const Personage &p)
     terrain.minusMais();
 }
 
-void Game::addMaison(const Maison &m)
+void Game::addMaison(Maison m)
 {
     cout << "maison added" << endl;
     maisons.push_back(m);
+    //maisons.push_back(m);
 }
 const vector<Maison> *Game::getMaison() const
 {
@@ -149,7 +150,7 @@ void Game::update(Event &e)
             // OPEN MENU
             e.homeInConstruction = false;
             e.menuOpen = !e.menuOpen;
-            e.homeInConstruction = !e.homeInConstruction;
+            e.homeInConstruction = false;
             break;
         default:
             break;
@@ -200,16 +201,22 @@ void Game::update(Event &e)
     {
         if (e.sourisClique)
         {
+            if(e.sourisX != NULL && e.sourisY != NULL)
+            {
             // Terrain *t = getTerrain();
-            terrain.buildHouse_onTerrain(e.sourisX, e.sourisY);
+            terrain.buildHouse_onTerrain(e.sourisX, e.sourisY, e);
             //  terrain.raiseMais_onTerrain(e.sourisX, e.sourisY); ya vstavila ce tut bo poki nema okremoho menu dlya raiseMais
-            Maison m(e.sourisX, e.sourisY);
-            addMaison(m);
+            if(!e.caseMaisonNonValid && !e.errBois)
+            {
+                Maison m(e.sourisX, e.sourisY);
+                addMaison(m);
+            }
             e.homeInConstruction = false;
             e.sourisClique = false;
             e.sourisX = NULL;
             e.sourisY = NULL;
             // t = nullptr;
+        }
         }
     }
 
@@ -264,6 +271,11 @@ void Game::update(Event &e)
         clocks = clock();
         e.incident = true;
         tsunami.activate();
+
+        for(int i=0;i<maisons.size();i++)
+        {
+            maisons[i].damage(50);
+        }
 
         vector<int> died = tsunami.checkCollision(getPersonages());
 
@@ -372,7 +384,7 @@ void Game::createEnemies(int numEnemies)
         enemy.chron.defineInterval(1000);
     }
 }
-
+//ЗНАЙТИ ТА ПРОВІРИТИ ДЕ ОЧИЩУЮТЬСЯ ДАННІ ПРО КОРДИНАТИ ВІД ЧАС БУДІВЛІ ДОМУ 
 void Game::attackEnemies()
 {
     for (auto &enemy : enemies)
@@ -427,7 +439,6 @@ bool Game::getMaisonDistructed(unsigned int x , unsigned int y)
 {
     for(int i = 0; i < maisons.size();i++)
     {
-        cout <<"maisons scores"<< maisons[i].getDistroyed()<<endl;
         if(maisons[i].getMX() == x && maisons[i].getMY() == y)
         {
             return maisons[i].getDistroyed();

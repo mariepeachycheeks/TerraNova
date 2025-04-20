@@ -1,11 +1,12 @@
 #include "Personage.h"
 #include "Terrain.h"
-
+#include "Events.h"
 #include <iostream>
 using namespace std;
 
 int main(int argc, char* argv[])
 {
+    Event e;
     int x;
     int y;
     Terrain t(10, 10);
@@ -42,10 +43,10 @@ int main(int argc, char* argv[])
 
     t.afficherTerrain();
 
-    t.buildHouse_onTerrain(2, 5);
-    t.buildHouse_onTerrain(3, 5);
-    t.buildHouse_onTerrain(4, 5);
-    t.buildHouse_onTerrain(7, 5);
+    t.buildHouse_onTerrain(2, 5,e);
+    t.buildHouse_onTerrain(3, 5,e);
+    t.buildHouse_onTerrain(4, 5,e);
+    t.buildHouse_onTerrain(7, 5,e);
 
     t.afficherTerrain_Occup();
    // cout<<"i am here "<<endl;

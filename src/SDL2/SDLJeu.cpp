@@ -12,6 +12,7 @@
 #include "../Game.h"
 #include "SDLMenu.h"
 #include "SDLAnimation.h"
+#include "SDLMessage.h"
 
 using namespace std;
 
@@ -119,6 +120,8 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
 
     // INITIALISATION DES INCIDENTES
     incidant = new SDLIncident(renderer, font, tailleSprite, longeur, hauteur);
+
+    message = new SDLMessage(renderer,font, longeur, hauteur, tailleSprite);
 
     // INITIALISATION DE MENU PRENCIPAL
     menu_prencipal = new SDLMenuJeu(renderer, longeur, hauteur, tailleSprite);
@@ -265,7 +268,6 @@ void SDLJeu::sdlAff(Terrain *ter, Game game)
                     {
                         im_personage_caher.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
                     }
-                    break;
                 }
                 else
                 {
@@ -368,6 +370,10 @@ void SDLJeu::boucle(Game game)
         }
         // AFFICAHGE DE JEU
         sdlAff(game.getTerrain(), game);
+
+        //AFFICHER DES MESSAGES
+        message->affMessages(renderer, ev);
+
         // DESTRUCTION CERTAIN EVENEMENTS
         ev.destructionEventPourBoucle();
         SDL_Delay(16);

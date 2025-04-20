@@ -54,7 +54,7 @@ public:
 
     void cutForest_onTerrain(unsigned int x, unsigned int y);
 
-    void buildHouse_onTerrain(unsigned int x, unsigned int y);
+    void buildHouse_onTerrain(unsigned int x, unsigned int y, Event & ev);
 
     // void raiseMais_onTerrain(unsigned int x, unsigned int y);
 
