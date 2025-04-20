@@ -23,6 +23,7 @@ class SDLJeu
 {
 private:
     unsigned int tailleSprite, longeur, hauteur;
+    bool fin = false;
     SDL_Window *window;
     SDL_Renderer *renderer;
     SDL_Event event;
@@ -36,6 +37,8 @@ private:
     SDL_Color font_color;
 
     Mix_Chunk *sound;
+    Mix_Chunk *sound_perdu;
+    Mix_Chunk *sound_gagne; 
     bool withSound;
 
     SDLSprite im_grass;
@@ -48,6 +51,8 @@ private:
     SDLSprite im_enemie;
     SDLSprite im_maison_distructed;
     SDLSprite im_personage_in_distructed_maison;
+    SDLSprite im_victior;
+    SDLSprite im_perdre;
 
     SDLMenu *menu;
 
@@ -68,6 +73,7 @@ public:
     void boucle(Game game);
     void Afftsunami(Terrain * ter, Game game);
     void affMenuPrencipal();
+    void affGagnerPerdre();
 };
 
 #endif

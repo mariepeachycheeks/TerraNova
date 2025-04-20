@@ -26,10 +26,10 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     Personage p = Personage(10, 13);
     personages.push_back(p);
     clocks = clock();
-    chronTsunami.defineInterval(150000);
-    chronAttackEnemies.defineInterval(160000);
-    chronDureeAttack.defineInterval(100000);
-    chronDureeTsunami.defineInterval(110000);
+    chronTsunami.defineInterval(200000);
+    chronAttackEnemies.defineInterval(1000000);
+    chronDureeAttack.defineInterval(280000);
+    chronDureeTsunami.defineInterval(1100000);
 }
 
 void Game::addPersonage(const Personage &p)
@@ -122,10 +122,15 @@ bool Game::retrouverMaison(int x, int y)
 
 void Game::update(Event &e)
 {
-    if (personages.size() >= 15)
+    if (personages.size() >= 3)
     {
         victory = true;
         e.victoir = true;
+    }
+    cout << "Personages : " << personages.size()<<endl;
+    if(personages.size() == 0 )
+    {
+        e.perdre = true;
     }
     terrain.updateTerrain(e, getPersonages());
     tsunami.update();

@@ -101,6 +101,8 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
     im_enemie.loadFromFile("data/images/enemi.png", renderer);
     im_maison_distructed.loadFromFile("data/images/maison_detruit.png",renderer);
     im_personage_in_distructed_maison.loadFromFile("data/images/Personnage_in_det_maison.png",renderer);
+    im_victior.loadFromFile("data/images/victoir.png",renderer);
+    im_perdre.loadFromFile("data/images/perdre.png",renderer);
     // INITIALISATION DES FONTS
     font = TTF_OpenFont("data/text_styles/Text_font.ttf", 50);
     if (font == nullptr)
@@ -138,6 +140,7 @@ SDLJeu::SDLJeu(unsigned int x, unsigned int y, unsigned int tS = 50)
             SDL_Quit();
             exit(1);
         }
+        
         Mix_VolumeChunk(sound, 5);
         Mix_PlayChannel(-1, sound, 0);
     }
@@ -155,6 +158,9 @@ SDLJeu::~SDLJeu()
     im_ble.free();
     im_enemie.free();
     im_maison_distructed.free();
+    im_personage_in_distructed_maison.free();
+    im_victior.free();
+    im_perdre.free();
 
     font_im.free();
     font_im_menu1.free();
@@ -167,11 +173,14 @@ SDLJeu::~SDLJeu()
     anim = nullptr;
     delete incidant;
     incidant = nullptr;
-
+    delete message;
+    message = nullptr;
     // FERMETURE SDL
     if (withSound)
     {
         Mix_FreeChunk(sound);
+        Mix_FreeChunk(sound_perdu);
+        Mix_FreeChunk(sound_gagne);
         Mix_CloseAudio();
         Mix_Quit();
     }
@@ -247,12 +256,14 @@ void SDLJeu::sdlAff(Terrain *ter, Game game)
         Personage *p = game.getPersonage(i);
         Case definer2 = ter->getCase_FromTerrain(p->getX(), p->getY());
         // cout << "sdasdasdasd" <<p->getX()<<endl<< p->getX()<<endl;
+        //S`IL COUP LE BOIS
         if (p->getBusyCutingTree())
         {
             anim->affAnimationCouper(renderer, p->getX(), p->getY());
         }
         else
         {
+            //S`IL COUP LE MAIS
             if (p->getBusyCutingMais())
             {
                 anim->affAnimationBle(renderer, p->getX(), p->getY());
@@ -263,14 +274,17 @@ void SDLJeu::sdlAff(Terrain *ter, Game game)
                 {
                     if(game.getMaisonDistructed(x,y))
                     {
+                        //S`IL DANS MAISON DETRUIT
                         im_personage_in_distructed_maison.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
                     }else
                     {
+                        //S`IL DANS LA MAISON
                         im_personage_caher.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
                     }
                 }
                 else
                 {
+                    //S`IL SUR LE TERRE
                     im_personage.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
                 }
             }
@@ -324,6 +338,37 @@ void SDLJeu::affMenuPrencipal()
     menu_prencipal = nullptr;
 }
 
+void SDLJeu::affGagnerPerdre()
+{
+    if(ev.victoir)
+    {
+        im_victior.draw(renderer, 0, 0, longeur*tailleSprite, hauteur*tailleSprite);  
+        if(!fin)
+        {
+            sound_gagne = Mix_LoadWAV("data/songs/gagne.wav");
+            Mix_VolumeChunk(sound, 0);
+            Mix_VolumeChunk(sound_gagne, 15);
+            Mix_PlayChannel(-1, sound_gagne, 0);
+            fin = true;
+        }
+    }
+    
+    if(ev.perdre)
+    {
+        im_perdre.draw(renderer, 0, 0, longeur*tailleSprite, hauteur*tailleSprite);
+        if(!fin)
+        {
+            sound_perdu = Mix_LoadWAV("data/songs/perdu.wav");
+            Mix_VolumeChunk(sound, 0);
+            Mix_VolumeChunk(sound_perdu, 15);
+            Mix_PlayChannel(-1, sound_perdu, 0);
+            fin = true;
+        }
+    }
+
+    SDL_RenderPresent(renderer);
+}
+
 void SDLJeu::boucle(Game game)
 {
     while (!ev.fermer)
@@ -361,19 +406,24 @@ void SDLJeu::boucle(Game game)
             }
         }
 
-        // UPDADE DE JEU
-        game.update(ev);
-        
-        if (ev.incident == true)
+        if(!ev.victoir && !ev.perdre)
         {
-            Afftsunami(game.getTerrain(), game);
+            // UPDADE DE JEU
+            game.update(ev);
+            
+            if (ev.incident == true)
+            {
+                Afftsunami(game.getTerrain(), game);
+            }
+            // AFFICAHGE DE JEU
+            sdlAff(game.getTerrain(), game);
+
+            //AFFICHER DES MESSAGES
+            message->affMessages(renderer, ev);
+        }else
+        {
+            affGagnerPerdre();
         }
-        // AFFICAHGE DE JEU
-        sdlAff(game.getTerrain(), game);
-
-        //AFFICHER DES MESSAGES
-        message->affMessages(renderer, ev);
-
         // DESTRUCTION CERTAIN EVENEMENTS
         ev.destructionEventPourBoucle();
         SDL_Delay(16);

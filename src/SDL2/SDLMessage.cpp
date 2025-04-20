@@ -26,8 +26,8 @@ SDLMessage::SDLMessage(SDL_Renderer *renderer, TTF_Font *f, unsigned int x , uns
 
     //AJOUTER DE TEXT D`AFFICHAGE
     case_non_valid = "ce n`est pas la bon place";
-    err_no_wood = "il faut 30 nuri pour construr la maison";
-    err_no_food = "il faut 30 bois pour cree personage";
+    err_no_wood = "il faut 30 bois pour construr la maison";
+    err_no_food = "il faut 30 nuri pour cree personage";
 
     //AJOUTER COULEUR DE TEXTE
     text_color = {240,17,17};

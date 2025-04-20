@@ -89,7 +89,7 @@ SDLMenuJeu::SDLMenuJeu(SDL_Renderer *renderer, unsigned int x , unsigned int y ,
         exit(1);
     }
 
-    Mix_VolumeChunk(sound, 5);
+    Mix_VolumeChunk(sound, 10);
     Mix_PlayChannel(-1, sound, 0);
 
     //TRANSFORMATION DE TEXT DANS SURFACE
