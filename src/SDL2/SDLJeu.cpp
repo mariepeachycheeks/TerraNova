@@ -272,10 +272,10 @@ void SDLJeu::sdlAff(Terrain *ter, Game game)
             {
                 if (definer2.getType() == Case::Terre && definer2.getOccupationType() == Case::Maison)
                 {
-                    if(game.getMaisonDistructed(x,y))
+                    if(game.getMaisonDistructed(p->getX(),p->getY()))
                     {
                         //S`IL DANS MAISON DETRUIT
-                        im_personage_in_distructed_maison.draw(renderer, x * tailleSprite, y * tailleSprite, tailleSprite, tailleSprite);
+                        im_personage_in_distructed_maison.draw(renderer, p->getX() * tailleSprite, p->getY() * tailleSprite, tailleSprite, tailleSprite);
                     }else
                     {
                         //S`IL DANS LA MAISON
@@ -322,11 +322,11 @@ void SDLJeu::sdlAff(Terrain *ter, Game game)
 
 void SDLJeu::Afftsunami(Terrain *ter, Game game)
 {
-    for (int x = longeur - 1; x >= -4; x--)
+    for (int x = longeur - 1; x >= 0; x--)
     {
         sdlAff(ter, game);
         incidant->sdlAffTsunami(renderer, x);
-        SDL_Delay(200);
+        SDL_Delay(100);
         ev.incident = false;
     }
 }

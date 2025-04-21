@@ -115,19 +115,19 @@ bool Game::retrouverMaison(int x, int y)
     Case definer = t->getCase_FromTerrain(x, y);
     if (definer.getType() == Case::Terre && definer.getOccupationType() == Case::Maison)
     {
-        return true;
+        return !getMaisonDistructed(x,y);
     }
     return false;
 }
 
 void Game::update(Event &e)
 {
-    if (personages.size() >= 3)
+    if (personages.size() >= 10)
     {
         victory = true;
         e.victoir = true;
     }
-    cout << "Personages : " << personages.size() << endl;
+
     if (personages.size() == 0)
     {
         e.perdre = true;
@@ -435,7 +435,7 @@ bool Game::getMaisonDistructed(unsigned int x, unsigned int y)
         {
             return maisons[i].getDistroyed();
         }
-        else if (maisons[i].getMX() == x + 1 && maisons[i].getMY() == y)
+        else if (maisons[i].getMX() == x - 1 && maisons[i].getMY() == y)
         {
             return maisons[i].getDistroyed();
         }
@@ -443,7 +443,7 @@ bool Game::getMaisonDistructed(unsigned int x, unsigned int y)
         {
             return maisons[i].getDistroyed();
         }
-        else if (maisons[i].getMX() == x + 1 && maisons[i].getMY() == y - 1)
+        else if (maisons[i].getMX() == x - 1 && maisons[i].getMY() == y - 1)
         {
             return maisons[i].getDistroyed();
         }

@@ -36,25 +36,26 @@ SDLIncident::SDLIncident(SDL_Renderer * renderer,TTF_Font *f, unsigned int tS, u
     //FAIR LE SURFACE D`UN TEXT
     font_text_incident.setSurface(TTF_RenderText_Solid(font, "TSUNAMI", font_color));
 
-}
-SDLIncident::~SDLIncident()
-{
-    
-}
-
-void SDLIncident::sdlAffTsunami(SDL_Renderer * renderer, int pointAffichageX)
-{
-    SDL_Rect positionTitre;
     //AJOUTER DU TEXT
     font_text_incident.loadFromCurrentSurface(renderer);
 
+    //AJOUTER DES COORDONNAIS D`AFFICAGE
     positionTitre.x = longeur * 2 / 5 * tailleSprite;
     positionTitre.y = tailleSprite + 20;
     positionTitre.w = 250;
     positionTitre.h = 50;
 
+}
+SDLIncident::~SDLIncident()
+{
+    im_vague.free();
+    im_vague1.free();
+    im_vague2.free();
+    font_text_incident.free();
+}
 
-
+void SDLIncident::sdlAffTsunami(SDL_Renderer * renderer, int pointAffichageX)
+{
     //AFFICHAGE DE TSUNAMI DANS LE FENETRE
     if(pointAffichageX >=-1)
     {

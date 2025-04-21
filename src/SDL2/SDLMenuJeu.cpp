@@ -67,7 +67,7 @@ SDLMenuJeu::SDLMenuJeu(SDL_Renderer *renderer, unsigned int x , unsigned int y ,
 
     //INITIALISATION DE POSITIONS DES TOUCHES
     positionTitre_name_jeu = {tailleSprite*longeur/2 -4*tailleSprite,10,tailleSprite*8,tailleSprite*3};
-    positionTitre_regle_de_jeu = {tailleSprite*4, tailleSprite, longeur*tailleSprite-8*tailleSprite, hauteur*tailleSprite - tailleSprite};
+    positionTitre_regle_de_jeu = {tailleSprite*4, tailleSprite, longeur*tailleSprite-9*tailleSprite, hauteur*tailleSprite - tailleSprite};
     positionTitre_touche_play = {tailleSprite, tailleSprite*hauteur-8*tailleSprite, tailleSprite*4, tailleSprite*2};
     positionTitre_touche_regles = {tailleSprite, tailleSprite*hauteur-6*tailleSprite, tailleSprite*4, tailleSprite*2};
     positionTitre_touche_sortir = {tailleSprite, tailleSprite*hauteur - 2*tailleSprite, tailleSprite*4, tailleSprite*2};

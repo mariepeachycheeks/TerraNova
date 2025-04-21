@@ -23,6 +23,7 @@ private:
 
     SDL_Color font_color;
     
+    SDL_Rect positionTitre;
 public:
     /*Construcreur par defaut*/
     SDLIncident();

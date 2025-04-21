@@ -63,8 +63,8 @@ bool Maison::isInside(int posX_personage, int posY_personage) const
 {
     if ((mx == posX_personage && my == posY_personage) ||
         (mx + 1 == posX_personage && my == posY_personage) ||
-        (mx == posX_personage && my - 1 == posY_personage) ||
-        (mx + 1 == posX_personage && my - 1 == posY_personage))
+        (mx == posX_personage && my + 1 == posY_personage) ||
+        (mx + 1 == posX_personage && my + 1 == posY_personage))
     {
         cout << "Personage at (" << posX_personage << "," << posY_personage
              << ") is inside house at (" << mx << "," << my << ")" << endl;

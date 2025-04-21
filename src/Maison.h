@@ -32,6 +32,7 @@ public:
 
     void personageExit(unsigned int people);
 
+    
     bool isInside(int posX_personage, int posY_personage) const;
 
     unsigned int damage(unsigned int damage);
