@@ -14,9 +14,9 @@ const unsigned int TAILLE_SPRITE = 50;
 
 int main(int argc, char **argv)
 {
-    Game game(LONGEUR, HAUTEUR, TAILLE_SPRITE);
+    
     SDLJeu sj(LONGEUR, HAUTEUR, TAILLE_SPRITE);
-
+    Game game(LONGEUR, HAUTEUR, TAILLE_SPRITE);
     sj.boucle(game);
 
     /*unsigned int sprite = 45;

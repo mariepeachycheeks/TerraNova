@@ -20,7 +20,7 @@ using namespace std;
 
 Terrain::Terrain(unsigned int width, unsigned int height)
 {
-    wood = 100;
+    wood = 0;
     mais = 0;
     dx = width;
     dy = height;
