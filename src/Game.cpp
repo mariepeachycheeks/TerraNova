@@ -26,10 +26,10 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     Personage p = Personage(10, 13);
     personages.push_back(p);
     clocks = clock();
-    chronTsunami.defineInterval(20000);
-    chronAttackEnemies.defineInterval(120000);
-    chronDureeAttack.defineInterval(130000);
-    chronDureeTsunami.defineInterval(25000);
+    chronTsunami.defineInterval(180000);
+    chronAttackEnemies.defineInterval(240000);
+    chronDureeAttack.defineInterval(260000);
+    chronDureeTsunami.defineInterval(187000);
 }
 
 void Game::addPersonage(const Personage &p)

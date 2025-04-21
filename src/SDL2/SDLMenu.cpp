@@ -198,13 +198,13 @@ void SDLMenu::sdlAffScore(SDL_Renderer* renderer, unsigned int score1, unsigned 
 
     int min = (int)(t/60);
     int sec = t - min*60;
-    string temp = "Tsunami timer: " + to_string(min) + ":" + (sec < 10 ? "0" : "") + to_string(sec) + "/5:00";
+    string temp = "Tsunami timer: " + to_string(min) + ":" + (sec < 10 ? "0" : "") + to_string(sec) + "/3:00";
     /*
     int min_ataque = (int)(t/60000);
     int sec_ataque = (int)(t/1000-min*60);
     string temp_ataque = "Tsunami taimer: " + to_string(min) + ":" + to_string(sec) + "/5:00";
     */
-    if(min >=4)
+    if(min >=2)
     {
         font_im_temp.setSurface(TTF_RenderText_Solid(font, temp.c_str(), font_color_remp_critique));
     }
