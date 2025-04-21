@@ -192,13 +192,13 @@ void SDLMenu::sdlAffScore(SDL_Renderer* renderer, unsigned int score1, unsigned 
     font_im_score_bois.loadFromCurrentSurface(renderer);
     
     //AJOUT LE TEXT DU SCORE DE BLE DANS RENDERER
-    string ble_score = "Nuri score: " + to_string(score2);
+    string ble_score = "Nutri score: " + to_string(score2);
     font_im_score_ble.setSurface(TTF_RenderText_Solid(font, ble_score.c_str(), font_color_ble));
     font_im_score_ble.loadFromCurrentSurface(renderer);
 
     int min = (int)(t/60);
     int sec = t - min*60;
-    string temp = "Tsunami taimer: " + to_string(min) + ":" + (sec < 10 ? "0" : "") + to_string(sec) + "/5:00";
+    string temp = "Tsunami timer: " + to_string(min) + ":" + (sec < 10 ? "0" : "") + to_string(sec) + "/5:00";
     /*
     int min_ataque = (int)(t/60000);
     int sec_ataque = (int)(t/1000-min*60);
