@@ -26,10 +26,10 @@ Game::Game(unsigned int terrainWidth, unsigned int terrainHeight, unsigned int t
     Personage p = Personage(10, 13);
     personages.push_back(p);
     clocks = clock();
-    chronTsunami.defineInterval(200000);
-    chronAttackEnemies.defineInterval(1000000);
-    chronDureeAttack.defineInterval(280000);
-    chronDureeTsunami.defineInterval(1100000);
+    chronTsunami.defineInterval(20000);
+    chronAttackEnemies.defineInterval(120000);
+    chronDureeAttack.defineInterval(130000);
+    chronDureeTsunami.defineInterval(25000);
 }
 
 void Game::addPersonage(const Personage &p)
@@ -42,7 +42,7 @@ void Game::addMaison(Maison m)
 {
     cout << "maison added" << endl;
     maisons.push_back(m);
-    //maisons.push_back(m);
+    // maisons.push_back(m);
 }
 const vector<Maison> *Game::getMaison() const
 {
@@ -127,8 +127,8 @@ void Game::update(Event &e)
         victory = true;
         e.victoir = true;
     }
-    cout << "Personages : " << personages.size()<<endl;
-    if(personages.size() == 0 )
+    cout << "Personages : " << personages.size() << endl;
+    if (personages.size() == 0)
     {
         e.perdre = true;
     }
@@ -141,7 +141,7 @@ void Game::update(Event &e)
         int posX, posY;
         posX = personages[i].getX();
         posY = personages[i].getY();
-        if (posX == tsunami.getX())
+        if (posX == tsunami.getX() && !personages[i].getcacheDansMaison())
             personages.erase(personages.begin() + i);
         personages[i].updatePersonage(e, getMaison(), getTerrain());
     }
@@ -206,22 +206,22 @@ void Game::update(Event &e)
     {
         if (e.sourisClique)
         {
-            if(e.sourisX != NULL && e.sourisY != NULL)
+            if (e.sourisX != NULL && e.sourisY != NULL)
             {
-            // Terrain *t = getTerrain();
-            terrain.buildHouse_onTerrain(e.sourisX, e.sourisY, e);
-            //  terrain.raiseMais_onTerrain(e.sourisX, e.sourisY); ya vstavila ce tut bo poki nema okremoho menu dlya raiseMais
-            if(!e.caseMaisonNonValid && !e.errBois)
-            {
-                Maison m(e.sourisX, e.sourisY);
-                addMaison(m);
+                // Terrain *t = getTerrain();
+                terrain.buildHouse_onTerrain(e.sourisX, e.sourisY, e);
+                //  terrain.raiseMais_onTerrain(e.sourisX, e.sourisY); ya vstavila ce tut bo poki nema okremoho menu dlya raiseMais
+                if (!e.caseMaisonNonValid && !e.errBois)
+                {
+                    Maison m(e.sourisX, e.sourisY);
+                    addMaison(m);
+                }
+                e.homeInConstruction = false;
+                e.sourisClique = false;
+                e.sourisX = NULL;
+                e.sourisY = NULL;
+                // t = nullptr;
             }
-            e.homeInConstruction = false;
-            e.sourisClique = false;
-            e.sourisX = NULL;
-            e.sourisY = NULL;
-            // t = nullptr;
-        }
         }
     }
 
@@ -255,20 +255,6 @@ void Game::update(Event &e)
         e.sourisY = NULL;
     }
 
-    //  TIMER DE INCIDENT
-    //
-
-    // if (chronTsunami.hasElapsed())
-    //{
-    // clocks = clock();
-    // e.incident = true;
-    // tsunami.activate();
-    /*
-        if (tsunami == nullptr) {
-            cout << "Tsunami is null" << endl;
-            return;
-        }*/
-
     if (chronTsunami.hasElapsed())
     // if ((int)((clock() - clocks) / 1000) == 10)
     {
@@ -277,22 +263,22 @@ void Game::update(Event &e)
         e.incident = true;
         tsunami.activate();
 
-        for(int i=0;i<maisons.size();i++)
+        for (int i = 0; i < maisons.size(); i++)
         {
             maisons[i].damage(50);
         }
 
-        vector<int> died = tsunami.checkCollision(getPersonages());
+        /*vector<int> died = tsunami.checkCollision(getPersonages());
 
-        for (int i = died.size() - 1; i >= 0; --i)
-        {
-            cout << "Perso " << died[i] << endl;
-            int index = died[i];
-            if (index >= 0 && index < personages.size())
-            {
-                personages.erase(personages.begin() + index); // Safely remove personage at index
-            }
-        }
+         for (int i = died.size() - 1; i >= 0; --i)
+         {
+             cout << "Perso " << died[i] << endl;
+             int index = died[i];
+             if (index >= 0 && index < personages.size() && !personages[i].getcacheDansMaison())
+             {
+                 personages.erase(personages.begin() + index); // Safely remove personage at index
+             }
+         }*/
         // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
     }
     // cout << "sfsefseffffffffffffffffffffffffffffffffffffff" << endl;
@@ -304,6 +290,7 @@ void Game::update(Event &e)
     // if ((int)((clock() - clocks) / 1000) == 30)
     {
         e.incident = false;
+        tsunami.disactivate();
     }
 
     if (chronAttackEnemies.hasElapsed())
@@ -389,7 +376,7 @@ void Game::createEnemies(int numEnemies)
         enemy.chron.defineInterval(1000);
     }
 }
-//ЗНАЙТИ ТА ПРОВІРИТИ ДЕ ОЧИЩУЮТЬСЯ ДАННІ ПРО КОРДИНАТИ ВІД ЧАС БУДІВЛІ ДОМУ 
+// ЗНАЙТИ ТА ПРОВІРИТИ ДЕ ОЧИЩУЮТЬСЯ ДАННІ ПРО КОРДИНАТИ ВІД ЧАС БУДІВЛІ ДОМУ
 void Game::attackEnemies()
 {
     for (auto &enemy : enemies)
@@ -440,11 +427,23 @@ void Game::attackEnemies()
     }
 }
 
-bool Game::getMaisonDistructed(unsigned int x , unsigned int y)
+bool Game::getMaisonDistructed(unsigned int x, unsigned int y)
 {
-    for(int i = 0; i < maisons.size();i++)
+    for (int i = 0; i < maisons.size(); i++)
     {
-        if(maisons[i].getMX() == x && maisons[i].getMY() == y)
+        if (maisons[i].getMX() == x && maisons[i].getMY() == y)
+        {
+            return maisons[i].getDistroyed();
+        }
+        else if (maisons[i].getMX() == x + 1 && maisons[i].getMY() == y)
+        {
+            return maisons[i].getDistroyed();
+        }
+        else if (maisons[i].getMX() == x && maisons[i].getMY() == y - 1)
+        {
+            return maisons[i].getDistroyed();
+        }
+        else if (maisons[i].getMX() == x + 1 && maisons[i].getMY() == y - 1)
         {
             return maisons[i].getDistroyed();
         }
